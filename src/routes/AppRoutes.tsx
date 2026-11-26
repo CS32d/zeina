@@ -1,0 +1,36 @@
+import { Link, Route, Routes } from "react-router";
+
+import MainLayout from "@/layouts/MainLayout";
+import HomePage from "@/features/home/pages/HomePage";
+import ThemesPage from "@/features/themes/pages/ThemesPage";
+import BookingPage from "@/features/booking/pages/BookingPage";
+import LoginPage from "@/features/auth/pages/LoginPage";
+import ProfilePage from "@/features/profile/pages/ProfilePage";
+
+export default function AppRoutes() {
+  return (
+    <Routes>
+      <Route element={<MainLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path="themes" element={<ThemesPage />} />
+        <Route path="booking" element={<BookingPage />} />
+        <Route path="profile" element={<ProfilePage />} />
+
+        <Route
+          path="*"
+          element={
+            <div className="flex min-h-dvh flex-col items-center justify-center gap-4">
+              <h1 className="text-6xl font-bold">404</h1>
+              <p>Page not found</p>
+              <Link to="/" className="underline">
+                Back to home
+              </Link>
+            </div>
+          }
+        />
+      </Route>
+
+      <Route path="login" element={<LoginPage />} />
+    </Routes>
+  );
+}
