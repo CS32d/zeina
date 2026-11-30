@@ -1,3 +1,4 @@
+import DesignSystemPage from "@/features/dev/pages/DesignSystemPage";
 import { Link, Route, Routes } from "react-router";
 
 import MainLayout from "@/layouts/MainLayout";
@@ -10,6 +11,12 @@ import ProfilePage from "@/features/profile/pages/ProfilePage";
 export default function AppRoutes() {
   return (
     <Routes>
+      {import.meta.env.DEV && (
+        <Route
+          path="dev/design-system"
+          element={<DesignSystemPage />}
+        />
+      )}
       <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
         <Route path="themes" element={<ThemesPage />} />
