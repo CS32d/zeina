@@ -1,0 +1,129 @@
+@theme static {
+  /* ========================================
+     EVENT BOX - DESIGN TOKENS
+     ======================================== */
+
+  /* Brand colors */
+  --color-primary: #702D43;
+  --color-primary-hover: #65293C;
+  --color-primary-active: #5A2436;
+  --color-primary-soft: #F1EAEC;
+
+  --color-secondary: #D9AAB5;
+  --color-secondary-hover: #6A2A42;
+  --color-secondary-active: #C995A3;
+
+  --color-accent: #B99A68;
+
+  /* Backgrounds and surfaces */
+  --color-page: #FAF7F2;
+  --color-surface: #FFFFFF;
+  --color-section: #E8DCCF;
+  --color-surface-soft: #F8F3F5;
+
+  /* Text colors */
+  --color-heading: #702D43;
+  --color-ink: #403733;
+  --color-body: #352C2E;
+  --color-ink-secondary: #776A63;
+  --color-ink-muted: #77686C;
+  --color-ink-muted-alt: #6F6468;
+  --color-on-primary: #FAF7F2;
+
+  /* Borders */
+  --color-border: #E8DCCF;
+  --color-border-strong: #514248;
+  --color-field-focus: #9B536B;
+
+  /* Feedback colors */
+  --color-success: #34AD34;
+  --color-success-soft: #EEF5EF;
+  --color-warning: #FF7C0A;
+  --color-warning-soft: #F9F3E8;
+  --color-error: #A30000;
+  --color-error-soft: #F9ECEC;
+  --color-info: #000080;
+  --color-info-soft: #F3F0ED;
+  --color-disabled: #6B6C7E;
+
+  /* Additional brand palette from Figma */
+  --color-plum: #4A2C6B;
+  --color-berry: #D4608A;
+  --color-blush: #F7E6ED;
+  --color-cream: #FFF9F4;
+  --color-gold: #C9A24B;
+  --color-charcoal: #29252D;
+
+  /* Font family */
+  --font-sans: "Cairo", sans-serif;
+
+  /* Semantic typography */
+  --text-hero: 3rem;
+  --text-hero--line-height: 1.2;
+  --text-hero--font-weight: 700;
+
+  --text-heading-1: 2.5rem;
+  --text-heading-1--line-height: 2.8125rem;
+  --text-heading-1--font-weight: 700;
+
+  --text-heading-2: 2.25rem;
+  --text-heading-2--line-height: 2.5rem;
+  --text-heading-2--font-weight: 600;
+
+  --text-heading-3: 1.875rem;
+  --text-heading-3--line-height: 2.25rem;
+  --text-heading-3--font-weight: 600;
+
+  --text-heading-4: 1.125rem;
+  --text-heading-4--line-height: 1.3125rem;
+  --text-heading-4--font-weight: 500;
+
+  --text-button: 1.125rem;
+  --text-button--line-height: 1.3125rem;
+  --text-button--font-weight: 700;
+
+  --text-label: 1.125rem;
+  --text-label--line-height: 1.3125rem;
+  --text-label--font-weight: 600;
+
+  --text-input: 0.875rem;
+  --text-input--line-height: 1rem;
+  --text-input--font-weight: 400;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-body--font-weight: 400;
+
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.25rem;
+  --text-caption--font-weight: 400;
+
+  /* Spacing */
+  --spacing: 0.25rem;
+  --spacing-section: 6rem;
+
+  /* Border radius */
+  --radius-card: 0.75rem;
+  --radius-control: 1.25rem;
+  --radius-panel: 1.5rem;
+  --radius-pill: 9999px;
+  --radius-select: 5px;
+
+  --shadow-filter:
+    0 4px 3px rgb(0 0 0 / 10%),
+    0 2px 2px rgb(0 0 0 / 10%);
+
+  --shadow-dropdown:
+    0 4px 14px rgb(0 0 0 / 10%);
+
+  /* Shadows */
+  --shadow-card:
+    inset 0 -2px 2px rgb(0 0 0 / 12%),
+    inset 0 2px 2.5px rgb(0 0 0 / 25%),
+    0 4px 6px rgb(0 0 0 / 10%);
+
+  --shadow-control:
+    inset 0 -2px 2px rgb(0 0 0 / 12%),
+    inset 0 2px 2.5px rgb(136 67 92 / 60%),
+    0 2px 3px rgb(152 184 173 / 12%);
+}
