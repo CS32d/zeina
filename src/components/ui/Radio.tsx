@@ -1,9 +1,9 @@
 import { useId } from "react";
-import type { ComponentPropsWithRef } from "react";
+import type { ComponentPropsWithRef, ReactNode } from "react";
 
 export interface RadioProps
   extends Omit<ComponentPropsWithRef<"input">, "type"> {
-  label?: string;
+  label?: ReactNode;
 }
 
 export function Radio({

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
-import { Menu, X } from "lucide-react";
+import { Menu, ShoppingCart, X } from "lucide-react";
 
 export interface NavigationItem {
   label: string;
@@ -11,6 +11,8 @@ export interface NavbarProps {
   links: readonly NavigationItem[];
   account?: NavigationItem;
   register?: NavigationItem;
+  /** Optional cart shortcut with a badge count, as in the Figma bar. */
+  cart?: NavigationItem & { count?: number };
 }
 
 export function Navbar({
@@ -23,6 +25,7 @@ export function Navbar({
     label: "إنشاء حساب",
     to: "/register",
   },
+  cart,
 }: NavbarProps) {
   const [open, setOpen] = useState(false);
   const [observedSection, setObservedSection] = useState<{
@@ -83,8 +86,8 @@ export function Navbar({
 
   const navigationClass = [
     "inline-flex items-center justify-center",
-    "rounded-card px-3 py-3",
-    "text-caption font-bold leading-5",
+    "rounded-card px-4 py-2",
+    "font-display text-label leading-6",
     "whitespace-nowrap",
     "transition-colors duration-200",
     "focus-visible:outline-2 focus-visible:outline-offset-2",
@@ -93,8 +96,8 @@ export function Navbar({
 
   const accountButtonClass = [
     "inline-flex min-h-11 items-center justify-center",
-    "rounded-control border-2 px-5 py-2",
-    "text-center text-sm font-bold",
+    "rounded-pill border-2 px-5 py-2",
+    "text-center font-display text-body font-bold",
     "shadow-control",
     "transition-colors duration-200",
     "motion-reduce:transition-none",
@@ -106,9 +109,9 @@ export function Navbar({
     <header
       dir="rtl"
       className={[
-        "w-full rounded-panel",
+        "w-full rounded-panel lg:rounded-pill",
         "border border-accent bg-page",
-        "px-4 py-3 sm:px-6",
+        "px-4 py-3 sm:px-6 lg:px-10",
       ].join(" ")}
     >
       <div className="flex flex-wrap items-center justify-between gap-4 lg:flex-nowrap">
@@ -118,9 +121,9 @@ export function Navbar({
           to="/"
           dir="ltr"
           onClick={closeMenu}
-          className="shrink-0 text-xl font-bold text-plum"
+          className="shrink-0 font-display text-xl font-bold text-plum"
         >
-          EVENT BOX
+          EVENTS BOX
         </Link>
 
         {/* Mobile Menu Button */}
@@ -144,7 +147,7 @@ export function Navbar({
           aria-label="التنقل الرئيسي"
           className={[
             "w-full flex-col items-stretch gap-2",
-            "lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-4",
+            "lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-2",
             open ? "flex" : "hidden",
           ].join(" ")}
         >
@@ -208,6 +211,35 @@ export function Navbar({
             open ? "flex" : "hidden lg:flex",
           ].join(" ")}
         >
+          {/* Cart */}
+          {cart && (
+            <Link
+              to={cart.to}
+              onClick={closeMenu}
+              aria-label={cart.label}
+              className={[
+                "relative inline-flex size-11 items-center justify-center",
+                "self-center rounded-pill text-ink",
+                "transition-colors hover:bg-primary-soft",
+                "focus-visible:outline-2 focus-visible:outline-offset-2",
+                "focus-visible:outline-primary",
+              ].join(" ")}
+            >
+              <ShoppingCart size={22} aria-hidden="true" />
+              {typeof cart.count === "number" && (
+                <span
+                  className={[
+                    "absolute -top-1 -end-1 grid min-w-5 place-items-center",
+                    "rounded-pill bg-secondary px-1",
+                    "text-[11px] font-bold leading-5 text-ink",
+                  ].join(" ")}
+                >
+                  {cart.count}
+                </span>
+              )}
+            </Link>
+          )}
+
           {/* Register */}
           <Link
             to={register.to}

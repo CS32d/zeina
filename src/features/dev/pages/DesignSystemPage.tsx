@@ -13,6 +13,9 @@ import {
   Radio,
   Textarea,
   Pagination,
+  Accordion,
+  NumberStepper,
+  Alert,
 } from "@/components/ui";
 
 import calendarIcon from "@/assets/icons/calendar.svg";
@@ -23,6 +26,7 @@ export default function DesignSystemPage() {
   const [occasion, setOccasion] = useState("");
   const [page, setPage] = useState(3);
   const [pay, setPay] = useState("card");
+  const [qty, setQty] = useState(1);
 
   const options = [
     { value: "birthday", label: "أعياد الميلاد" },
@@ -167,6 +171,60 @@ export default function DesignSystemPage() {
 
         <section className="space-y-6 rounded-panel border border-border bg-surface p-6">
           <h2 className="text-heading-3 text-heading">
+            الأكورديون والعداد والتنبيهات - Accordion / Number / Alert
+          </h2>
+
+          <div className="max-w-md">
+            <Accordion title="نوع المناسبة" defaultOpen>
+              <ul className="flex flex-col gap-1">
+                <li>
+                  <button
+                    type="button"
+                    className="w-full rounded-lg bg-primary px-4 py-2 text-start text-body font-bold text-on-primary"
+                  >
+                    أعياد الميلاد
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    className="w-full rounded-lg px-4 py-2 text-start text-body text-ink transition-colors hover:bg-secondary/40"
+                  >
+                    الخطوبة
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    className="w-full rounded-lg px-4 py-2 text-start text-body text-ink transition-colors hover:bg-secondary/40"
+                  >
+                    الزفاف
+                  </button>
+                </li>
+              </ul>
+            </Accordion>
+          </div>
+
+          <NumberStepper value={qty} onChange={setQty} />
+
+          <div className="grid gap-4 md:grid-cols-2">
+            <Alert variant="success" title="تم الحجز">
+              تم استلام طلبك بنجاح.
+            </Alert>
+            <Alert variant="warning" title="تنبيه">
+              التاريخ المختار متبقي فيه أماكن قليلة.
+            </Alert>
+            <Alert variant="error" title="خطأ">
+              تعذر إتمام العملية، حاول مرة أخرى.
+            </Alert>
+            <Alert variant="info" title="معلومة">
+              بيانات التوفر تجريبية.
+            </Alert>
+          </div>
+        </section>
+
+        <section className="space-y-6 rounded-panel border border-border bg-surface p-6">
+          <h2 className="text-heading-3 text-heading">
             الاختيار والترقيم - Checkbox / Radio / Textarea / Pagination
           </h2>
 
@@ -250,11 +308,15 @@ export default function DesignSystemPage() {
             التنقل - Navbar
           </h2>
 
-          <Navbar links={[
-            { label: "الرئيسية", to: "/" },
-            { label: "المناسبات", to: "/themes" },
-            { label: "الحجز", to: "/booking" },
-          ]} />
+          <Navbar
+            links={[
+              { label: "الرئيسية", to: "/" },
+              { label: "المناسبات", to: "/themes" },
+              { label: "الباقات", to: "/packages" },
+              { label: "منتجاتنا", to: "/products" },
+            ]}
+            cart={{ label: "السلة", to: "/booking", count: 8 }}
+          />
         </section>
 
         <section className="space-y-6 rounded-panel border border-border bg-surface p-6">

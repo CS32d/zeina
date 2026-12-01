@@ -1,5 +1,5 @@
 import { Pencil, Trash2 } from "lucide-react";
-import { Button } from "@/components/ui";
+import { Button, IconButton, NumberStepper } from "@/components/ui";
 
 export interface CartItem {
   key: string;
@@ -51,47 +51,30 @@ export function BookingCart({
               ${(item.price * item.quantity).toFixed(2)}
             </strong>
 
-            <div className="cart-quantity">
-              <button
-                type="button"
-                aria-label={`تقليل كمية ${item.name}`}
-                disabled={item.quantity <= 1}
-                onClick={() =>
-                  onQuantity(item.key, item.quantity - 1)
+            <div className="flex items-center justify-center">
+              <NumberStepper
+                value={item.quantity}
+                min={1}
+                onChange={(quantity) =>
+                  onQuantity(item.key, quantity)
                 }
-              >
-                −
-              </button>
-
-              <span>{item.quantity}</span>
-
-              <button
-                type="button"
-                aria-label={`زيادة كمية ${item.name}`}
-                onClick={() =>
-                  onQuantity(item.key, item.quantity + 1)
-                }
-              >
-                +
-              </button>
+                decreaseLabel={`تقليل كمية ${item.name}`}
+                increaseLabel={`زيادة كمية ${item.name}`}
+              />
             </div>
 
-            <div className="cart-actions">
-              <button
-                type="button"
-                aria-label={`حذف ${item.name}`}
+            <div className="flex items-center justify-center gap-2">
+              <IconButton
+                label={`حذف ${item.name}`}
+                icon={<Trash2 size={20} aria-hidden="true" />}
                 onClick={() => onRemove(item)}
-              >
-                <Trash2 size={20} />
-              </button>
+              />
 
-              <button
-                type="button"
-                aria-label={`تعديل ${item.name}`}
+              <IconButton
+                label={`تعديل ${item.name}`}
+                icon={<Pencil size={20} aria-hidden="true" />}
                 onClick={onEdit}
-              >
-                <Pencil size={20} />
-              </button>
+              />
             </div>
           </article>
         ))}

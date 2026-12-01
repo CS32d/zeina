@@ -29,7 +29,7 @@ export function FilterAccordion({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((current) => !current)}
-        className="flex min-h-11 w-full items-center justify-between rounded-lg border-2 border-primary bg-surface px-3 text-base text-ink"
+        className="flex min-h-12 w-full items-center justify-between gap-3 rounded-card border-2 border-secondary bg-surface px-4 py-2 text-body text-ink transition-colors duration-200 hover:border-field-focus motion-reduce:transition-none"
       >
         <span>{title}</span>
         <img
@@ -43,7 +43,7 @@ export function FilterAccordion({
       {open && (
         <ul
           id={panelId}
-          className="mt-1 flex flex-col gap-1 overflow-hidden rounded-lg bg-section p-0 shadow-dropdown"
+          className="mt-1 flex flex-col gap-1 overflow-hidden rounded-card bg-section p-1 shadow-dropdown"
         >
           {options.map((option) => {
             const selected = option.id === value;
@@ -55,11 +55,11 @@ export function FilterAccordion({
                   aria-pressed={selected}
                   onClick={() => onChange(selected ? null : option.id)}
                   className={[
-                    "w-full px-4 py-2 text-start text-sm",
-                    "border-s-4 transition-colors motion-reduce:transition-none",
+                    "w-full rounded-lg px-4 py-2 text-start text-body",
+                    "transition-colors motion-reduce:transition-none",
                     selected
-                      ? "border-primary bg-primary font-bold text-on-primary"
-                      : "border-transparent text-ink hover:border-secondary",
+                      ? "bg-primary font-bold text-on-primary"
+                      : "text-ink hover:bg-secondary/40",
                   ].join(" ")}
                 >
                   {option.name}

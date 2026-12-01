@@ -21,13 +21,11 @@ export default function MainLayout() {
         <Outlet />
       </main>
 
-      <div className="mx-auto w-full max-w-7xl px-3 pb-3 sm:px-6">
-        <Footer
-          links={navLinks}
-          email="support@healnature.com"
-          phone="123-4567"
-        />
-      </div>
+      <Footer
+        links={navLinks}
+        email="support@healnature.com"
+        phone="123-4567"
+      />
     </div>
   );
 }

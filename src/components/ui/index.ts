@@ -30,3 +30,12 @@ export type { TextareaProps } from "./Textarea";
 
 export { Pagination } from "./Pagination";
 export type { PaginationProps } from "./Pagination";
+
+export { Accordion } from "./Accordion";
+export type { AccordionProps } from "./Accordion";
+
+export { NumberStepper } from "./NumberStepper";
+export type { NumberStepperProps } from "./NumberStepper";
+
+export { Alert } from "./Alert";
+export type { AlertProps } from "./Alert";
