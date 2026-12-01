@@ -1,0 +1,138 @@
+.site-footer {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  margin-bottom: 0;
+  border-radius: 24px 24px 0 0;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.footer-social {
+  --social-icon-bg: var(--color-page);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--social-icon-bg);
+  color: var(--color-primary);
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    transform 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.footer-social:hover,
+.footer-social:focus-visible {
+  --social-icon-bg: var(--social-color);
+  color: white;
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+}
+
+.footer-social:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-social {
+    transition: none;
+  }
+
+  .footer-social:hover,
+  .footer-social:focus-visible {
+    transform: none;
+  }
+}
+
+/* Full-width footer */
+div:has(> .site-footer):not(:has(> :not(.site-footer))),
+section:has(> .site-footer):not(:has(> :not(.site-footer))) {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  margin-bottom: 0;
+  padding-inline: 0;
+  padding-bottom: 0;
+}
+
+.site-footer {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  margin-bottom: 0;
+  align-self: stretch;
+  border-radius: 24px 24px 0 0;
+  box-sizing: border-box;
+}
+
+.footer-socials {
+  width: 100%;
+  justify-content: flex-start;
+  direction: rtl;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Brand alignment */
+.site-footer {
+  direction: rtl;
+  text-align: right;
+}
+
+.site-footer :is(h2, h3, a, p):has(+ .footer-socials) {
+  text-align: right;
+}
+
+.site-footer :has(> .footer-socials) {
+  text-align: right;
+  align-items: flex-start;
+}
+
+.footer-socials {
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+/* Smooth social animations */
+.footer-social {
+  transition:
+    background-color 600ms ease-in-out,
+    color 600ms ease-in-out,
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 450ms ease;
+}
+
+.footer-social:hover,
+.footer-social:focus-visible {
+  transform: translateY(-4px) scale(1.08);
+}
+
+.footer-social:active {
+  transform: scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-social {
+    transition: none;
+  }
+
+  .footer-social:hover,
+  .footer-social:focus-visible,
+  .footer-social:active {
+    transform: none;
+  }
+}

@@ -1,3 +1,7 @@
+import itemBackdrop from "@/assets/occasion-details/backdrop.webp";
+import itemGoldArch from "@/assets/occasion-details/gold-arch.webp";
+import itemBalloonRing from "@/assets/occasion-details/balloon-ring.webp";
+import itemDisplayTables from "@/assets/occasion-details/display-tables.webp";
 import type {
   OccasionDetails,
 } from "@/features/occasion-details/types/occasion.types";
@@ -6,7 +10,6 @@ import graduation from "@/assets/home/occasion-graduation.jpg";
 import birthday from "@/assets/home/occasion-birthday.jpg";
 import engagement from "@/assets/home/occasion-engagement.jpg";
 import baby from "@/assets/home/occasion-baby.jpg";
-import goldArch from "@/assets/home/product-gold-arch.jpg";
 
 export const occasionDetails: OccasionDetails = {
   id: 2,
@@ -69,10 +72,26 @@ export const occasionDetails: OccasionDetails = {
 ],
 
   items: [
-    { id: 1, name: "الخلفيات والستاندات" },
-    { id: 2, name: "الأقواس والهياكل", image: goldArch },
-    { id: 3, name: "البالونات والورود" },
-    { id: 4, name: "طاولات العرض والتنسيق" },
+    {
+      id: 1,
+      name: "الخلفيات والستاندات",
+      image: itemBackdrop,
+    },
+    {
+      id: 2,
+      name: "الأقواس والهياكل",
+      image: itemGoldArch,
+    },
+    {
+      id: 3,
+      name: "البالونات والورود",
+      image: itemBalloonRing,
+    },
+    {
+      id: 4,
+      name: "طاولات العرض والتنسيق",
+      image: itemDisplayTables,
+    },
   ],
 
   relatedOccasions: [

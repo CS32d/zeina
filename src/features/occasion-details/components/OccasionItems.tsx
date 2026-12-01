@@ -16,10 +16,18 @@ export function OccasionItems({
     <div className="occasion-items-section">
       <div className="occasion-container">
         <OccasionCarousel title="القطع المستخدمة في المناسبة">
-          {items.map((item) => (
+          {items.map((item, index) => (
             <motion.article
               key={item.id}
-              whileHover={reduceMotion ? undefined : { y: -4 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              whileHover={reduceMotion ? undefined : { y: -6 }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.5,
+                delay: reduceMotion ? 0 : Math.min(index * 0.06, 0.18),
+                y: { duration: reduceMotion ? 0 : 0.4 },
+              }}
               className="occasion-carousel-card occasion-item-card overflow-hidden rounded-t-[120px] bg-surface"
             >
               <div className="flex aspect-square items-center justify-center overflow-hidden bg-white p-4">

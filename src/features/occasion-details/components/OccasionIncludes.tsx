@@ -2,12 +2,11 @@ import { motion, useReducedMotion } from "motion/react";
 import type { OccasionFeature } from "../types/occasion.types";
 
 interface OccasionIncludesProps {
+  title?: string;
   features: OccasionFeature[];
 }
 
-export function OccasionIncludes({
-  features,
-}: OccasionIncludesProps) {
+export function OccasionIncludes({ features, title = "ماذا تشمل هذه المناسبة" }: OccasionIncludesProps) {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -16,7 +15,7 @@ export function OccasionIncludes({
 
         <header className="space-y-2">
           <h2 className="occasion-includes-title">
-            ماذا تشمل هذه المناسبة
+            {title}
           </h2>
 
           <p className="occasion-includes-subtitle">
@@ -35,8 +34,8 @@ export function OccasionIncludes({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{
-                duration: reduceMotion ? 0 : 0.4,
-                delay: reduceMotion ? 0 : Math.min(index * 0.04, 0.2),
+                duration: reduceMotion ? 0 : 0.6,
+                delay: reduceMotion ? 0 : Math.min(index * 0.07, 0.25),
               }}
               className="occasion-feature"
             >

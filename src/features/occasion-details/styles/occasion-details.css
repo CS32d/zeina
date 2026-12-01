@@ -346,3 +346,19 @@
     scroll-behavior: auto !important;
   }
 }
+
+.occasion-item-card > div:first-child {
+  padding: 0;
+  aspect-ratio: 289 / 303;
+}
+
+.occasion-item-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.occasion-item-card h3 {
+  font-size: clamp(16px, 1.67vw, 24px);
+  font-weight: 700;
+}

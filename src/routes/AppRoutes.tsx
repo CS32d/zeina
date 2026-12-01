@@ -1,3 +1,7 @@
+import ProductDetailsPage from "@/features/products/pages/ProductDetailsPage";
+import ProductsPage from "@/features/products/pages/ProductsPage";
+import PackageDetailsPage from "@/features/packages/pages/PackageDetailsPage";
+import PackagesPage from "@/features/packages/pages/PackagesPage";
 import OccasionDetailsPage from "@/features/occasion-details/pages/OccasionDetailsPage";
 import DesignSystemPage from "@/features/dev/pages/DesignSystemPage";
 import { Link, Route, Routes } from "react-router";
@@ -21,6 +25,10 @@ export default function AppRoutes() {
       <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
         <Route path="themes" element={<ThemesPage />} />
+        <Route path="packages" element={<PackagesPage />} />
+        <Route path="products" element={<ProductsPage />} />
+        <Route path="products/:id" element={<ProductDetailsPage />} />
+        <Route path="packages/:id" element={<PackageDetailsPage />} />
         <Route path="occasions/:id" element={<OccasionDetailsPage />} />
         <Route path="booking" element={<BookingPage />} />
         <Route path="profile" element={<ProfilePage />} />

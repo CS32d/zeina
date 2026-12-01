@@ -1,0 +1,184 @@
+.occasion-page {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.occasion-page .occasion-thumbnail {
+  transition:
+    transform 450ms var(--motion-ease),
+    border-color 450ms ease,
+    box-shadow 450ms ease;
+}
+
+.occasion-page .occasion-palette li {
+  transition:
+    transform 350ms var(--motion-ease),
+    box-shadow 350ms ease;
+}
+
+.occasion-page .occasion-info button {
+  transition:
+    background-color 450ms ease,
+    transform 450ms var(--motion-ease),
+    box-shadow 450ms ease;
+}
+
+.occasion-page .occasion-feature {
+  transition: box-shadow 450ms ease;
+}
+
+.occasion-page .occasion-item-card,
+.occasion-page .occasion-carousel-card article {
+  transition: box-shadow 500ms ease;
+}
+
+.occasion-page .occasion-item-card img,
+.occasion-page .occasion-carousel-card article img {
+  transition: scale 600ms var(--motion-ease);
+}
+
+.occasion-page .occasion-carousel-section button {
+  transition:
+    background-color 350ms ease,
+    color 350ms ease,
+    transform 350ms var(--motion-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .occasion-page .occasion-thumbnail:hover {
+    transform: scale(1.06);
+    border-color: var(--color-primary);
+    box-shadow: 0 5px 14px rgb(112 45 67 / 15%);
+  }
+
+  .occasion-page .occasion-palette li:hover {
+    transform: scale(1.15);
+    box-shadow: 0 3px 8px rgb(0 0 0 / 12%);
+  }
+
+  .occasion-page .occasion-info button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgb(112 45 67 / 20%);
+  }
+
+  .occasion-page .occasion-feature:hover {
+    box-shadow: 0 6px 18px rgb(112 45 67 / 8%);
+  }
+
+  .occasion-page .occasion-item-card:hover,
+  .occasion-page .occasion-carousel-card:hover article {
+    box-shadow: 0 6px 12px rgb(112 45 67 / 12%);
+  }
+
+  .occasion-page .occasion-item-card:hover img,
+  .occasion-page .occasion-carousel-card:hover article img {
+    scale: 1.04;
+  }
+
+  .occasion-page .occasion-carousel-section button:hover {
+    transform: scale(1.06);
+  }
+}
+
+.occasion-page .occasion-info button:active,
+.occasion-page .occasion-carousel-section button:active {
+  transform: scale(0.97);
+}
+
+.occasion-page .occasion-thumbnail:focus-visible,
+.occasion-page a.occasion-carousel-card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .occasion-page *,
+  .occasion-page *::before,
+  .occasion-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scale: none !important;
+  }
+
+  .occasion-page button,
+  .occasion-page .occasion-palette li {
+    transform: none !important;
+  }
+}
+
+/* Enhanced card image zoom */
+
+.occasion-page .occasion-item-card img,
+.occasion-page .occasion-carousel-card article img {
+  transition: scale 750ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .occasion-page .occasion-item-card:hover img,
+  .occasion-page .occasion-carousel-card:hover article img {
+    scale: 1.12;
+  }
+}
+
+/* Decorative flowers entrance */
+
+@keyframes flower-enter-left {
+  from {
+    opacity: 0;
+    translate: -70px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes flower-enter-right {
+  from {
+    opacity: 0;
+    translate: 70px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes flower-enter-side {
+  from {
+    opacity: 0;
+    translate: -100px 20px;
+  }
+  to {
+    opacity: 0.65;
+    translate: 0 0;
+  }
+}
+
+.occasion-page .occasion-flower-left {
+  animation: flower-enter-left 1.6s
+    cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.occasion-page .occasion-flower-right {
+  animation: flower-enter-right 1.8s
+    cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.occasion-page .occasion-flower-side {
+  animation: flower-enter-side 2s
+    cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .occasion-page .occasion-flower {
+    animation: none !important;
+    translate: none;
+  }
+
+  .occasion-page .occasion-item-card img,
+  .occasion-page .occasion-carousel-card article img {
+    scale: none !important;
+  }
+}

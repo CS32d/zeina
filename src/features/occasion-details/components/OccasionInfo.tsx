@@ -7,12 +7,11 @@ import type {
 } from "../types/occasion.types";
 
 interface OccasionInfoProps {
+  bookingTo?: string;
   occasion: OccasionDetails;
 }
 
-export function OccasionInfo({
-  occasion,
-}: OccasionInfoProps) {
+export function OccasionInfo({ occasion, bookingTo }: OccasionInfoProps) {
   const navigate = useNavigate();
 
   const price = new Intl.NumberFormat("en-US")
@@ -74,7 +73,7 @@ export function OccasionInfo({
       <Button
         fullWidth
         onClick={() =>
-          navigate(`/booking?occasionId=${occasion.id}`)
+          navigate(bookingTo ?? `/booking?occasionId=${occasion.id}`)
         }
       >
         اطلب الآن
