@@ -25,16 +25,23 @@ export function Navbar({
   },
 }: NavbarProps) {
   const [open, setOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+  const [observedSection, setObservedSection] = useState<{
+    locationKey: string;
+    id: string;
+  } | null>(null);
 
   const location = useLocation();
 
+  const activeSection =
+    location.pathname !== "/"
+      ? ""
+      : observedSection?.locationKey === location.key
+        ? observedSection.id
+        : location.hash.slice(1);
+
   // Track the visible section on the home page
   useEffect(() => {
-    if (location.pathname !== "/") {
-      setActiveSection("");
-      return;
-    }
+    if (location.pathname !== "/") return;
 
     const sectionIds = links
       .filter((item) => item.to.startsWith("/#"))
@@ -43,12 +50,6 @@ export function Navbar({
     const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null);
-
-    if (location.hash) {
-      setActiveSection(location.hash.slice(1));
-    } else {
-      setActiveSection("");
-    }
 
     if (!sections.length) return;
 
@@ -61,7 +62,10 @@ export function Navbar({
           );
 
         if (visibleSections.length > 0) {
-          setActiveSection(visibleSections[0].target.id);
+          setObservedSection({
+            locationKey: location.key,
+            id: visibleSections[0].target.id,
+          });
         }
       },
       {
@@ -73,7 +77,7 @@ export function Navbar({
     sections.forEach((section) => observer.observe(section));
 
     return () => observer.disconnect();
-  }, [location.pathname, links]);
+  }, [location.pathname, location.key, links]);
 
   const closeMenu = () => setOpen(false);
 
