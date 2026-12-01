@@ -18,3 +18,15 @@ export type {
   SelectFieldProps,
   SelectOption,
 } from "./SelectField";
+
+export { Checkbox } from "./Checkbox";
+export type { CheckboxProps } from "./Checkbox";
+
+export { Radio } from "./Radio";
+export type { RadioProps } from "./Radio";
+
+export { Textarea } from "./Textarea";
+export type { TextareaProps } from "./Textarea";
+
+export { Pagination } from "./Pagination";
+export type { PaginationProps } from "./Pagination";

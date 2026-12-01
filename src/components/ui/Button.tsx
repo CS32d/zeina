@@ -54,7 +54,7 @@ export function Button({
         "inline-flex min-h-13 items-center",
         "justify-center gap-2",
         "rounded-control border-2 px-4 py-3",
-        "text-button shadow-control",
+        "font-display text-button shadow-control",
         "transition-colors duration-200",
         "motion-reduce:transition-none",
         "disabled:cursor-not-allowed",

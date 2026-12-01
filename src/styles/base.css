@@ -12,6 +12,13 @@
     color: var(--color-ink);
   }
 
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
   button:not(:disabled) {
     cursor: pointer;
   }
@@ -33,6 +40,31 @@
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+  }
+
+  /* Responsive type scale: Figma sizes apply from 1024px, smaller below */
+  @media (max-width: 1023px) {
+    :root {
+      --text-hero: 2.5rem;
+      --text-heading-1: 2.5rem;
+      --text-heading-2: 2rem;
+      --text-heading-2--line-height: 2.25rem;
+      --text-heading-3: 1.625rem;
+      --text-heading-3--line-height: 2rem;
+    }
+  }
+
+  @media (max-width: 639px) {
+    :root {
+      --text-hero: 2rem;
+      --text-hero--line-height: 2.5rem;
+      --text-heading-1: 2rem;
+      --text-heading-1--line-height: 2.5rem;
+      --text-heading-2: 1.75rem;
+      --text-heading-2--line-height: 2.125rem;
+      --text-heading-3: 1.5rem;
+      --text-heading-3--line-height: 1.875rem;
     }
   }
 }

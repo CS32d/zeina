@@ -9,6 +9,10 @@ import {
   SearchInput,
   FilterChip,
   SelectField,
+  Checkbox,
+  Radio,
+  Textarea,
+  Pagination,
 } from "@/components/ui";
 
 import calendarIcon from "@/assets/icons/calendar.svg";
@@ -17,6 +21,8 @@ export default function DesignSystemPage() {
   const [clicks, setClicks] = useState(0);
   const [filter, setFilter] = useState("all");
   const [occasion, setOccasion] = useState("");
+  const [page, setPage] = useState(3);
+  const [pay, setPay] = useState("card");
 
   const options = [
     { value: "birthday", label: "أعياد الميلاد" },
@@ -157,6 +163,24 @@ export default function DesignSystemPage() {
             value={occasion}
             onChange={setOccasion}
           />
+        </section>
+
+        <section className="space-y-6 rounded-panel border border-border bg-surface p-6">
+          <h2 className="text-heading-3 text-heading">
+            الاختيار والترقيم - Checkbox / Radio / Textarea / Pagination
+          </h2>
+
+          <div className="flex flex-wrap items-center gap-8">
+            <Checkbox label="موافق على الشروط" />
+            <Checkbox label="محدد" defaultChecked />
+            <Checkbox label="معطل" disabled />
+            <Radio name="pay" label="بطاقة" checked={pay === "card"} onChange={() => setPay("card")} />
+            <Radio name="pay" label="نقداً" checked={pay === "cash"} onChange={() => setPay("cash")} />
+          </div>
+
+          <Textarea label="ملاحظات" placeholder="اكتب ملاحظاتك" />
+
+          <Pagination page={page} pageCount={9} onPageChange={setPage} />
         </section>
 
         <section className="space-y-6 rounded-panel border border-border bg-surface p-6">

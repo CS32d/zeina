@@ -25,7 +25,7 @@ export function PackagesSection() {
     <section
       id="packages"
       aria-labelledby="packages-title"
-      className="relative scroll-mt-24 overflow-hidden bg-[linear-gradient(to_left,#F2E6DE,#EDD2D2)] py-16 lg:py-section"
+      className="relative scroll-mt-24 overflow-hidden bg-[linear-gradient(to_left,var(--color-peach),var(--color-rose-light))] py-16 lg:py-section"
     >
       <img
         src={meadow}

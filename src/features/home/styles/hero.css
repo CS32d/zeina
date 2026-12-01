@@ -10,7 +10,7 @@
   height: 800px;
   min-height: 800px;
 
-  background: #FAF7F2;
+  background: var(--color-page);
 
   overflow: hidden;
 }
@@ -178,9 +178,9 @@
 
   margin: 0;
 
-  color: #702D43;
+  color: var(--color-primary);
 
-  font-family: "Cairo", sans-serif;
+  font-family: var(--font-sans);
 
   font-size: 48px;
   font-weight: 700;
@@ -205,9 +205,9 @@
 
   margin: 0;
 
-  color: #403733;
+  color: var(--color-ink);
 
-  font-family: "Cairo", sans-serif;
+  font-family: var(--font-sans);
 
   font-size: 24px;
   font-weight: 600;
