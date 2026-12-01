@@ -41,7 +41,7 @@ export function OccasionsSection() {
           {occasions.map((occasion) => (
             <Link
               key={occasion.id}
-              to="/themes"
+              to={`/themes?eventType=${occasion.id}`}
               className="group w-65 shrink-0 snap-start sm:w-70"
             >
               <article className="flex w-full flex-col overflow-hidden rounded-t-[140px] rounded-b-card bg-surface shadow-sm transition-shadow hover:shadow-lg">

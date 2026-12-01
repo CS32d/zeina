@@ -14,6 +14,10 @@ export interface DealCardProps {
   reviewsCount: number;
   to: string;
   className?: string;
+  /** Overrides the image aspect ratio (default square). */
+  imageClassName?: string;
+  /** Overrides the image wrapper corners (default: large bottom-left curve). */
+  mediaClassName?: string;
 }
 
 /** Shared card for the packages slider and the products grid. */
@@ -29,6 +33,8 @@ export function DealCard({
   reviewsCount,
   to,
   className = "",
+  imageClassName = "aspect-square",
+  mediaClassName = "rounded-bl-[56px]",
 }: DealCardProps) {
   const filledStars = Math.min(5, Math.floor(rating));
 
@@ -41,12 +47,12 @@ export function DealCard({
         className,
       ].join(" ")}
     >
-      <div className="relative overflow-hidden rounded-bl-[56px]">
+      <div className={`relative overflow-hidden ${mediaClassName}`}>
         <img
           src={image}
           alt={imageAlt}
           loading="lazy"
-          className="aspect-square w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
+          className={`${imageClassName} w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105`}
         />
         {badge && (
           <span className="absolute bottom-3 inset-s-3 rounded-pill bg-secondary px-3 py-1 text-caption font-semibold text-primary">
