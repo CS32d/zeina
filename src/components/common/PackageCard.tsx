@@ -30,7 +30,7 @@ export function PackageCard({
         />
 
         {badge && (
-          <span className="absolute start-3 top-3 rounded-pill bg-primary-soft px-3 py-1 text-caption font-semibold text-primary">
+          <span className="absolute inset-s-3 top-3 rounded-pill bg-primary-soft px-3 py-1 text-caption font-semibold text-primary">
             {badge}
           </span>
         )}
