@@ -1,3 +1,4 @@
+import OccasionDetailsPage from "@/features/occasion-details/pages/OccasionDetailsPage";
 import DesignSystemPage from "@/features/dev/pages/DesignSystemPage";
 import { Link, Route, Routes } from "react-router";
 
@@ -20,6 +21,7 @@ export default function AppRoutes() {
       <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
         <Route path="themes" element={<ThemesPage />} />
+        <Route path="occasions/:id" element={<OccasionDetailsPage />} />
         <Route path="booking" element={<BookingPage />} />
         <Route path="profile" element={<ProfilePage />} />
 
