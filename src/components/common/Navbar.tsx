@@ -1,3 +1,5 @@
+import { AccountMenu } from "./AccountMenu";
+import { useAuthStore } from "@/stores/auth.store";
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { Menu, ShoppingCart, X } from "lucide-react";
@@ -34,6 +36,7 @@ export function Navbar({
   } | null>(null);
 
   const location = useLocation();
+  const user = useAuthStore((state) => state.user);
 
   const activeSection =
     location.pathname !== "/"
@@ -265,7 +268,7 @@ export function Navbar({
           )}
 
           {/* Register */}
-          <Link
+          {!user && (<Link
             to={register.to}
             onClick={closeMenu}
             className={[
@@ -280,10 +283,10 @@ export function Navbar({
             ].join(" ")}
           >
             {register.label}
-          </Link>
+          </Link>)}
 
           {/* Login */}
-          <Link
+          {user ? <AccountMenu /> : (<Link
             to={account.to}
             onClick={closeMenu}
             className={[
@@ -295,7 +298,7 @@ export function Navbar({
             ].join(" ")}
           >
             {account.label}
-          </Link>
+          </Link>)}
         </div>
       </div>
     </header>
