@@ -1,3 +1,4 @@
+import VerificationGate from "@/features/auth/components/VerificationGate";
 import ProductDetailsPage from "@/features/products/pages/ProductDetailsPage";
 import ProductsPage from "@/features/products/pages/ProductsPage";
 import PackageDetailsPage from "@/features/packages/pages/PackageDetailsPage";
@@ -47,9 +48,11 @@ export default function AppRoutes() {
           <Route path="login" element={<LoginPage />} />
           <Route path="register" element={<RegisterPage />} />
         </Route>
-        <Route path="register/identity" element={<IdentityVerificationPage />} />
-        <Route path="register/account-info" element={<AccountInfoPage />} />
-        <Route path="register/pending" element={<IdentityReviewPage />} />
+        <Route element={<VerificationGate />}>
+          <Route path="register/identity" element={<IdentityVerificationPage />} />
+          <Route path="register/account-info" element={<AccountInfoPage />} />
+          <Route path="register/pending" element={<IdentityReviewPage />} />
+        </Route>
         <Route path="cart" element={<EmptyCartPage />} />
         <Route path="forgot-password" element={<ForgotPasswordPage />} />
         <Route path="forgot-password/verify" element={<VerifyCodePage />} />

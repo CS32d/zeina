@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { UserRound, ChevronDown, LogOut } from "lucide-react";
 
 import { useAuthStore } from "@/stores/auth.store";
@@ -43,6 +43,16 @@ export function AccountMenu() {
         </p>
 
         <hr className="my-3 border-border" />
+
+        <Link
+          to="/register/pending"
+          onClick={(event) => {
+            event.currentTarget.closest("details")?.removeAttribute("open");
+          }}
+          className="block rounded-card px-3 py-2 text-sm text-primary hover:bg-primary-soft"
+        >
+          توثيق الهوية
+        </Link>
 
         <button
           type="button"

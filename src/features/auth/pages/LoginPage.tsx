@@ -49,7 +49,10 @@ export default function LoginPage() {
     retry: false,
     onSuccess: (data) => {
       useAuthStore.getState().setSession(data);
-      navigate("/", { replace: true });
+      navigate(
+        location.state?.registered ? "/register/identity" : "/",
+        { replace: true }
+      );
     },
   });
 

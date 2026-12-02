@@ -1,7 +1,12 @@
 import { Link, Navigate, useNavigate } from "react-router";
-import { PhoneCall } from "lucide-react";
+import { Mail, PhoneCall } from "lucide-react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { isAxiosError } from "axios";
 
 import { Alert, Button, Input } from "@/components/ui";
+import { useAuthStore } from "@/stores/auth.store";
+import { verificationService } from "@/services/verification.service";
+import { getApiErrorMessage } from "@/services/api-error";
 
 import { AuthLayout } from "../components/AuthLayout";
 import { RegisterStepper } from "../components/RegisterStepper";
@@ -10,23 +15,69 @@ import { useRegistrationStore } from "../store/registrationStore";
 
 export default function AccountInfoPage() {
   const navigate = useNavigate();
-  const { fullName, phone, idFront, idBack, setIdFront, setIdBack, reset } =
-    useRegistrationStore();
+  const queryClient = useQueryClient();
 
-  // The review step only makes sense after the first step was completed.
-  if (!fullName || !phone) {
-    return <Navigate to="/register" replace />;
+  const user = useAuthStore((state) => state.user);
+  const revision = useAuthStore((state) => state.revision);
+  const { image, setImage, reset } = useRegistrationStore();
+
+  const queryKey = ["verification", user?.id, revision];
+
+  const submit = useMutation({
+    mutationFn: verificationService.submit,
+    retry: false,
+    gcTime: 0,
+
+    onSuccess: async () => {
+      if (useAuthStore.getState().revision !== revision) return;
+
+      reset();
+
+      await queryClient.invalidateQueries({ queryKey });
+
+      if (useAuthStore.getState().revision === revision) {
+        navigate("/register/pending", { replace: true });
+      }
+    },
+
+    onError: async (error) => {
+      if (!isAxiosError(error)) return;
+
+      const status = error.response?.status;
+
+      if (
+        error.response &&
+        status !== 409 &&
+        (status ?? 0) < 500
+      ) {
+        return;
+      }
+
+      if (useAuthStore.getState().revision !== revision) return;
+
+      try {
+        const verification = await verificationService.getStatus();
+
+        if (useAuthStore.getState().revision !== revision) return;
+
+        queryClient.setQueryData(queryKey, verification);
+
+        if (
+          verification.status === "PENDING" ||
+          verification.status === "APPROVED"
+        ) {
+          reset();
+          navigate("/register/pending", { replace: true });
+        }
+      } catch {
+        // The submission outcome could not be confirmed.
+      }
+    },
+  });
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
   }
-
-  const missingDocuments = !idFront || !idBack;
-
-  const handleCreate = () => {
-    if (missingDocuments) return;
-
-    // TODO: send the account and the identity images to the API.
-    reset();
-    navigate("/register/pending");
-  };
 
   return (
     <AuthLayout
@@ -35,62 +86,66 @@ export default function AccountInfoPage() {
       header={<RegisterStepper current="info" />}
     >
       <div className="flex flex-col gap-4 [&_label]:font-display">
-        <Input label="الاسم الكامل" value={fullName} readOnly />
+        <Input label="الاسم الكامل" value={user.name} readOnly />
+
+        <Input
+          label="البريد الإلكتروني"
+          value={user.email}
+          readOnly
+          dir="ltr"
+          startIcon={<Mail size={20} className="text-primary" />}
+        />
 
         <Input
           label="رقم الهاتف"
-          value={phone}
+          value={user.phone || "غير مضاف"}
           readOnly
-          dir="ltr"
-          className="text-end"
           startIcon={<PhoneCall size={20} className="text-primary" />}
         />
 
-        <div className="flex flex-col gap-3">
-          {idFront && (
-            <UploadedFileRow
-              label="الوجه الامامي للهوية"
-              file={idFront}
-              onRemove={() => setIdFront(null)}
-            />
-          )}
+        {image ? (
+          <UploadedFileRow
+            label="صورة الهوية"
+            file={image}
+            onRemove={() => {
+              if (!submit.isPending) setImage(null);
+            }}
+          />
+        ) : (
+          <Alert variant="warning">
+            يرجى رفع صورة الهوية من صفحة توثيق الهوية.
+          </Alert>
+        )}
 
-          {idBack && (
-            <UploadedFileRow
-              label="الوجه الخلفي للهوية"
-              file={idBack}
-              onRemove={() => setIdBack(null)}
-            />
-          )}
-
-          {missingDocuments && (
-            <Alert variant="warning">
-              ارفع صورتي الهوية من{" "}
-              <Link
-                to="/register/identity"
-                className="font-bold text-primary underline"
-              >
-                صفحة توثيق الهوية
-              </Link>{" "}
-              للمتابعة.
-            </Alert>
-          )}
-        </div>
+        {submit.isError && (
+          <p role="alert" className="text-center text-sm text-error">
+            {isAxiosError(submit.error) &&
+            (!submit.error.response ||
+              (submit.error.response.status ?? 0) >= 500)
+              ? "تعذر تأكيد نتيجة الإرسال. تحقق من حالة التوثيق قبل إعادة المحاولة."
+              : getApiErrorMessage(submit.error)}
+          </p>
+        )}
 
         <Button
           fullWidth
-          disabled={missingDocuments}
-          onClick={handleCreate}
+          loading={submit.isPending}
+          disabled={!image || submit.isPending}
+          onClick={() => {
+            if (image && !submit.isPending) submit.mutate(image);
+          }}
         >
-          إنشاء حساب
+          إرسال طلب التوثيق
         </Button>
 
-        <Link
-          to="/register/identity"
-          className="text-center text-caption font-semibold text-ink hover:text-primary hover:underline"
-        >
-          العودة إلى معلومات الحساب
-        </Link>
+        {!submit.isPending && (
+          <Link
+            to="/register/identity"
+            className="text-center text-caption font-semibold text-ink hover:text-primary hover:underline"
+          >
+            العودة إلى توثيق الهوية
+          </Link>
+        )}
       </div>
     </AuthLayout>
   );
