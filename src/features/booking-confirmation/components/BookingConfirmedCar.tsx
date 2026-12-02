@@ -1,0 +1,42 @@
+import partyPopper from "@/assets/booking-confirmation/party-popper.webp";
+
+export interface BookingConfirmedCardProps {
+  title?: string;
+  message?: string;
+  className?: string;
+}
+
+/** Booking success card (Figma "تأكيد عملية الحجز"). */
+export function BookingConfirmedCard({
+  title = "تم تأكيد عملية حجز الباقة",
+  message = "مناسبتك أصبحت أقرب!",
+  className = "",
+}: BookingConfirmedCardProps) {
+  return (
+    <div
+      role="status"
+      className={[
+        "flex w-full max-w-[568px] flex-col items-center gap-4",
+        "rounded-panel border-[3px] border-border bg-surface",
+        "px-6 py-10 text-center shadow-card",
+        className,
+      ].join(" ")}
+    >
+      <img
+        src={partyPopper}
+        alt=""
+        width={92}
+        height={100}
+        className="h-[100px] w-auto"
+      />
+
+      <div className="flex flex-col items-center gap-1">
+        <p className="font-display text-heading-3 text-calendar-available">
+          {title}
+        </p>
+
+        <h2 className="font-display text-heading-2 text-ink">{message}</h2>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,15 @@
+/* Overrides the generic booking dialog so only the Figma card shows. */
+.booking-confirmation.booking-confirmed {
+  width: min(568px, calc(100% - 32px));
+  overflow: visible;
+  border-radius: var(--radius-panel);
+  background: transparent;
+}
+
+.booking-confirmation.booking-confirmed::backdrop {
+  background: rgb(64 55 51 / 48%);
+}
+
+.booking-confirmation.booking-confirmed:focus-visible {
+  outline: none;
+}

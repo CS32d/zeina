@@ -12,6 +12,14 @@ import ThemesPage from "@/features/themes/pages/ThemesPage";
 import BookingPage from "@/features/booking/pages/BookingPage";
 import LoginPage from "@/features/auth/pages/LoginPage";
 import ProfilePage from "@/features/profile/pages/ProfilePage";
+import RegisterPage from "@/features/auth/pages/RegisterPage";
+import AccountInfoPage from "@/features/auth/pages/AccountInfoPage";
+import IdentityReviewPage from "@/features/auth/pages/IdentityReviewPage";
+import ForgotPasswordPage from "@/features/auth/pages/ForgotPasswordPage";
+import VerifyCodePage from "@/features/auth/pages/VerifyCodePage";
+import ResetPasswordPage from "@/features/auth/pages/ResetPasswordPage";
+import EmptyCartPage from "@/features/cart/pages/EmptyCartPage";
+import IdentityVerificationPage from "@/features/auth/pages/IdentityVerificationPage";
 
 export default function AppRoutes() {
   return (
@@ -32,6 +40,15 @@ export default function AppRoutes() {
         <Route path="occasions/:id" element={<OccasionDetailsPage />} />
         <Route path="booking" element={<BookingPage />} />
         <Route path="profile" element={<ProfilePage />} />
+        <Route path="login" element={<LoginPage />} />
+        <Route path="register" element={<RegisterPage />} />
+        <Route path="register/identity" element={<IdentityVerificationPage />} />
+        <Route path="register/account-info" element={<AccountInfoPage />} />
+        <Route path="register/pending" element={<IdentityReviewPage />} />
+        <Route path="cart" element={<EmptyCartPage />} />
+        <Route path="forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="forgot-password/verify" element={<VerifyCodePage />} />
+        <Route path="forgot-password/reset" element={<ResetPasswordPage />} />
 
         <Route
           path="*"
@@ -46,8 +63,6 @@ export default function AppRoutes() {
           }
         />
       </Route>
-
-      <Route path="login" element={<LoginPage />} />
     </Routes>
   );
 }
