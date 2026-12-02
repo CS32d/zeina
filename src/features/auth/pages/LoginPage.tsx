@@ -4,7 +4,7 @@ import { getApiErrorMessage } from "@/services/api-error";
 import { useAuthStore } from "@/stores/auth.store";
 import { useRef, useState } from "react";
 import type { FormEvent, FocusEvent, MouseEvent } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { Mail } from "lucide-react";
 
 import { Button, Input } from "@/components/ui";
@@ -14,6 +14,7 @@ import { validatePassword } from "../utils/validation";
 
 export default function LoginPage() {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const firstClick = useRef<HTMLInputElement | null>(null);
 
@@ -112,6 +113,15 @@ export default function LoginPage() {
             هل نسيت كلمة المرور؟
           </Link>
         </div>
+
+        {location.state?.registered && (
+          <p
+            role="status"
+            className="rounded-card border border-success bg-success-soft p-3 text-center text-sm text-success"
+          >
+            تم إنشاء حسابك بنجاح، يمكنك تسجيل الدخول الآن.
+          </p>
+        )}
 
         {loginMutation.isError && (
           <p
