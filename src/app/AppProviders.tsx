@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { BrowserRouter } from "react-router";
+import { ScrollToTop } from "@/components/common/ScrollToTop";
 import {
   QueryClient,
   QueryClientProvider,
@@ -26,6 +27,7 @@ export default function AppProviders({
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
+        <ScrollToTop />
         <MotionConfig reducedMotion="user">
           {children}
         </MotionConfig>

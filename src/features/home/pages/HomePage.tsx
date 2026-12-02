@@ -1,3 +1,4 @@
+import { ScrollReveal } from "@/components/common/ScrollReveal";
 import {
   GallerySection,
   HeroSection,
@@ -10,10 +11,18 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <OccasionsSection />
-      <PackagesSection />
-      <ProductsSection />
-      <GallerySection />
+      <ScrollReveal>
+        <OccasionsSection />
+      </ScrollReveal>
+      <ScrollReveal>
+        <PackagesSection />
+      </ScrollReveal>
+      <ScrollReveal>
+        <ProductsSection />
+      </ScrollReveal>
+      <ScrollReveal>
+        <GallerySection />
+      </ScrollReveal>
     </>
   );
 }

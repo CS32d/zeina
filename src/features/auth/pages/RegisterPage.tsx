@@ -5,9 +5,7 @@ import { PhoneCall } from "lucide-react";
 
 import { Button, Input } from "@/components/ui";
 
-import { AuthLayout } from "../components/AuthLayout";
 import { PasswordFieldIcon } from "../components/PasswordFieldIcon";
-import { RegisterStepper } from "../components/RegisterStepper";
 import { useRegistrationStore } from "../store/registrationStore";
 import {
   validateFullName,
@@ -53,10 +51,6 @@ export default function RegisterPage() {
   };
 
   return (
-    <AuthLayout
-      title="إنشاء الحساب"
-      header={<RegisterStepper current="account" />}
-    >
       <form
         noValidate
         onSubmit={handleSubmit}
@@ -116,6 +110,5 @@ export default function RegisterPage() {
           </Link>
         </p>
       </form>
-    </AuthLayout>
   );
 }

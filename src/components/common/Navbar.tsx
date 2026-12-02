@@ -64,12 +64,10 @@ export function Navbar({
             (a, b) => b.intersectionRatio - a.intersectionRatio
           );
 
-        if (visibleSections.length > 0) {
-          setObservedSection({
-            locationKey: location.key,
-            id: visibleSections[0].target.id,
-          });
-        }
+        setObservedSection({
+          locationKey: location.key,
+          id: visibleSections[0]?.target.id ?? "",
+        });
       },
       {
         rootMargin: "-20% 0px -60% 0px",
@@ -161,6 +159,32 @@ export function Navbar({
               isSectionLink &&
               location.pathname === "/" &&
               activeSection === sectionId;
+
+            if (item.to === "/" || item.to === "/occasions") {
+              const isActive =
+                item.to === "/"
+                  ? location.pathname === "/" && activeSection !== "gallery"
+                  : location.pathname === "/occasions" ||
+                    location.pathname.startsWith("/occasions/") ||
+                    location.pathname === "/themes";
+
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={closeMenu}
+                  aria-current={isActive ? "page" : undefined}
+                  className={[
+                    navigationClass,
+                    isActive
+                      ? "bg-primary text-on-primary shadow-control"
+                      : "text-ink hover:bg-primary hover:text-on-primary",
+                  ].join(" ")}
+                >
+                  {item.label}
+                </Link>
+              );
+            }
 
             if (isSectionLink) {
               return (

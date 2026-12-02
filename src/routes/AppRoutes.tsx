@@ -3,6 +3,7 @@ import ProductsPage from "@/features/products/pages/ProductsPage";
 import PackageDetailsPage from "@/features/packages/pages/PackageDetailsPage";
 import PackagesPage from "@/features/packages/pages/PackagesPage";
 import OccasionDetailsPage from "@/features/occasion-details/pages/OccasionDetailsPage";
+import OccasionsPage from "@/features/occasions/pages/OccasionsPage";
 import DesignSystemPage from "@/features/dev/pages/DesignSystemPage";
 import { Link, Route, Routes } from "react-router";
 
@@ -11,6 +12,7 @@ import HomePage from "@/features/home/pages/HomePage";
 import ThemesPage from "@/features/themes/pages/ThemesPage";
 import BookingPage from "@/features/booking/pages/BookingPage";
 import LoginPage from "@/features/auth/pages/LoginPage";
+import { AuthEntryLayout } from "@/features/auth/components/AuthEntryLayout";
 import ProfilePage from "@/features/profile/pages/ProfilePage";
 import RegisterPage from "@/features/auth/pages/RegisterPage";
 import AccountInfoPage from "@/features/auth/pages/AccountInfoPage";
@@ -37,11 +39,14 @@ export default function AppRoutes() {
         <Route path="products" element={<ProductsPage />} />
         <Route path="products/:id" element={<ProductDetailsPage />} />
         <Route path="packages/:id" element={<PackageDetailsPage />} />
+        <Route path="occasions" element={<OccasionsPage />} />
         <Route path="occasions/:id" element={<OccasionDetailsPage />} />
         <Route path="booking" element={<BookingPage />} />
         <Route path="profile" element={<ProfilePage />} />
-        <Route path="login" element={<LoginPage />} />
-        <Route path="register" element={<RegisterPage />} />
+        <Route element={<AuthEntryLayout />}>
+          <Route path="login" element={<LoginPage />} />
+          <Route path="register" element={<RegisterPage />} />
+        </Route>
         <Route path="register/identity" element={<IdentityVerificationPage />} />
         <Route path="register/account-info" element={<AccountInfoPage />} />
         <Route path="register/pending" element={<IdentityReviewPage />} />

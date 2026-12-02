@@ -5,7 +5,6 @@ import { PhoneCall } from "lucide-react";
 
 import { Button, Input } from "@/components/ui";
 
-import { AuthLayout } from "../components/AuthLayout";
 import { PasswordFieldIcon } from "../components/PasswordFieldIcon";
 import { validatePhone, validatePassword } from "../utils/validation";
 
@@ -32,7 +31,6 @@ export default function LoginPage() {
   };
 
   return (
-    <AuthLayout title="تسجيل دخول">
       <form
         noValidate
         onSubmit={handleSubmit}
@@ -84,6 +82,5 @@ export default function LoginPage() {
           </Link>
         </p>
       </form>
-    </AuthLayout>
   );
 }
