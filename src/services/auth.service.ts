@@ -50,10 +50,11 @@ export const authService = {
     return data.data;
   },
 
-  async profile() {
+  async profile(signal?: AbortSignal) {
     const { data } =
       await api.get<ApiResponse<UserProfile>>(
-        "/auth/profile"
+        "/auth/profile",
+        { signal },
       );
 
     return data.data;

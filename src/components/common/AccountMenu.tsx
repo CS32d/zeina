@@ -45,6 +45,17 @@ export function AccountMenu() {
         <hr className="my-3 border-border" />
 
         <Link
+          to="/profile"
+          onClick={(event) => {
+            event.currentTarget.closest("details")?.removeAttribute("open");
+          }}
+          className="flex items-center gap-2 rounded-card px-3 py-2 text-sm text-primary hover:bg-primary-soft"
+        >
+          <UserRound size={18} />
+          الملف الشخصي
+        </Link>
+
+        <Link
           to="/register/pending"
           onClick={(event) => {
             event.currentTarget.closest("details")?.removeAttribute("open");
