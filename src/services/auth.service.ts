@@ -60,6 +60,22 @@ export const authService = {
     return data.data;
   },
 
+  async updateProfile(payload: {
+    name?: string;
+    phone?: string;
+  }) {
+    const { data } = await api.patch<ApiResponse<unknown>>(
+      "/users/me",
+      payload,
+    );
+
+    if (!data.success) {
+      throw new Error("Profile update failed");
+    }
+
+    return data.data;
+  },
+
   async logout() {
     const revision = useAuthStore.getState().revision;
 

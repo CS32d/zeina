@@ -1,4 +1,7 @@
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { EditProfileForm } from "../components/EditProfileForm";
+import { Pencil } from "lucide-react";
 import { Link, Navigate } from "react-router";
 import {
   UserRound,
@@ -49,6 +52,9 @@ function ProfileContent({
   userId: number;
   revision: number;
 }) {
+  const [editing, setEditing] = useState(false);
+  const [notice, setNotice] = useState("");
+
   const query = useQuery({
     queryKey: ["profile", userId, revision],
     queryFn: async ({ signal }) => {
@@ -68,6 +74,29 @@ function ProfileContent({
     gcTime: 0,
     staleTime: 0,
   });
+
+  useEffect(() => {
+    const profile = query.data;
+
+    if (!profile || query.isError) return;
+
+    const state = useAuthStore.getState();
+
+    if (
+      state.revision !== revision ||
+      state.user?.id !== profile.id
+    ) return;
+
+    useAuthStore.setState({
+      user: {
+        id: profile.id,
+        name: profile.name,
+        email: profile.email,
+        phone: profile.phone,
+        role: profile.role,
+      },
+    });
+  }, [query.data, query.isError, revision]);
 
   if (query.isPending) {
     return (
@@ -168,6 +197,39 @@ function ProfileContent({
                 تحديث
               </button>
             </div>
+
+            {notice && (
+              <p role="status" className="mb-4 rounded-card bg-green-50 p-3 text-sm text-green-700">
+                {notice}
+              </p>
+            )}
+
+            {!editing && (
+              <button
+                type="button"
+                disabled={query.isFetching}
+                onClick={() => {
+                  setNotice("");
+                  setEditing(true);
+                }}
+                className="mb-5 flex items-center gap-2 rounded-card border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-primary-soft disabled:opacity-50"
+              >
+                <Pencil size={18} />
+                تعديل المعلومات
+              </button>
+            )}
+
+            {editing && (
+              <EditProfileForm
+                profile={profile}
+                revision={revision}
+                onSaved={() => {
+                  setEditing(false);
+                  setNotice("تم حفظ معلومات الحساب بنجاح.");
+                }}
+                onCancel={() => setEditing(false)}
+              />
+            )}
 
             <div className="grid gap-5">
               <Input
