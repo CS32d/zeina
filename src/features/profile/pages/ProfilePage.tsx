@@ -140,11 +140,13 @@ function ProfileContent({
               توثيق الهوية
             </Link>
 
-            <div className="flex w-full items-center gap-3 rounded-card p-3 text-ink-muted">
+            <Link
+              to="/wallet"
+              className="flex w-full items-center gap-3 rounded-card p-3 text-primary hover:bg-primary-soft"
+            >
               <Wallet size={22} />
               المحفظة
-              <span className="ms-auto text-xs">قريباً</span>
-            </div>
+            </Link>
           </aside>
 
           <div className="rounded-card border border-border bg-surface p-5 shadow-sm md:p-8">
