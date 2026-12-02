@@ -10,6 +10,16 @@ export default defineConfig({
 
   plugins: [react(), tailwindcss()],
 
+  server: {
+    proxy: {
+      "/api": {
+        target: "https://event-decoration-rental-production.up.railway.app",
+        changeOrigin: true,
+        secure: true,
+      },
+    },
+  },
+
   resolve: {
     alias: {
       "@": fileURLToPath(
