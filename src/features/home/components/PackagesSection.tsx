@@ -4,7 +4,7 @@ import type { PackageData } from "../types";
 import { SectionHeader } from "./SectionHeader";
 import { DealCard } from "./DealCard";
 
-import meadow from "@/assets/home/decor-meadow.webp";
+import meadowHorizontal from "@/assets/home/decor-meadow-horizontal.png";
 
 interface PackagesSectionProps {
   packages: readonly PackageData[];
@@ -19,11 +19,17 @@ export function PackagesSection({ packages }: PackagesSectionProps) {
       aria-labelledby="packages-title"
       className="relative scroll-mt-24 overflow-hidden bg-[linear-gradient(to_left,var(--color-peach),var(--color-rose-light))] py-16 lg:py-section"
     >
-      <img
-        src={meadow}
-        alt=""
+      <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 inset-s-0 h-2/3 select-none object-cover opacity-70"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 select-none"
+        style={{
+          height: "clamp(150px, 18vw, 240px)",
+          backgroundImage: `url(${meadowHorizontal})`,
+          backgroundRepeat: "repeat-x",
+          backgroundPosition: "left bottom",
+          backgroundSize: "auto 100%",
+          opacity: 0.75,
+        }}
       />
 
       <div className="relative mx-auto w-full max-w-7xl px-6">
