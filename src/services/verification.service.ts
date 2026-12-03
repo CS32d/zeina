@@ -18,10 +18,12 @@ export const verificationService = {
     return data.data;
   },
 
-  async submit(image: File) {
+  /** The API requires both sides of the ID as multipart fields front/back. */
+  async submit({ front, back }: { front: File; back: File }) {
     const formData = new FormData();
 
-    formData.append("image", image);
+    formData.append("front", front);
+    formData.append("back", back);
 
     const { data } =
       await api.post<ApiResponse<unknown>>(

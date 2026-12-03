@@ -4,8 +4,8 @@ import { useSearchParams } from "react-router";
 import blossom from "@/assets/home/decor-blossom-branch.webp";
 import floralCorner from "@/assets/home/decor-floral-corner.webp";
 
-import { themeEventTypes, themePackages } from "@/mocks/themes";
-import { decorProducts } from "@/mocks/products";
+import { CatalogState } from "@/features/catalog/components/CatalogState";
+import { useEventTypes, useItems, usePackages } from "@/hooks/useCatalog";
 
 import { BookingCalendar } from "../components/BookingCalendar";
 import { BookingForm } from "../components/BookingForm";
@@ -16,45 +16,69 @@ import "../styles/booking.css";
 
 export default function BookingPage() {
   const [params] = useSearchParams();
+  const eventTypes = useEventTypes();
+  const packages = usePackages();
+  const items = useItems();
+
+  if (!eventTypes.data || !packages.data || !items.data) {
+    return (
+      <CatalogState
+        loading={
+          eventTypes.isLoading || packages.isLoading || items.isLoading
+        }
+        error={eventTypes.isError || packages.isError || items.isError}
+        onRetry={() => {
+          void eventTypes.refetch();
+          void packages.refetch();
+          void items.refetch();
+        }}
+      />
+    );
+  }
 
   return (
     <BookingContent
       key={params.toString()}
       params={params}
+      eventTypes={eventTypes.data}
+      packages={packages.data.entries}
+      products={items.data.entries}
     />
   );
 }
 
 function BookingContent({
   params,
+  eventTypes,
+  packages,
+  products,
 }: {
   params: URLSearchParams;
+  eventTypes: React.ComponentProps<typeof BookingForm>["eventTypes"];
+  packages: React.ComponentProps<typeof BookingForm>["packages"];
+  products: React.ComponentProps<typeof BookingForm>["products"];
 }) {
   const [draft, setDraft] = useState<BookingDraft>(() => {
-    const selectedPackage = themePackages.find(
+    const selectedPackage = packages.find(
       item => item.id === Number(params.get("packageId"))
     );
 
-    const selectedProduct = decorProducts.find(
+    const selectedProduct = products.find(
       item => item.id === Number(params.get("itemId"))
     );
 
-    const eventType = themeEventTypes.find(
+    const eventType = eventTypes.find(
       item => item.id === Number(params.get("occasionId"))
     );
 
     return {
       date: "",
-      eventTypeId:
-        selectedPackage?.eventTypeId ??
-        eventType?.id ??
-        null,
+      endDate: "",
+      eventTypeId: eventType?.id ?? null,
       packageId: selectedPackage?.id ?? null,
       itemId: selectedProduct?.id ?? null,
       setupMethod: null,
       address: "",
-      extras: [],
-      notes: "",
     };
   });
 
@@ -89,7 +113,7 @@ function BookingContent({
       return;
     }
 
-    if (draft.setupMethod === "team" && !draft.address.trim()) {
+    if (!draft.address.trim()) {
       setFeedback("يرجى إدخال عنوان المناسبة");
       return;
     }
@@ -118,6 +142,8 @@ function BookingContent({
         {reviewing ? (
           <BookingReviewPage
             draft={draft}
+            packages={packages}
+            products={products}
             quantities={quantities}
             onQuantity={(key, quantity) =>
               setQuantities(current => ({
@@ -147,13 +173,17 @@ function BookingContent({
           <>
         <BookingCalendar
           value={draft.date}
-          onChange={date =>
-            changeDraft({ ...draft, date })
+          endValue={draft.endDate}
+          onChange={(date, endDate) =>
+            changeDraft({ ...draft, date, endDate })
           }
         />
 
         <BookingForm
           draft={draft}
+          eventTypes={eventTypes}
+          packages={packages}
+          products={products}
           onChange={changeDraft}
           onReview={reviewBooking}
           feedback={feedback}

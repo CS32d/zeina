@@ -1,17 +1,29 @@
-import { bookingExtras } from "@/mocks/booking";
+import type { BookingQuote } from "@/types/booking.types";
 import type { BookingDraft } from "../types";
 import type { CartItem } from "./BookingCart";
 
 interface BookingSummaryProps {
   draft: BookingDraft;
   items: CartItem[];
+  quote?: BookingQuote;
+  quoteLoading?: boolean;
+  quoteError?: string;
+}
+
+function money(value: number | null | undefined, fallback = "—") {
+  return value === null || value === undefined
+    ? fallback
+    : `$${value.toFixed(2)}`;
 }
 
 export function BookingSummary({
   draft,
   items,
+  quote,
+  quoteLoading = false,
+  quoteError = "",
 }: BookingSummaryProps) {
-  const total = items.reduce(
+  const dailyTotal = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
   );
@@ -21,26 +33,22 @@ export function BookingSummary({
     0
   );
 
-  const extras = bookingExtras
-    .filter(extra => draft.extras.includes(extra.id))
-    .map(extra => extra.label)
-    .join("، ");
+  const waiting = quoteLoading && !quote;
 
   const rows = [
     ["الكمية في السلة", String(quantity)],
-    ["سعر التأجير اليومي", `$${total.toFixed(2)}`],
-    ["رسوم توصيل",
-      draft.setupMethod === "self" ? "$0" : "غير محددة"],
-    ["رسوم تركيب",
-      draft.setupMethod === "self" ? "$0" : "غير محددة"],
-    ["رسوم تأمين", "غير محددة"],
-    ["التاريخ", draft.date],
+    ["سعر التأجير اليومي", `$${dailyTotal.toFixed(2)}`],
+    ["عدد الأيام", quote?.days != null ? String(quote.days) : "—"],
+    ["إجمالي الإيجار", waiting ? "..." : money(quote?.rental)],
+    ["رسوم التوصيل والتركيب", waiting ? "..." : money(quote?.serviceFee, "$0")],
+    ["مبلغ التأمين", waiting ? "..." : money(quote?.insurance)],
+    ["من", draft.date],
+    ["إلى", draft.endDate || draft.date],
     ["العنوان", draft.address || "غير محدد"],
     ["طريقة التجهيز",
       draft.setupMethod === "team"
         ? "فريق المنصة"
-        : "تركيب ذاتي"],
-    ["الإضافات", extras || "لا يوجد"],
+        : "استلام وتركيب ذاتي"],
   ];
 
   return (
@@ -62,26 +70,20 @@ export function BookingSummary({
           ))}
         </dl>
 
-        {draft.notes && (
-          <p className="summary-notes">
-            الملاحظات: {draft.notes}
-          </p>
-        )}
-
         <div className="summary-total">
-          <span>مجموع الإيجار اليومي</span>
-          <strong dir="ltr">${total.toFixed(2)}</strong>
+          <span>المبلغ الإجمالي</span>
+          <strong dir="ltr">
+            {waiting ? "..." : money(quote?.total)}
+          </strong>
         </div>
 
-        <p className="summary-notice">
-          السعر تجريبي ولا يشمل الرسوم غير المحددة
-          أو تكلفة الإضافات. يتم تحديد المبلغ النهائي
-          عند الربط مع نظام الحجز.
-        </p>
+        {quoteError && (
+          <p className="summary-notice" role="alert">{quoteError}</p>
+        )}
 
         <p className="summary-notice">
-          يتم احتجاز مبلغ التأمين حتى إرجاع القطع
-          وفحص حالتها.
+          عند التأكيد يُحتجز المبلغ الإجمالي من المحفظة، ويُحتجز
+          مبلغ التأمين حتى إرجاع القطع وفحص حالتها.
         </p>
       </div>
     </aside>

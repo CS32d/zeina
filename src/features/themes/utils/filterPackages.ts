@@ -31,7 +31,11 @@ export function filterPackages(
       if (query && !`${item.name} ${item.description ?? ""}`.toLowerCase().includes(query)) {
         return false;
       }
-      if (filters.eventTypeId !== null && item.eventTypeId !== filters.eventTypeId) return false;
+      if (
+        filters.eventTypeId !== null &&
+        item.eventTypeId !== null &&
+        item.eventTypeId !== filters.eventTypeId
+      ) return false;
       if (filters.packageTypeId !== null && item.packageTypeId !== filters.packageTypeId) return false;
       if (filters.decorItemId !== null && !item.decorItemIds.includes(filters.decorItemId)) return false;
       if (filters.colorId !== null && !item.colorIds.includes(filters.colorId)) return false;

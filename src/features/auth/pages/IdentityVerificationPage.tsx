@@ -9,38 +9,55 @@ import { RegisterStepper } from "../components/RegisterStepper";
 import type { VerificationContext } from "../components/VerificationGate";
 import { useRegistrationStore } from "../store/registrationStore";
 
+const accepted = ["image/jpeg", "image/png", "image/webp"] as const;
+
+function validate(file: File): string {
+  if (!(accepted as readonly string[]).includes(file.type)) {
+    return "يرجى اختيار صورة بصيغة JPG أو PNG أو WebP.";
+  }
+
+  if (file.size > 5 * 1024 * 1024 || file.size === 0) {
+    return "يجب أن يكون حجم الصورة صالحاً ولا يتجاوز 5 ميغابايت.";
+  }
+
+  return "";
+}
+
 export default function IdentityVerificationPage() {
   const navigate = useNavigate();
   const { verification } = useOutletContext<VerificationContext>();
-  const { image, setImage } = useRegistrationStore();
+  const { front, back, setFront, setBack } = useRegistrationStore();
+  const [frontError, setFrontError] = useState("");
+  const [backError, setBackError] = useState("");
   const [error, setError] = useState("");
 
-  const handleImage = (file: File | null) => {
+  const handle = (
+    file: File | null,
+    set: (file: File | null) => void,
+    setFieldError: (message: string) => void,
+  ) => {
     setError("");
+    setFieldError("");
 
     if (!file) {
-      setImage(null);
+      set(null);
       return;
     }
 
-    if (!["image/jpeg", "image/png"].includes(file.type)) {
-      setImage(null);
-      setError("يرجى اختيار صورة بصيغة JPG أو PNG.");
+    const problem = validate(file);
+
+    if (problem) {
+      set(null);
+      setFieldError(problem);
       return;
     }
 
-    if (file.size > 5 * 1024 * 1024 || file.size === 0) {
-      setImage(null);
-      setError("يجب أن يكون حجم الصورة صالحاً ولا يتجاوز 5 ميغابايت.");
-      return;
-    }
-
-    setImage(file);
+    set(file);
   };
 
   const handleContinue = () => {
-    if (!image) {
-      setError("يرجى رفع صورة الهوية أولاً.");
+    if (!front || !back) {
+      setError("يرجى رفع الوجه الأمامي والخلفي للهوية.");
       return;
     }
 
@@ -61,15 +78,31 @@ export default function IdentityVerificationPage() {
         )}
 
         <FileDropzone
-          title="اضغط لرفع صورة الهوية"
-          hint="يدعم (PNG, JPG) حتى 5 ميغابايت"
-          file={image}
-          onChange={handleImage}
-          error={error}
+          title="اضغط لرفع الوجه الأمامي للهوية"
+          hint="يدعم (PNG, JPG, WebP) حتى 5 ميغابايت"
+          accept={accepted}
+          file={front}
+          onChange={(file) => handle(file, setFront, setFrontError)}
+          error={frontError}
         />
 
+        <FileDropzone
+          title="اضغط لرفع الوجه الخلفي للهوية"
+          hint="يدعم (PNG, JPG, WebP) حتى 5 ميغابايت"
+          accept={accepted}
+          file={back}
+          onChange={(file) => handle(file, setBack, setBackError)}
+          error={backError}
+        />
+
+        {error && (
+          <p role="alert" className="text-center text-caption text-error">
+            {error}
+          </p>
+        )}
+
         <p className="text-center text-caption text-ink-muted">
-          تستخدم صورة الهوية للتحقق من حسابك فقط.
+          تستخدم صورتا الهوية للتحقق من حسابك فقط.
         </p>
 
         <Button fullWidth onClick={handleContinue}>

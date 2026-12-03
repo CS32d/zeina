@@ -1,7 +1,13 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
-import { themePackages } from "@/mocks/themes";
-import { decorProducts } from "@/mocks/products";
+import { Alert } from "@/components/ui";
+import type { ThemePackage } from "@/features/themes/types";
+import { useBookingQuote, useCreateBooking } from "@/hooks/useBookings";
+import { getBookingErrorMessage } from "@/services/bookings.service";
+import type {
+  CreateBookingPayload,
+  QuotePayload,
+} from "@/types/booking.types";
 
 import {
   BookingCart,
@@ -17,6 +23,8 @@ import "../styles/booking-review.css";
 
 interface BookingReviewProps {
   draft: BookingDraft;
+  packages: readonly ThemePackage[];
+  products: readonly ThemePackage[];
   quantities: Record<string, number>;
   onQuantity: (key: string, quantity: number) => void;
   onRemove: (item: CartItem) => void;
@@ -25,20 +33,24 @@ interface BookingReviewProps {
 
 export default function BookingReviewPage({
   draft,
+  packages,
+  products,
   quantities,
   onQuantity,
   onRemove,
   onBack,
 }: BookingReviewProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [submitError, setSubmitError] = useState("");
+  const createBooking = useCreateBooking();
 
   const items: CartItem[] = [];
 
-  const selectedPackage = themePackages.find(
+  const selectedPackage = packages.find(
     item => item.id === draft.packageId
   );
 
-  const selectedProduct = decorProducts.find(
+  const selectedProduct = products.find(
     item => item.id === draft.itemId
   );
 
@@ -52,7 +64,8 @@ export default function BookingReviewPage({
       name: selectedPackage.name,
       image: selectedPackage.imageUrl ?? "",
       price: selectedPackage.dailyPrice,
-      quantity: quantities[key] ?? 1,
+      // The API books packages one of each.
+      quantity: 1,
     });
   }
 
@@ -70,6 +83,50 @@ export default function BookingReviewPage({
     });
   }
 
+  const quotePayload: QuotePayload | null =
+    items.length > 0 && draft.setupMethod
+      ? {
+          startDate: draft.date,
+          endDate: draft.endDate || draft.date,
+          fulfillment:
+            draft.setupMethod === "team" ? "DELIVERY" : "SELF_PICKUP",
+          items: items
+            .filter(item => item.kind === "item")
+            .map(item => ({
+              itemId: item.id,
+              quantity: item.quantity,
+            })),
+          packageIds: items
+            .filter(item => item.kind === "package")
+            .map(item => item.id),
+        }
+      : null;
+
+  const quote = useBookingQuote(quotePayload);
+
+  const canConfirm =
+    quotePayload !== null &&
+    draft.eventTypeId !== null &&
+    quote.data?.available === true &&
+    !createBooking.isPending;
+
+  function confirm() {
+    if (!quotePayload || draft.eventTypeId === null) return;
+
+    const payload: CreateBookingPayload = {
+      ...quotePayload,
+      eventTypeId: draft.eventTypeId,
+      address: draft.address.trim(),
+    };
+
+    setSubmitError("");
+
+    createBooking.mutate(payload, {
+      onSuccess: () => dialogRef.current?.showModal(),
+      onError: error => setSubmitError(getBookingErrorMessage(error)),
+    });
+  }
+
   return (
     <>
       <BookingCart
@@ -77,10 +134,37 @@ export default function BookingReviewPage({
         onQuantity={onQuantity}
         onRemove={onRemove}
         onEdit={onBack}
-        onConfirm={() => dialogRef.current?.showModal()}
+        onConfirm={() => {
+          if (canConfirm) confirm();
+        }}
       />
 
-      <BookingSummary draft={draft} items={items} />
+      <BookingSummary
+        draft={draft}
+        items={items}
+        quote={quote.data}
+        quoteLoading={quote.isFetching}
+        quoteError={
+          quote.isError ? getBookingErrorMessage(quote.error) : ""
+        }
+      />
+
+      {quote.data && !quote.data.available && (
+        <Alert variant="info">
+          الكمية غير متوفرة في الفترة المختارة
+          {quote.data.shortages.length > 0
+            ? `: ${quote.data.shortages.join("، ")}`
+            : ""}
+        </Alert>
+      )}
+
+      {quote.data?.walletCovers === false && (
+        <Alert variant="info">
+          رصيد المحفظة لا يغطي المبلغ المطلوب، اشحن المحفظة قبل التأكيد.
+        </Alert>
+      )}
+
+      {submitError && <Alert variant="info">{submitError}</Alert>}
 
       <BookingConfirmation
         dialogRef={dialogRef}

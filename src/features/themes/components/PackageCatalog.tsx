@@ -2,16 +2,16 @@
 
 import { DealCard } from "@/features/home/components";
 import { Button, SearchInput } from "@/components/ui";
-import { themeEventTypes } from "@/mocks/themes";
 import floralCorner from "@/assets/home/decor-floral-corner.webp";
 import { ThemesFilters } from "./ThemesFilters";
 import { useThemeFilters } from "../hooks/useThemeFilters";
 
-import type { ThemePackage } from "../types";
+import type { ThemeEventType, ThemePackage } from "../types";
 import "../styles/package-catalog.css";
 
 interface PackageCatalogProps {
   packages: readonly ThemePackage[];
+  eventTypes: readonly ThemeEventType[];
   initialEventTypeId: number | null;
   heading?: string;
   variant?: "packages" | "products";
@@ -19,6 +19,7 @@ interface PackageCatalogProps {
 
 export function PackageCatalog({
   packages,
+  eventTypes,
   initialEventTypeId,
   heading,
   variant = "packages",
@@ -26,7 +27,7 @@ export function PackageCatalog({
   const { draft, applied, search, results, setSearch, updateDraft, apply, clear } =
     useThemeFilters(packages, initialEventTypeId);
 
-  const eventType = themeEventTypes.find((type) => type.id === applied.eventTypeId);
+  const eventType = eventTypes.find((type) => type.id === applied.eventTypeId);
   const title = heading ?? (eventType ? `مناسبات ${eventType.name}` : "كل المناسبات");
 
   return (
@@ -67,6 +68,7 @@ export function PackageCatalog({
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
           <ThemesFilters
             filters={draft}
+            eventTypes={eventTypes}
             onChange={updateDraft}
             onApply={apply}
             onClear={clear}
