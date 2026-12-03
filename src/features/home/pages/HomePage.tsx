@@ -1,3 +1,4 @@
+import { occasions, packages, products } from "@/mocks/home";
 import { ScrollReveal } from "@/components/common/ScrollReveal";
 import {
   GallerySection,
@@ -12,13 +13,13 @@ export default function HomePage() {
     <>
       <HeroSection />
       <ScrollReveal>
-        <OccasionsSection />
+        <OccasionsSection occasions={occasions} />
       </ScrollReveal>
       <ScrollReveal>
-        <PackagesSection />
+        <PackagesSection packages={packages} />
       </ScrollReveal>
       <ScrollReveal>
-        <ProductsSection />
+        <ProductsSection products={products} />
       </ScrollReveal>
       <ScrollReveal>
         <GallerySection />

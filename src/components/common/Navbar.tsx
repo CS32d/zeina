@@ -1,4 +1,5 @@
 import { AccountMenu } from "./AccountMenu";
+import { BrandLogo } from "./BrandLogo";
 import { useAuthStore } from "@/stores/auth.store";
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
@@ -122,9 +123,9 @@ export function Navbar({
           to="/"
           dir="ltr"
           onClick={closeMenu}
-          className="shrink-0 font-display text-xl font-bold text-plum"
+          className="shrink-0"
         >
-          EVENTS BOX
+          <BrandLogo />
         </Link>
 
         {/* Mobile Menu Button */}

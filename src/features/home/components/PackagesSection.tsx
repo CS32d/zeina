@@ -1,25 +1,17 @@
-import { useLayoutEffect, useRef } from "react";
+import { useRtlCarousel } from "@/hooks/useRtlCarousel";
 
-import { packages } from "@/mocks/home";
+import type { PackageData } from "../types";
 import { SectionHeader } from "./SectionHeader";
 import { DealCard } from "./DealCard";
 
 import meadow from "@/assets/home/decor-meadow.webp";
 
-export function PackagesSection() {
-  const scrollerRef = useRef<HTMLDivElement>(null);
+interface PackagesSectionProps {
+  packages: readonly PackageData[];
+}
 
-  // Always start at the RTL start edge (first card on the right).
-  useLayoutEffect(() => {
-    if (scrollerRef.current) scrollerRef.current.scrollLeft = 0;
-  }, []);
-
-  const scrollByCard = (direction: 1 | -1) => {
-    scrollerRef.current?.scrollBy({
-      left: direction * -320,
-      behavior: "smooth",
-    });
-  };
+export function PackagesSection({ packages }: PackagesSectionProps) {
+  const { scrollerRef, onPrev, onNext } = useRtlCarousel(320);
 
   return (
     <section
@@ -38,8 +30,8 @@ export function PackagesSection() {
         <SectionHeader
           title="باقات صُممت لتناسب لحظاتك"
           subtitle="لكل لحظة طابعها، ولكل احتفال تفاصيله."
-          onPrev={() => scrollByCard(-1)}
-          onNext={() => scrollByCard(1)}
+          onPrev={onPrev}
+          onNext={onNext}
         />
 
         <div

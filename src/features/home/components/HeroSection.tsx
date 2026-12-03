@@ -1,13 +1,14 @@
 
 import { Link } from "react-router";
 import { motion } from "motion/react";
-import { Sparkles } from "lucide-react";
+import { Sparkle } from "lucide-react";
 
 import heroImage from "@/assets/home/hero.jpg";
 import floralCorner from "@/assets/home/decor-floral-corner.webp";
 import blossomBranch from "@/assets/home/decor-blossom-branch.webp";
 
 import HeroLines from "./HeroLines";
+import { HeroImage } from "./HeroImage";
 
 const primaryActionClass = [
   "inline-flex min-h-13 min-w-40 items-center justify-center",
@@ -29,7 +30,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-     className="relative overflow-visible bg-surface"
+     className="relative overflow-visible bg-page"
     >
       {/* Decorative Lines */}
       <HeroLines />
@@ -50,24 +51,25 @@ export function HeroSection() {
       />
 
       {/* Hero Content */}
-      <div className="relative z-20 mx-auto grid w-full max-w-7xl items-center gap-10 px-6 pb-16 pt-20 lg:grid-cols-2 lg:pb-24 lg:pt-24">
+      <div dir="rtl"
+        className="relative z-20 grid w-full items-center gap-8 pb-4 pt-16 lg:grid-cols-[minmax(0,54fr)_minmax(0,46fr)] lg:gap-0 lg:pt-20">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="space-y-6"
+          className="min-w-0 space-y-6 px-6 sm:px-10 lg:ps-[clamp(2rem,8vw,8rem)] lg:pe-8 lg:pb-16"
         >
-          <Sparkles
-            size={36}
-            aria-hidden="true"
-            className="fill-secondary text-secondary"
-          />
+          <div className="flex items-center gap-3">
+            <h1 className="min-w-0 text-3xl text-heading sm:text-4xl lg:text-[clamp(2rem,3vw,3rem)]">
+              نصنع لحظات تُبقى في الذاكرة .........
+            </h1>
 
-          <h1 className="text-4xl text-heading sm:text-5xl lg:text-hero">
-            نصنع لحظات تُبقى في
-            <br />
-            الذاكرة .........
-          </h1>
+            <Sparkle
+              aria-hidden="true"
+              strokeWidth={0.75}
+              className="size-12 shrink-0 rotate-12 fill-secondary text-secondary sm:size-16"
+            />
+          </div>
 
           <p className="max-w-md text-ink-secondary">
             من أول فكرة إلى آخر تفصيلة، نرتّب احتفالك بذوق واهتمام لتعيشي
@@ -85,17 +87,10 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.97 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-        >
-          <img
-            src={heroImage}
-            alt="تنسيق بالونات وقوس مزخرف لحفلة عيد ميلاد"
-            className="aspect-square w-full rounded-panel object-cover shadow-card"
-          />
-        </motion.div>
+        <HeroImage
+          src={heroImage}
+          alt="تنسيق بالونات وقوس مزخرف لحفلة عيد ميلاد"
+        />
       </div>
 
       {/* Blossom Decoration */}

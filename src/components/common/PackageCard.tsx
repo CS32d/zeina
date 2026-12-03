@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { CardActions } from "./CardActions";
 
 export interface PackageCardProps {
   title: string;
@@ -49,16 +49,11 @@ export function PackageCard({
           {description}
         </p>
 
-        <p className="font-bold text-primary">
-          {priceLabel}
-        </p>
-
-        <Link
+        <CardActions
+          priceLabel={priceLabel}
           to={to}
-          className="mt-auto rounded-control bg-primary px-4 py-2 text-center font-bold text-on-primary hover:bg-primary-hover"
-        >
-          عرض التفاصيل
-        </Link>
+          className="mt-auto"
+        />
 
         {rating !== undefined && (
           <p className="flex items-center justify-center gap-2 text-caption text-ink-secondary">

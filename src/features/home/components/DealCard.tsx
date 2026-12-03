@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { CardActions } from "@/components/common/CardActions";
 import { Star } from "lucide-react";
 
 export interface DealCardProps {
@@ -74,15 +74,11 @@ export function DealCard({
           ))}
         </p>
 
-        <div className="mt-2 flex items-center gap-3">
-          <Link
-            to={to}
-            className="flex-1 rounded-pill bg-primary px-4 py-2.5 text-center text-caption font-bold text-on-primary transition-colors hover:bg-primary-hover active:bg-primary-active"
-          >
-            عرض التفاصيل
-          </Link>
-          <p className="text-xl font-bold text-primary">{price} $</p>
-        </div>
+        <CardActions
+          priceLabel={`${price} $`}
+          to={to}
+          className="mt-2"
+        />
 
         <p className="mt-1 flex items-center justify-center gap-1 text-caption text-ink-secondary">
           <span aria-hidden="true" className="flex items-center gap-0.5">

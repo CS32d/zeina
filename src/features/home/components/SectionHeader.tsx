@@ -1,4 +1,4 @@
-import { IconButton } from "@/components/ui";
+import { CarouselControls } from "@/components/common/CarouselControls";
 
 export interface SectionHeaderProps {
   title: string;
@@ -14,8 +14,6 @@ export function SectionHeader({
   onPrev,
   onNext,
 }: SectionHeaderProps) {
-  const withArrows = Boolean(onPrev && onNext);
-
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div className="space-y-2">
@@ -25,19 +23,8 @@ export function SectionHeader({
         )}
       </div>
 
-      {withArrows && (
-        <div className="flex items-center gap-2">
-          {/* RTL: "next" moves the scroller towards the left */}
-          <IconButton
-            label="التالي"
-            direction="left"
-            onClick={onNext}
-          />
-          <IconButton
-            label="السابق"
-            onClick={onPrev}
-          />
-        </div>
+      {onPrev && onNext && (
+        <CarouselControls onPrev={onPrev} onNext={onNext} />
       )}
     </div>
   );

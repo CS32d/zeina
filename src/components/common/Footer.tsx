@@ -1,4 +1,5 @@
 import { FooterSocialLinks } from "./FooterSocialLinks";
+import { BrandLogo } from "./BrandLogo";
 import "./footer.css";
 import { Link } from "react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
@@ -19,7 +20,7 @@ const headingClass = "font-sans text-lg font-bold text-on-primary";
 
 const linkClass = [
   "block text-base text-on-primary/90",
-  "transition-colors hover:text-on-primary hover:underline",
+  "transition-colors duration-300 hover:text-secondary focus-visible:text-secondary motion-safe:transition-[color,transform] motion-safe:hover:-translate-x-1",
 ].join(" ");
 
 export function Footer({
@@ -44,9 +45,12 @@ export function Footer({
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="space-y-4">
-            <h2 dir="ltr" className="text-end font-sans text-xl font-bold">
-              EVENTS BOX
-            </h2>
+            <Link
+              to="/"
+              className="inline-flex items-center transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+            >
+              <BrandLogo className="brightness-0 invert" />
+            </Link>
             <p className="text-base leading-relaxed text-on-primary/90">
               {tagline}
             </p>
