@@ -30,7 +30,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-     className="relative overflow-visible bg-page"
+     className="relative overflow-x-clip overflow-y-visible bg-page"
     >
       {/* Decorative Lines */}
       <HeroLines />
@@ -40,19 +40,19 @@ export function HeroSection() {
         src={floralCorner}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -top-8 inset-s-0 z-10 w-40 select-none opacity-90 sm:w-52 lg:w-64"
+        className="pointer-events-none absolute top-0 lg:-top-8 inset-s-0 z-10 w-20 max-h-[88px] object-contain object-top select-none opacity-90 sm:w-32 sm:max-h-32 lg:w-64 lg:max-h-none"
       />
 
       <img
         src={floralCorner}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -top-8 inset-e-0 z-10 w-40 -scale-x-100 select-none opacity-90 sm:w-52 lg:w-64"
+        className="pointer-events-none absolute top-0 lg:-top-8 inset-e-0 z-10 w-20 max-h-[88px] object-contain object-top -scale-x-100 select-none opacity-90 sm:w-32 sm:max-h-32 lg:w-64 lg:max-h-none"
       />
 
       {/* Hero Content */}
       <div dir="rtl"
-        className="relative z-20 grid w-full items-center gap-8 pb-4 pt-16 lg:grid-cols-[minmax(0,54fr)_minmax(0,46fr)] lg:gap-0 lg:pt-20">
+        className="relative z-20 grid w-full items-center gap-8 pb-4 pt-28 sm:pt-36 lg:grid-cols-[minmax(0,54fr)_minmax(0,46fr)] lg:gap-0 lg:pt-20">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -67,7 +67,7 @@ export function HeroSection() {
             <Sparkle
               aria-hidden="true"
               strokeWidth={0.75}
-              className="size-12 shrink-0 rotate-12 fill-secondary text-secondary sm:size-16"
+              className="size-8 shrink-0 rotate-12 fill-secondary text-secondary sm:size-12 lg:size-16"
             />
           </div>
 
