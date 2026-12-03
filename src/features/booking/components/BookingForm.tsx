@@ -1,4 +1,4 @@
-import { Button, Input } from "@/components/ui";
+import { Alert, Button, Checkbox, Input, Radio, Textarea } from "@/components/ui";
 
 import { FilterAccordion } from
   "@/features/themes/components/FilterAccordion";
@@ -99,24 +99,24 @@ export function BookingForm({
         <legend>طريقة التجهيز *</legend>
 
         {setupMethods.map(method => (
-          <label
+          <Radio
             key={method.id}
-            className="booking-radio"
-          >
-            <input
-              type="radio"
-              name="setup-method"
-              checked={draft.setupMethod === method.id}
-              onChange={() =>
-                update("setupMethod", method.id)
-              }
-            />
-
-            <span>
-              <strong>{method.title}</strong>
-              <small>{method.description}</small>
-            </span>
-          </label>
+            name="setup-method"
+            checked={draft.setupMethod === method.id}
+            onChange={() =>
+              update("setupMethod", method.id)
+            }
+            label={
+              <span className="flex flex-col">
+                <strong className="font-semibold text-primary">
+                  {method.title}
+                </strong>
+                <small className="text-caption text-ink-secondary">
+                  {method.description}
+                </small>
+              </span>
+            }
+          />
         ))}
       </fieldset>
 
@@ -133,47 +133,37 @@ export function BookingForm({
         <legend>إضافات اختيارية</legend>
 
         {bookingExtras.map(extra => (
-          <label key={extra.id} className="booking-checkbox">
-            <input
-              type="checkbox"
-              checked={draft.extras.includes(extra.id)}
-              onChange={event =>
-                update(
-                  "extras",
-                  event.target.checked
-                    ? [...draft.extras, extra.id]
-                    : draft.extras.filter(id => id !== extra.id)
-                )
-              }
-            />
-
-            {extra.label}
-          </label>
+          <Checkbox
+            key={extra.id}
+            label={extra.label}
+            checked={draft.extras.includes(extra.id)}
+            onChange={event =>
+              update(
+                "extras",
+                event.target.checked
+                  ? [...draft.extras, extra.id]
+                  : draft.extras.filter(id => id !== extra.id)
+              )
+            }
+          />
         ))}
       </fieldset>
 
-      <label className="booking-notes">
-        ملاحظات
-
-        <textarea
-          rows={4}
-          placeholder="اكتب ملاحظاتك"
-          value={draft.notes}
-          onChange={event =>
-            update("notes", event.target.value)
-          }
-        />
-      </label>
+      <Textarea
+        label="ملاحظات"
+        rows={4}
+        placeholder="اكتب ملاحظاتك"
+        value={draft.notes}
+        onChange={event =>
+          update("notes", event.target.value)
+        }
+      />
 
       <Button fullWidth onClick={onReview}>
         مراجعة الحجز
       </Button>
 
-      {feedback && (
-        <p className="booking-feedback" role="status">
-          {feedback}
-        </p>
-      )}
+      {feedback && <Alert variant="info">{feedback}</Alert>}
     </section>
   );
 }

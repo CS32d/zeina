@@ -1,24 +1,15 @@
-import { useLayoutEffect, useRef } from "react";
+import { useRtlCarousel } from "@/hooks/useRtlCarousel";
 import { Link } from "react-router";
 
-import { occasions } from "@/mocks/home";
+import type { EventTypeData } from "../types";
 import { SectionHeader } from "./SectionHeader";
 
-export function OccasionsSection() {
-  const scrollerRef = useRef<HTMLDivElement>(null);
+interface OccasionsSectionProps {
+  occasions: readonly EventTypeData[];
+}
 
-  // Always start at the RTL start edge (first card on the right).
-  useLayoutEffect(() => {
-    if (scrollerRef.current) scrollerRef.current.scrollLeft = 0;
-  }, []);
-
-  const scrollByCard = (direction: 1 | -1) => {
-    // RTL: "next" scrolls towards the left (negative scrollLeft)
-    scrollerRef.current?.scrollBy({
-      left: direction * -280,
-      behavior: "smooth",
-    });
-  };
+export function OccasionsSection({ occasions }: OccasionsSectionProps) {
+  const { scrollerRef, onPrev, onNext } = useRtlCarousel(280);
 
   return (
     <section
@@ -30,8 +21,8 @@ export function OccasionsSection() {
         <SectionHeader
           title="اختار مناسبتك"
           subtitle="لكل لحظة طابعها، ولكل احتفال تفاصيله."
-          onPrev={() => scrollByCard(-1)}
-          onNext={() => scrollByCard(1)}
+          onPrev={onPrev}
+          onNext={onNext}
         />
 
         <div

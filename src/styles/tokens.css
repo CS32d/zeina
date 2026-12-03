@@ -46,33 +46,51 @@
   --color-info-soft: #F3F0ED;
   --color-disabled: #6B6C7E;
 
-  /* Additional brand palette from Figma */
+  /* Sidebar and table palette (Figma, dashboard only) */
+  --color-sidebar: #2D1B22;
+  --color-sidebar-hover: #3A202A;
+  --color-sidebar-active: #5B2438;
+  --color-sidebar-text: #F3ECEE;
+  --color-sidebar-text-muted: #CDBFC4;
+  --color-table-header: #F4EFF1;
+  --color-table-row: #FCF9FA;
+  --color-table-row-selected: #F4EAEE;
+
+  /* Page-level colors not in Figma, kept as named tokens */
   --color-plum: #4A2C6B;
-  --color-berry: #D4608A;
-  --color-blush: #F7E6ED;
-  --color-cream: #FFF9F4;
   --color-gold: #C9A24B;
   --color-charcoal: #29252D;
+  --color-star: #FFB900;
+  --color-calendar-available: #A1C7AA;
+  --color-calendar-pending: #DBB66C;
+  --color-rose-soft: #E8D0D3;
+  --color-rose-light: #EDD2D2;
+  --color-sand: #F1EAE0;
+  --color-peach: #F2E6DE;
+  --color-neutral-soft: #F5F3F3;
+  --color-neutral-line: #E8E5E5;
+  --color-neutral-muted: #B7B7B7;
 
   /* Font family */
   --font-sans: "Cairo", sans-serif;
+  --font-display: "Aref Ruqaa", "Cairo", serif;
 
   /* Semantic typography */
   --text-hero: 3rem;
-  --text-hero--line-height: 1.2;
+  --text-hero--line-height: 2.8125rem;
   --text-hero--font-weight: 700;
 
-  --text-heading-1: 2.5rem;
+  --text-heading-1: 3rem;
   --text-heading-1--line-height: 2.8125rem;
   --text-heading-1--font-weight: 700;
 
   --text-heading-2: 2.25rem;
   --text-heading-2--line-height: 2.5rem;
-  --text-heading-2--font-weight: 600;
+  --text-heading-2--font-weight: 700;
 
   --text-heading-3: 1.875rem;
   --text-heading-3--line-height: 2.25rem;
-  --text-heading-3--font-weight: 600;
+  --text-heading-3--font-weight: 700;
 
   --text-heading-4: 1.125rem;
   --text-heading-4--line-height: 1.3125rem;
@@ -98,9 +116,13 @@
   --text-caption--line-height: 1.25rem;
   --text-caption--font-weight: 400;
 
+  --text-kpi: 1.25rem;
+  --text-kpi--line-height: 1.5rem;
+  --text-kpi--font-weight: 600;
+
   /* Spacing */
   --spacing: 0.25rem;
-  --spacing-section: 6rem;
+  --spacing-section: 6rem; /* Figma spacing/96 */
 
   /* Border radius */
   --radius-card: 0.75rem;

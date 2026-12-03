@@ -30,7 +30,7 @@ export default function HeroLines() {
           key={index}
           d={path}
           transform={`translate(0 ${offset})`}
-          stroke="#B99A68"
+          stroke="var(--color-accent)"
           strokeWidth="1.4"
           strokeLinecap="round"
           fill="none"

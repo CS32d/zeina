@@ -27,7 +27,7 @@ export function CategoryCard({
       </div>
 
       <div className="flex flex-1 flex-col items-center gap-3 p-4 text-center">
-        <h3 className="text-heading-4 text-heading">
+        <h3 className="font-display text-heading-4 text-heading">
           {title}
         </h3>
 

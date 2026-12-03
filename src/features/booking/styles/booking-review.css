@@ -21,7 +21,7 @@
 .booking-cart h2 {
   font-size: 40px;
   font-weight: 600;
-  color: #080B30;
+  color: var(--color-body);
   margin-bottom: 20px;
 }
 
@@ -67,7 +67,7 @@
   align-items: center;
   gap: 12px;
   font-size: 16px;
-  color: #080B30;
+  color: var(--color-body);
 }
 
 .cart-product img {
@@ -81,40 +81,6 @@
 .cart-price {
   font-size: 14px;
   text-align: center;
-}
-
-.cart-quantity,
-.cart-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-
-.cart-quantity button {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  background: var(--color-primary);
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background-color 400ms ease,
-              transform 400ms ease;
-}
-
-.cart-quantity button:disabled {
-  opacity: .4;
-  cursor: not-allowed;
-}
-
-.cart-actions button {
-  color: var(--color-primary);
-  cursor: pointer;
-  transition: color 400ms ease,
-              transform 400ms ease;
 }
 
 .cart-buttons {
@@ -137,7 +103,7 @@
 
 .booking-summary-card h3 {
   font-size: 24px;
-  color: #080B30;
+  color: var(--color-body);
   font-weight: 600;
   margin-bottom: 24px;
 }
@@ -216,7 +182,7 @@
 
 .confirmation-content h2 {
   font-size: clamp(22px, 3vw, 30px);
-  color: #080B30;
+  color: var(--color-body);
   font-weight: 700;
 }
 
@@ -261,14 +227,6 @@
     box-shadow: 0 6px 16px rgb(112 45 67 / 12%);
   }
 
-  .cart-actions button:hover {
-    transform: translateY(-3px);
-  }
-
-  .cart-quantity button:not(:disabled):hover {
-    transform: scale(1.1);
-    background: var(--color-primary-hover);
-  }
 }
 
 @media (max-width: 1100px) {

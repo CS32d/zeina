@@ -60,26 +60,6 @@
   margin-bottom: 24px;
 }
 
-.calendar-navigation button {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--color-primary);
-  color: white;
-  font-size: 24px;
-  cursor: pointer;
-  transition: background-color 400ms ease,
-              transform 400ms ease;
-}
-
-.calendar-navigation button:disabled {
-  background: var(--color-primary-soft);
-  color: var(--color-ink-muted);
-  cursor: default;
-}
-
 .calendar-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -102,7 +82,7 @@
   place-items: center;
   border-radius: 50%;
   font-size: 14px;
-  background: #f5f3f3;
+  background: var(--color-neutral-soft);
   color: var(--color-ink);
   cursor: pointer;
   transition: background-color 400ms ease,
@@ -112,16 +92,16 @@
 
 .calendar-day.booked,
 .calendar-legend .booked {
-  background: #A1C7AA;
+  background: var(--color-calendar-available);
 }
 
 .calendar-day.partial,
 .calendar-legend .partial {
-  background: #DBB66C;
+  background: var(--color-calendar-pending);
 }
 
 .calendar-day.past {
-  color: #b7b7b7;
+  color: var(--color-neutral-muted);
   background: transparent;
 }
 
@@ -156,7 +136,7 @@
 }
 
 .calendar-legend .available {
-  background: #e8e5e5;
+  background: var(--color-neutral-line);
 }
 
 .calendar-selection {
@@ -185,60 +165,6 @@
   font-weight: 600;
 }
 
-.booking-radio,
-.booking-checkbox {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-}
-
-.booking-radio input,
-.booking-checkbox input {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  accent-color: var(--color-primary);
-  cursor: pointer;
-}
-
-.booking-radio strong {
-  display: block;
-  color: var(--color-primary);
-  font-weight: 600;
-}
-
-.booking-radio small {
-  display: block;
-  color: var(--color-ink-secondary);
-  font-size: 12px;
-}
-
-.booking-notes {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  font-weight: 600;
-}
-
-.booking-notes textarea {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: white;
-  font-size: 14px;
-  font-weight: 400;
-  resize: vertical;
-  transition: border-color 400ms ease;
-}
-
-.booking-notes textarea:focus {
-  border-color: var(--color-primary);
-  outline: 1px solid var(--color-primary);
-}
-
-.booking-feedback,
 .booking-selected-product {
   padding: 12px;
   border-radius: var(--radius-card);

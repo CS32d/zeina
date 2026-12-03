@@ -4,8 +4,8 @@
   margin-bottom: 96px;
   background: linear-gradient(
     90deg,
-    #E8D0D3,
-    #F1EAE0
+    var(--color-rose-soft),
+    var(--color-sand)
   );
 }
 

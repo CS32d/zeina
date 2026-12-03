@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { IconButton } from "@/components/ui";
 import { getMockAvailability } from "@/mocks/booking";
 
 interface BookingCalendarProps {
@@ -73,14 +74,12 @@ export function BookingCalendar({
       <h2>اختر تاريخ الحجز</h2>
 
       <div className="calendar-navigation" dir="ltr">
-        <button
-          type="button"
-          aria-label="الشهر السابق"
+        <IconButton
+          label="الشهر السابق"
+          direction="left"
           disabled={!canGoBack}
           onClick={() => moveMonth(-1)}
-        >
-          ‹
-        </button>
+        />
 
         <strong aria-live="polite">
           {month.toLocaleDateString("en-US", {
@@ -89,13 +88,10 @@ export function BookingCalendar({
           })}
         </strong>
 
-        <button
-          type="button"
-          aria-label="الشهر التالي"
+        <IconButton
+          label="الشهر التالي"
           onClick={() => moveMonth(1)}
-        >
-          ›
-        </button>
+        />
       </div>
 
       <div className="calendar-grid" dir="ltr">

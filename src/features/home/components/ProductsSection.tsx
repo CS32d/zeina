@@ -1,8 +1,12 @@
-import { products } from "@/mocks/home";
+import type { ProductData } from "../types";
 import { SectionHeader } from "./SectionHeader";
 import { DealCard } from "./DealCard";
 
-export function ProductsSection() {
+interface ProductsSectionProps {
+  products: readonly ProductData[];
+}
+
+export function ProductsSection({ products }: ProductsSectionProps) {
   return (
     <section
       id="products"

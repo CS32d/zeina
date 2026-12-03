@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { CardActions } from "./CardActions";
 
 export interface PackageCardProps {
   title: string;
@@ -7,6 +7,8 @@ export interface PackageCardProps {
   imageAlt?: string;
   priceLabel: string;
   badge?: string;
+  rating?: number;
+  reviewCount?: number;
   to: string;
 }
 
@@ -17,6 +19,8 @@ export function PackageCard({
   imageAlt = "",
   priceLabel,
   badge,
+  rating,
+  reviewCount,
   to,
 }: PackageCardProps) {
   return (
@@ -37,7 +41,7 @@ export function PackageCard({
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-4">
-        <h3 className="text-heading-4 text-heading">
+        <h3 className="font-display text-heading-4 text-heading">
           {title}
         </h3>
 
@@ -45,16 +49,19 @@ export function PackageCard({
           {description}
         </p>
 
-        <p className="font-bold text-primary">
-          {priceLabel}
-        </p>
-
-        <Link
+        <CardActions
+          priceLabel={priceLabel}
           to={to}
-          className="mt-auto rounded-control bg-primary px-4 py-2 text-center font-bold text-on-primary hover:bg-primary-hover"
-        >
-          عرض التفاصيل
-        </Link>
+          className="mt-auto"
+        />
+
+        {rating !== undefined && (
+          <p className="flex items-center justify-center gap-2 text-caption text-ink-secondary">
+            <span aria-hidden="true" className="text-star">★</span>
+            <span className="font-semibold text-primary">{rating.toFixed(1)}</span>
+            {reviewCount !== undefined && <span>({reviewCount})</span>}
+          </p>
+        )}
       </div>
     </article>
   );

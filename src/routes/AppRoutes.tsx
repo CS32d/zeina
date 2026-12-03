@@ -1,8 +1,10 @@
+import VerificationGate from "@/features/auth/components/VerificationGate";
 import ProductDetailsPage from "@/features/products/pages/ProductDetailsPage";
 import ProductsPage from "@/features/products/pages/ProductsPage";
 import PackageDetailsPage from "@/features/packages/pages/PackageDetailsPage";
 import PackagesPage from "@/features/packages/pages/PackagesPage";
 import OccasionDetailsPage from "@/features/occasion-details/pages/OccasionDetailsPage";
+import OccasionsPage from "@/features/occasions/pages/OccasionsPage";
 import DesignSystemPage from "@/features/dev/pages/DesignSystemPage";
 import { Link, Route, Routes } from "react-router";
 
@@ -11,7 +13,17 @@ import HomePage from "@/features/home/pages/HomePage";
 import ThemesPage from "@/features/themes/pages/ThemesPage";
 import BookingPage from "@/features/booking/pages/BookingPage";
 import LoginPage from "@/features/auth/pages/LoginPage";
+import { AuthEntryLayout } from "@/features/auth/components/AuthEntryLayout";
 import ProfilePage from "@/features/profile/pages/ProfilePage";
+import WalletPage from "@/features/wallet/pages/WalletPage";
+import RegisterPage from "@/features/auth/pages/RegisterPage";
+import AccountInfoPage from "@/features/auth/pages/AccountInfoPage";
+import IdentityReviewPage from "@/features/auth/pages/IdentityReviewPage";
+import ForgotPasswordPage from "@/features/auth/pages/ForgotPasswordPage";
+import VerifyCodePage from "@/features/auth/pages/VerifyCodePage";
+import ResetPasswordPage from "@/features/auth/pages/ResetPasswordPage";
+import EmptyCartPage from "@/features/cart/pages/EmptyCartPage";
+import IdentityVerificationPage from "@/features/auth/pages/IdentityVerificationPage";
 
 export default function AppRoutes() {
   return (
@@ -29,9 +41,24 @@ export default function AppRoutes() {
         <Route path="products" element={<ProductsPage />} />
         <Route path="products/:id" element={<ProductDetailsPage />} />
         <Route path="packages/:id" element={<PackageDetailsPage />} />
+        <Route path="occasions" element={<OccasionsPage />} />
         <Route path="occasions/:id" element={<OccasionDetailsPage />} />
         <Route path="booking" element={<BookingPage />} />
         <Route path="profile" element={<ProfilePage />} />
+        <Route path="wallet" element={<WalletPage />} />
+        <Route element={<AuthEntryLayout />}>
+          <Route path="login" element={<LoginPage />} />
+          <Route path="register" element={<RegisterPage />} />
+        </Route>
+        <Route element={<VerificationGate />}>
+          <Route path="register/identity" element={<IdentityVerificationPage />} />
+          <Route path="register/account-info" element={<AccountInfoPage />} />
+          <Route path="register/pending" element={<IdentityReviewPage />} />
+        </Route>
+        <Route path="cart" element={<EmptyCartPage />} />
+        <Route path="forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="forgot-password/verify" element={<VerifyCodePage />} />
+        <Route path="forgot-password/reset" element={<ResetPasswordPage />} />
 
         <Route
           path="*"
@@ -46,8 +73,6 @@ export default function AppRoutes() {
           }
         />
       </Route>
-
-      <Route path="login" element={<LoginPage />} />
     </Routes>
   );
 }

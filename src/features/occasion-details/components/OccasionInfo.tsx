@@ -31,7 +31,7 @@ export function OccasionInfo({ occasion, bookingTo }: OccasionInfoProps) {
         <div className="flex items-center gap-1 text-caption">
           <Star
             size={18}
-            className="fill-[#FFB900] text-[#FFB900]"
+            className="fill-star text-star"
             aria-hidden="true"
           />
           <span>{occasion.rating}</span>
