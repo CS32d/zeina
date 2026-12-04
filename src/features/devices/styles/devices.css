@@ -1,0 +1,102 @@
+.devices-page {
+  min-height: 70vh;
+  padding: 64px 16px;
+  background: var(--color-page);
+}
+
+.devices-container {
+  display: flex;
+  max-width: 1100px;
+  margin-inline: auto;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.devices-page h1 {
+  font-family: var(--font-display, inherit);
+  font-size: 44px;
+}
+
+.devices-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 16px;
+  background: white;
+  text-align: center;
+}
+
+.devices-table th {
+  padding: 16px;
+  background: var(--color-primary-soft);
+  font-weight: 700;
+}
+
+.devices-table td {
+  padding: 18px 16px;
+}
+
+.devices-table tbody tr:nth-child(odd) {
+  background: #e9dccb;
+}
+
+.device-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.device-ip {
+  font-family: ui-monospace, monospace;
+}
+
+.device-badge {
+  padding: 2px 14px;
+  border-radius: 6px;
+  background: #5b8a64;
+  color: white;
+  font-size: 14px;
+}
+
+.device-logout {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.device-logout:disabled {
+  opacity: 0.5;
+}
+
+.devices-error {
+  color: var(--color-error, #b42318);
+}
+
+@media (max-width: 720px) {
+  .devices-table thead {
+    display: none;
+  }
+
+  .devices-table,
+  .devices-table tbody,
+  .devices-table tr,
+  .devices-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .devices-table tr {
+    padding: 8px 0;
+  }
+
+  .devices-table td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 16px;
+    text-align: start;
+  }
+
+  .devices-table td::before {
+    content: attr(data-label);
+    color: var(--color-ink-muted, #666);
+  }
+}
