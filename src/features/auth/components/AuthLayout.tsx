@@ -114,7 +114,9 @@ export function AuthLayout({
             <img
               src={showcase}
               alt=""
-              className="absolute inset-y-0 left-0 h-full w-[145%] max-w-none object-cover object-left"
+              className={`absolute inset-y-0 h-full w-[145%] max-w-none object-cover object-left ${
+                swapped ? "right-0 -scale-x-100" : "left-0"
+              }`}
             />
           </motion.div>
         </div>
