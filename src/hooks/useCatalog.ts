@@ -43,7 +43,10 @@ export function usePackages() {
 
       return {
         cards: list.map(toPackage),
-        entries: list.map(toPackageEntry),
+        // Booking flow only offers active ids: the API rejects inactive ones.
+        entries: list
+          .filter((record) => record.isActive !== false)
+          .map(toPackageEntry),
       };
     },
     enabled,
@@ -60,7 +63,9 @@ export function useItems() {
 
       return {
         cards: list.map(toProduct),
-        entries: list.map(toProductEntry),
+        entries: list
+          .filter((record) => record.isActive !== false)
+          .map(toProductEntry),
       };
     },
     enabled,

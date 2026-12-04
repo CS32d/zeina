@@ -15,6 +15,7 @@ import BookingPage from "@/features/booking/pages/BookingPage";
 import LoginPage from "@/features/auth/pages/LoginPage";
 import { AuthEntryLayout } from "@/features/auth/components/AuthEntryLayout";
 import ProfilePage from "@/features/profile/pages/ProfilePage";
+import DevicesPage from "@/features/devices/pages/DevicesPage";
 import WalletPage from "@/features/wallet/pages/WalletPage";
 import RegisterPage from "@/features/auth/pages/RegisterPage";
 import AccountInfoPage from "@/features/auth/pages/AccountInfoPage";
@@ -22,6 +23,8 @@ import IdentityReviewPage from "@/features/auth/pages/IdentityReviewPage";
 import ForgotPasswordPage from "@/features/auth/pages/ForgotPasswordPage";
 import VerifyCodePage from "@/features/auth/pages/VerifyCodePage";
 import ResetPasswordPage from "@/features/auth/pages/ResetPasswordPage";
+import MyBookingsPage from "@/features/my-bookings/pages/MyBookingsPage";
+import BookingDetailsPage from "@/features/my-bookings/pages/BookingDetailsPage";
 import EmptyCartPage from "@/features/cart/pages/EmptyCartPage";
 import IdentityVerificationPage from "@/features/auth/pages/IdentityVerificationPage";
 
@@ -45,7 +48,10 @@ export default function AppRoutes() {
         <Route path="occasions/:id" element={<OccasionDetailsPage />} />
         <Route path="booking" element={<BookingPage />} />
         <Route path="profile" element={<ProfilePage />} />
+        <Route path="profile/devices" element={<DevicesPage />} />
         <Route path="wallet" element={<WalletPage />} />
+        <Route path="my-bookings" element={<MyBookingsPage />} />
+        <Route path="my-bookings/:id" element={<BookingDetailsPage />} />
         <Route element={<AuthEntryLayout />}>
           <Route path="login" element={<LoginPage />} />
           <Route path="register" element={<RegisterPage />} />

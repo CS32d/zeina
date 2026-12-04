@@ -4,6 +4,8 @@ export interface BookingConfirmedCardProps {
   title?: string;
   message?: string;
   className?: string;
+  /** Optional action under the message (e.g. "عرض تفاصيل الحجز"). */
+  action?: React.ReactNode;
 }
 
 /** Booking success card (Figma "تأكيد عملية الحجز"). */
@@ -11,6 +13,7 @@ export function BookingConfirmedCard({
   title = "تم تأكيد عملية حجز الباقة",
   message = "مناسبتك أصبحت أقرب!",
   className = "",
+  action,
 }: BookingConfirmedCardProps) {
   return (
     <div
@@ -37,6 +40,8 @@ export function BookingConfirmedCard({
 
         <h2 className="font-display text-heading-2 text-ink">{message}</h2>
       </div>
+
+      {action}
     </div>
   );
 }
