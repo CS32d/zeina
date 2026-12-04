@@ -98,8 +98,17 @@ function BookingDetailsContent({ id }: { id: number }) {
                   <li key={`${line.name}-${index}`}>
                     {line.image && <img src={line.image} alt="" />}
                     <strong>{line.name}</strong>
+                    {line.includes.length > 0 && (
+                      <small className="booking-line-includes">
+                        {line.includes.join("، ")}
+                      </small>
+                    )}
                     {line.quantity !== null && <span>الكمية : {line.quantity}</span>}
-                    {line.price !== null && <span dir="ltr">{money(line.price)}</span>}
+                    {line.price !== null && (
+                      <span>
+                        <bdi dir="ltr">{money(line.price)}</bdi> / يوم
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -140,9 +149,29 @@ function BookingDetailsContent({ id }: { id: number }) {
                 <dd dir="ltr">{money(data.serviceFee)}</dd>
               </div>
               <div>
-                <dt>رسوم تأمين</dt>
+                <dt>
+                  رسوم تأمين
+                  {data.insurancePercent !== null && (
+                    <span dir="ltr"> ({data.insurancePercent}%)</span>
+                  )}
+                </dt>
                 <dd dir="ltr">{money(data.insurance)}</dd>
               </div>
+              {(data.cancellationFee ?? 0) > 0 && (
+                <div>
+                  <dt>رسوم الإلغاء</dt>
+                  <dd dir="ltr">{money(data.cancellationFee)}</dd>
+                </div>
+              )}
+              {(data.lateFee ?? 0) > 0 && (
+                <div>
+                  <dt>
+                    رسوم التأخير
+                    {(data.lateDays ?? 0) > 0 && ` (${data.lateDays} أيام)`}
+                  </dt>
+                  <dd dir="ltr">{money(data.lateFee)}</dd>
+                </div>
+              )}
             </dl>
 
             <p className="booking-cost-total">

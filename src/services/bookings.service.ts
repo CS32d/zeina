@@ -48,15 +48,25 @@ function bookingLines(value: unknown): BookingLine[] {
         quantity: numOrNull(line.quantity),
         price: numOrNull(line.lineTotal ?? line.total ?? line.price ?? line.dailyPrice),
         image: text(line.imageUrl) || text(inner.imageUrl),
+        includes: Array.isArray(line.items)
+          ? line.items.flatMap((entry) => {
+              const sub = rec(entry);
+              const subName = text(sub.name);
+
+              return subName
+                ? [`${numOrNull(sub.quantity) ?? 1} × ${subName}`]
+                : [];
+            })
+          : [],
       },
     ];
   });
 }
 
 /**
- * Booking response shapes are not in the swagger and no sample has been
- * seen yet, so every field is read leniently. Confirm against a real
- * GET /bookings/me and GET /bookings/{id} response.
+ * Shapes follow the swagger response schemas (GET /bookings/me rows and
+ * GET /bookings/{id}). No non-empty real sample has been seen yet, so a few
+ * legacy field names are still accepted as a safety net.
  */
 function normalizeBooking(raw: unknown): MyBooking {
   const data = rec(raw);
@@ -74,10 +84,16 @@ function normalizeBooking(raw: unknown): MyBooking {
     address: text(data.address),
     eventTypeName: text(eventType.name) || text(data.eventTypeName),
     createdAt: text(data.createdAt),
-    total: numOrNull(pricing.total ?? data.total ?? data.totalAmount),
+    // List rows carry `total`; the details pricing block has no `total`,
+    // only `heldTotal` (rental + service + insurance held from the wallet).
+    total: numOrNull(data.total ?? pricing.heldTotal ?? pricing.total),
     rental: numOrNull(pricing.rentalTotal ?? data.rentalTotal),
     serviceFee: numOrNull(pricing.serviceTotal ?? data.serviceTotal),
     insurance: numOrNull(pricing.insuranceAmount ?? data.insuranceAmount),
+    insurancePercent: numOrNull(pricing.insurancePercent),
+    cancellationFee: numOrNull(pricing.cancellationFee),
+    lateFee: numOrNull(pricing.lateFee),
+    lateDays: numOrNull(pricing.lateDays),
     lines: [
       ...bookingLines(lines.packages ?? data.packages),
       ...bookingLines(lines.items ?? data.items),

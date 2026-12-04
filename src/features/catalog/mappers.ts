@@ -14,7 +14,7 @@ import type { OccasionDetails } from "@/features/occasion-details/types/occasion
 import type { ThemePackage } from "@/features/themes/types";
 import type { ApiRecord } from "@/types/catalog.types";
 
-/* ---------- safe readers (the swagger has no response schemas) ---------- */
+/* ---------- safe readers (the swagger declares the response shapes, readers stay defensive) ---------- */
 
 function num(value: unknown, fallback = 0): number {
   const parsed = Number(value);

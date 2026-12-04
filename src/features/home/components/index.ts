@@ -1,6 +1,7 @@
 export { SectionHeader } from "./SectionHeader";
 export type { SectionHeaderProps } from "./SectionHeader";
 
+export { CardImage } from "./CardImage";
 export { DealCard } from "./DealCard";
 export type { DealCardProps } from "./DealCard";
 

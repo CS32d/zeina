@@ -60,6 +60,8 @@ export interface BookingLine {
   /** Line price when the API returns one, else null. */
   price: number | null;
   image: string;
+  /** Package contents, e.g. "1 × قوس معدني". Empty for plain items. */
+  includes: string[];
 }
 
 export interface MyBooking {
@@ -77,6 +79,11 @@ export interface MyBooking {
   rental: number | null;
   serviceFee: number | null;
   insurance: number | null;
+  /** Insurance percent of the rental (details only), e.g. 20. */
+  insurancePercent: number | null;
+  cancellationFee: number | null;
+  lateFee: number | null;
+  lateDays: number | null;
   lines: BookingLine[];
   rejectionReason: string;
 }

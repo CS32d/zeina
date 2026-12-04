@@ -1,6 +1,8 @@
 import { CardActions } from "@/components/common/CardActions";
 import { Star } from "lucide-react";
 
+import { CardImage } from "./CardImage";
+
 export interface DealCardProps {
   title: string;
   description?: string | null;
@@ -48,12 +50,7 @@ export function DealCard({
       ].join(" ")}
     >
       <div className={`relative overflow-hidden ${mediaClassName}`}>
-        <img
-          src={image}
-          alt={imageAlt}
-          loading="lazy"
-          className={`${imageClassName} w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105`}
-        />
+        <CardImage src={image} alt={imageAlt} className={imageClassName} />
         {badge && (
           <span className="absolute bottom-3 inset-s-3 rounded-pill bg-secondary px-3 py-1 text-caption font-semibold text-primary">
             {badge}

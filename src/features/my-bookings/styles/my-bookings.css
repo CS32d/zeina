@@ -201,6 +201,13 @@
   border-radius: 14px;
 }
 
+.booking-line-includes {
+  flex-basis: 100%;
+  order: 3;
+  color: var(--color-ink-secondary);
+  font-size: 13px;
+}
+
 .booking-lines img {
   width: 96px;
   height: 72px;

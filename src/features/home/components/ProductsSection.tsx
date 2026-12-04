@@ -26,19 +26,20 @@ export function ProductsSection({
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => (
-            <DealCard
-              key={product.id}
-              title={product.name}
+            <div key={product.id} className="w-full max-w-sm">
+              <DealCard
+                title={product.name}
                 description={product.description}
-              image={product.imageUrl ?? ""}
-              imageAlt={product.name}
-              badge={product.badge}
-              features={product.features}
-              price={product.dailyPrice}
-              rating={product.rating}
-              reviewsCount={product.reviewsCount}
-              to={linkFor(product)}
-            />
+                image={product.imageUrl ?? ""}
+                imageAlt={product.name}
+                badge={product.badge}
+                features={product.features}
+                price={product.dailyPrice}
+                rating={product.rating}
+                reviewsCount={product.reviewsCount}
+                to={linkFor(product)}
+              />
+            </div>
           ))}
         </div>
       </div>
