@@ -8,6 +8,7 @@ import type { ThemeEventType, ThemePackage } from "@/features/themes/types";
 import { CatalogState } from "@/features/catalog/components/CatalogState";
 import { useEventTypes, useItems, usePackages } from "@/hooks/useCatalog";
 
+import { BookingSuggestions } from "../components/BookingSuggestions";
 import { BookingCart } from "../components/BookingCart";
 import { BookingDetailsPanel } from "../components/BookingDetailsPanel";
 import { BookingAddons } from "../components/BookingAddons";
@@ -306,6 +307,8 @@ function BookingContent({
           </>
         )}
       </div>
+
+      {!reviewing && <BookingSuggestions />}
     </div>
   );
 }

@@ -4,13 +4,18 @@ import type { PackageData } from "../types";
 import { SectionHeader } from "./SectionHeader";
 import { DealCard } from "./DealCard";
 
-import meadowHorizontal from "@/assets/home/decor-meadow-horizontal.png";
+import meadow from "@/assets/home/decor-meadow.webp";
 
 interface PackagesSectionProps {
   packages: readonly PackageData[];
+  /** Link of each card. Defaults to the package details page. */
+  linkFor?: (pkg: PackageData) => string;
 }
 
-export function PackagesSection({ packages }: PackagesSectionProps) {
+export function PackagesSection({
+  packages,
+  linkFor = (pkg) => `/packages/${pkg.id}`,
+}: PackagesSectionProps) {
   const { scrollerRef, onPrev, onNext } = useRtlCarousel(320);
 
   return (
@@ -19,17 +24,11 @@ export function PackagesSection({ packages }: PackagesSectionProps) {
       aria-labelledby="packages-title"
       className="relative scroll-mt-24 overflow-hidden bg-[linear-gradient(to_left,var(--color-peach),var(--color-rose-light))] py-16 lg:py-section"
     >
-      <div
+      <img
+        src={meadow}
+        alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 select-none"
-        style={{
-          height: "clamp(150px, 18vw, 240px)",
-          backgroundImage: `url(${meadowHorizontal})`,
-          backgroundRepeat: "repeat-x",
-          backgroundPosition: "left bottom",
-          backgroundSize: "auto 100%",
-          opacity: 0.75,
-        }}
+        className="pointer-events-none absolute bottom-0 inset-s-0 h-2/3 select-none object-cover opacity-70"
       />
 
       <div className="relative mx-auto w-full max-w-7xl px-6">
@@ -59,7 +58,7 @@ export function PackagesSection({ packages }: PackagesSectionProps) {
                 price={pkg.dailyPrice}
                 rating={pkg.rating}
                 reviewsCount={pkg.reviewsCount}
-                to="/booking"
+                to={linkFor(pkg)}
               />
             </div>
           ))}

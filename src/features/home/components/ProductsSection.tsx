@@ -4,9 +4,14 @@ import { DealCard } from "./DealCard";
 
 interface ProductsSectionProps {
   products: readonly ProductData[];
+  /** Link of each card. Defaults to the product details page. */
+  linkFor?: (product: ProductData) => string;
 }
 
-export function ProductsSection({ products }: ProductsSectionProps) {
+export function ProductsSection({
+  products,
+  linkFor = (product) => `/products/${product.id}`,
+}: ProductsSectionProps) {
   return (
     <section
       id="products"
@@ -32,7 +37,7 @@ export function ProductsSection({ products }: ProductsSectionProps) {
               price={product.dailyPrice}
               rating={product.rating}
               reviewsCount={product.reviewsCount}
-              to="/booking"
+              to={linkFor(product)}
             />
           ))}
         </div>

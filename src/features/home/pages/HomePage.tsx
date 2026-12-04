@@ -1,11 +1,13 @@
 import { ScrollReveal } from "@/components/common/ScrollReveal";
 import { useEventTypes, useItems, usePackages } from "@/hooks/useCatalog";
 import {
+  AboutSection,
   GallerySection,
   HeroSection,
   OccasionsSection,
   PackagesSection,
   ProductsSection,
+  ServicesSection,
 } from "../components";
 
 
@@ -32,6 +34,12 @@ export default function HomePage() {
           <ProductsSection products={items.data.cards.slice(0, 8)} />
         </ScrollReveal>
       )}
+      <ScrollReveal>
+        <AboutSection />
+      </ScrollReveal>
+      <ScrollReveal>
+        <ServicesSection />
+      </ScrollReveal>
       <ScrollReveal>
         <GallerySection />
       </ScrollReveal>
