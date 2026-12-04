@@ -249,8 +249,13 @@ export function toPackageDetails(record: ApiRecord): CatalogDetails {
 export function toProductDetails(record: ApiRecord): CatalogDetails {
   const fee = num(record.deliveryInstallFee);
 
+  const base = detailsBase(record, productWhiteBackdrop, "قطعة ديكور");
+  const [first] = base.images;
+
   return {
-    ...detailsBase(record, productWhiteBackdrop, "قطعة ديكور"),
+    ...base,
+    /* The API returns one image: the Figma gallery shows it 3 times below the main one. */
+    images: first ? [first, first, first] : base.images,
     features: [
       ...(fee > 0
         ? [

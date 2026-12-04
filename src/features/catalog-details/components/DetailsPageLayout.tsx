@@ -15,6 +15,8 @@ import "../styles/details-animations.css";
 interface DetailsPageLayoutProps {
   details: ComponentProps<typeof DetailsInfo>["details"];
   includesTitle?: string;
+  /** Product details (Figma) has no includes block: pass false there. */
+  showIncludes?: boolean;
   bookingTo?: string;
   related: ReactNode;
   className?: string;
@@ -23,6 +25,7 @@ interface DetailsPageLayoutProps {
 export function DetailsPageLayout({
   details,
   includesTitle,
+  showIncludes = true,
   bookingTo,
   related,
   className = "",
@@ -104,7 +107,7 @@ export function DetailsPageLayout({
         </div>
       </section>
 
-      {details.features.length > 0 && (
+      {showIncludes && details.features.length > 0 && (
         <DetailsIncludes features={details.features} title={includesTitle} />
       )}
 

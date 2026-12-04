@@ -24,7 +24,7 @@ export function DetailsInfo({ details, bookingTo }: DetailsInfoProps) {
       </h2>
 
       <div className="flex flex-wrap items-center gap-3">
-        <span className="rounded-pill bg-secondary px-3 py-1 text-caption text-ink">
+        <span className="details-category rounded-pill bg-secondary px-3 py-1 text-caption text-ink">
           {details.category}
         </span>
 
@@ -45,6 +45,7 @@ export function DetailsInfo({ details, bookingTo }: DetailsInfoProps) {
         {details.description}
       </p>
 
+      {details.colors.length > 0 && (
       <div className="space-y-4">
         <h3 className="details-palette-title">
           لوحة ألوان المناسبة
@@ -65,6 +66,7 @@ export function DetailsInfo({ details, bookingTo }: DetailsInfoProps) {
           ))}
         </ul>
       </div>
+      )}
 
       <p className="details-price">
         ابتداءً من {price} {details.currency}

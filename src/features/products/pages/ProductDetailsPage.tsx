@@ -46,6 +46,7 @@ export default function ProductDetailsPage() {
       key={details.id}
       details={details}
       className="product-details-page"
+      showIncludes={false}
       bookingTo={`/booking?itemId=${details.id}`}
       related={<RelatedProducts products={related} />}
     />
