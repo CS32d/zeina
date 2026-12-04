@@ -1,4 +1,4 @@
-import type { ThemePackage } from "@/features/themes/types";
+import type { CatalogPackage } from "@/features/package-catalog/types";
 
 import type { CartItem } from "./components/BookingCart";
 import type { BookingDraft } from "./types";
@@ -6,8 +6,8 @@ import type { BookingDraft } from "./types";
 /** Cart rows for the selected package and product (the API books both). */
 export function buildCartItems(
   draft: BookingDraft,
-  packages: readonly ThemePackage[],
-  products: readonly ThemePackage[],
+  packages: readonly CatalogPackage[],
+  products: readonly CatalogPackage[],
   quantities: Record<string, number>,
 ): CartItem[] {
   const items: CartItem[] = [];

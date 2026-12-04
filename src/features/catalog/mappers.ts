@@ -1,7 +1,7 @@
-import occasionBirthday from "@/assets/home/occasion-birthday.jpg";
-import occasionEngagement from "@/assets/home/occasion-engagement.jpg";
-import occasionGraduation from "@/assets/home/occasion-graduation.jpg";
-import occasionBaby from "@/assets/home/occasion-baby.jpg";
+import eventTypeBirthday from "@/assets/home/occasion-birthday.jpg";
+import eventTypeEngagement from "@/assets/home/occasion-engagement.jpg";
+import eventTypeGraduation from "@/assets/home/occasion-graduation.jpg";
+import eventTypeBaby from "@/assets/home/occasion-baby.jpg";
 import packageCake from "@/assets/home/package-cake.jpg";
 import productWhiteBackdrop from "@/assets/products/product-white-backdrop.webp";
 
@@ -10,8 +10,8 @@ import type {
   PackageData,
   ProductData,
 } from "@/features/home/types";
-import type { OccasionDetails } from "@/features/occasion-details/types/occasion.types";
-import type { ThemePackage } from "@/features/themes/types";
+import type { CatalogDetails } from "@/features/catalog-details/types/details.types";
+import type { CatalogPackage } from "@/features/package-catalog/types";
 import type { ApiRecord } from "@/types/catalog.types";
 
 /* ---------- safe readers (the swagger declares the response shapes, readers stay defensive) ---------- */
@@ -86,24 +86,24 @@ export function linesOf(record: ApiRecord): PackageLine[] {
 
 /* ---------- event types ---------- */
 
-const occasionImages: Record<string, { image: string; tagline: string }> = {
-  "أعياد الميلاد": { image: occasionBirthday, tagline: "حفلات مليئة بالبهجة" },
-  "الخطوبة": { image: occasionEngagement, tagline: "بداية حكاية جميلة" },
-  "حفلات التخرج": { image: occasionGraduation, tagline: "لحظة تستحق الاحتفال" },
-  "استقبال المواليد": { image: occasionBaby, tagline: "أجمل البدايات" },
+const eventTypeImages: Record<string, { image: string; tagline: string }> = {
+  "أعياد الميلاد": { image: eventTypeBirthday, tagline: "حفلات مليئة بالبهجة" },
+  "الخطوبة": { image: eventTypeEngagement, tagline: "بداية حكاية جميلة" },
+  "حفلات التخرج": { image: eventTypeGraduation, tagline: "لحظة تستحق الاحتفال" },
+  "استقبال المواليد": { image: eventTypeBaby, tagline: "أجمل البدايات" },
 };
 
 const cycleImages = [
-  occasionBirthday,
-  occasionEngagement,
-  occasionGraduation,
-  occasionBaby,
+  eventTypeBirthday,
+  eventTypeEngagement,
+  eventTypeGraduation,
+  eventTypeBaby,
 ];
 
 /** Event types have no image or tagline in the API: presentation fallbacks. */
 export function toEventType(record: ApiRecord, index: number): EventTypeData {
   const name = str(record.name) ?? "";
-  const known = occasionImages[name];
+  const known = eventTypeImages[name];
 
   return {
     id: num(record.id),
@@ -160,7 +160,7 @@ function toCatalogEntry(
   base: PackageData | ProductData,
   record: ApiRecord,
   decorItemIds: number[],
-): ThemePackage {
+): CatalogPackage {
   return {
     id: base.id,
     name: base.name,
@@ -180,7 +180,7 @@ function toCatalogEntry(
   };
 }
 
-export function toPackageEntry(record: ApiRecord): ThemePackage {
+export function toPackageEntry(record: ApiRecord): CatalogPackage {
   return toCatalogEntry(
     toPackage(record),
     record,
@@ -188,7 +188,7 @@ export function toPackageEntry(record: ApiRecord): ThemePackage {
   );
 }
 
-export function toProductEntry(record: ApiRecord): ThemePackage {
+export function toProductEntry(record: ApiRecord): CatalogPackage {
   return toCatalogEntry(toProduct(record), record, []);
 }
 
@@ -198,7 +198,7 @@ function detailsBase(
   record: ApiRecord,
   fallbackImage: string,
   category: string,
-): Omit<OccasionDetails, "features" | "items"> {
+): Omit<CatalogDetails, "features" | "items"> {
   const name = str(record.name) ?? "";
 
   return {
@@ -213,7 +213,7 @@ function detailsBase(
     currency: "$",
     rating: 0,
     reviewsCount: 0,
-    relatedOccasions: [],
+    relatedEventTypes: [],
   };
 }
 
@@ -225,7 +225,7 @@ function instructionsFeature(record: ApiRecord, id: number) {
     : [];
 }
 
-export function toPackageDetails(record: ApiRecord): OccasionDetails {
+export function toPackageDetails(record: ApiRecord): CatalogDetails {
   const lines = linesOf(record);
 
   return {
@@ -246,7 +246,7 @@ export function toPackageDetails(record: ApiRecord): OccasionDetails {
   };
 }
 
-export function toProductDetails(record: ApiRecord): OccasionDetails {
+export function toProductDetails(record: ApiRecord): CatalogDetails {
   const fee = num(record.deliveryInstallFee);
 
   return {
@@ -267,17 +267,17 @@ export function toProductDetails(record: ApiRecord): OccasionDetails {
   };
 }
 
-/* ---------- occasion (event type) details ---------- */
+/* ---------- eventType (event type) details ---------- */
 
 /**
  * Event types only have { id, name }. The page shows the name, a local
  * image, and "starting from" = the cheapest package (packages are not linked
  * to event types in the API). Features/items/colors stay empty.
  */
-export function toOccasionDetails(
+export function toEventTypeDetails(
   eventType: EventTypeData,
   lowestPackagePrice: number,
-): OccasionDetails {
+): CatalogDetails {
   return {
     id: eventType.id,
     pageTitle: `تفاصيل مناسبة ${eventType.name}`,
@@ -292,6 +292,6 @@ export function toOccasionDetails(
     reviewsCount: 0,
     features: [],
     items: [],
-    relatedOccasions: [],
+    relatedEventTypes: [],
   };
 }

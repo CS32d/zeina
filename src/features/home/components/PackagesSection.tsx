@@ -33,7 +33,7 @@ export function PackagesSection({
 
       <div className="relative mx-auto w-full max-w-7xl px-6">
         <SectionHeader
-          title="باقات صُممت لتناسب لحظاتك"
+          title="باقات صُممت لتناسب لحظتك"
           subtitle="لكل لحظة طابعها، ولكل احتفال تفاصيله."
           onPrev={onPrev}
           onNext={onNext}

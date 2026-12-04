@@ -1,14 +1,14 @@
 import { motion, useReducedMotion } from "motion/react";
 
 import { DealCard } from "@/features/home/components";
-import { OccasionCarousel } from "@/features/occasion-details/components/OccasionCarousel";
-import type { ThemePackage } from "@/features/themes/types";
+import { DetailsCarousel } from "@/features/catalog-details/components/DetailsCarousel";
+import type { CatalogPackage } from "@/features/package-catalog/types";
 
 import meadow from "@/assets/packages/related-meadow.webp";
 import "../styles/package-details.css";
 
 interface RelatedPackagesProps {
-  packages: ThemePackage[];
+  packages: CatalogPackage[];
 }
 
 export function RelatedPackages({
@@ -38,15 +38,15 @@ export function RelatedPackages({
         }}
       />
 
-      <div className="occasion-container">
-        <OccasionCarousel
+      <div className="details-container">
+        <DetailsCarousel
           title="باقات مشابهة"
           subtitle="لكل لحظة طابعها، ولكل احتفال تفاصيله."
         >
           {packages.map((item, index) => (
             <motion.div
               key={item.id}
-              className="occasion-carousel-card related-package-card"
+              className="details-carousel-card related-package-card"
               initial={reduceMotion ? false : {
                 opacity: 0,
                 y: 18,
@@ -74,7 +74,7 @@ export function RelatedPackages({
               />
             </motion.div>
           ))}
-        </OccasionCarousel>
+        </DetailsCarousel>
       </div>
     </section>
   );

@@ -164,13 +164,12 @@ export function Navbar({
               location.pathname === "/" &&
               activeSection === sectionId;
 
-            if (item.to === "/" || item.to === "/occasions") {
+            if (item.to === "/" || item.to === "/event-types") {
               const isActive =
                 item.to === "/"
                   ? location.pathname === "/" && activeSection !== "gallery"
-                  : location.pathname === "/occasions" ||
-                    location.pathname.startsWith("/occasions/") ||
-                    location.pathname === "/themes";
+                  : location.pathname === "/event-types" ||
+                    location.pathname.startsWith("/event-types/");
 
               return (
                 <Link

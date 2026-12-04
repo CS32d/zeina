@@ -81,7 +81,7 @@ export function HeroSection() {
               احجز الآن
             </Link>
 
-            <a href="#occasions" className={secondaryActionClass}>
+            <a href="#event-types" className={secondaryActionClass}>
               اكتشف المزيد
             </a>
           </div>

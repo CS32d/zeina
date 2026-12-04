@@ -68,7 +68,7 @@ export function BookingSummary({
     ["مدة التأجير", quote?.days != null ? `${quote.days} يوم` : "—"],
     [
       "طريقة الاستلام",
-      draft.setupMethod === "team" ? "فريق التركيب" : "استلام وتركيب ذاتي",
+      draft.setupMethod === "team" ? "فريق المنصة" : "تركيب ذاتي",
     ],
     ["سعر التأجير اليومي", money(dailyTotal)],
     ["إجمالي الإيجار", waiting ? "..." : money(quote?.rental)],

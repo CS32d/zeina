@@ -6,10 +6,10 @@ import type { NavigationItem } from "@/components/common";
 
 const navLinks: readonly NavigationItem[] = [
   { label: "الرئيسية", to: "/" },
-  { label: "المناسبات", to: "/occasions" },
+  { label: "المناسبات", to: "/event-types" },
   { label: "الباقات", to: "/packages" },
   { label: "منتجاتنا", to: "/products" },
-  { label: "مناسباتنا", to: "/#gallery" },
+  { label: "من مناسباتنا", to: "/#gallery" },
 ];
 
 const accountLinks: readonly NavigationItem[] = [

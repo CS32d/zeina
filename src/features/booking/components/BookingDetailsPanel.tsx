@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 import { Alert, Button, Input, Radio } from "@/components/ui";
-import type { ThemeEventType } from "@/features/themes/types";
+import type { CatalogEventType } from "@/features/package-catalog/types";
 
 import type { BookingDraft } from "../types";
 
 interface BookingDetailsPanelProps {
   draft: BookingDraft;
-  eventTypes: readonly ThemeEventType[];
+  eventTypes: readonly CatalogEventType[];
   disabled: boolean;
   onChange: (draft: BookingDraft) => void;
   onSubmit: () => void;

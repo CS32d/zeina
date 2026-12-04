@@ -3,14 +3,15 @@ import ProductDetailsPage from "@/features/products/pages/ProductDetailsPage";
 import ProductsPage from "@/features/products/pages/ProductsPage";
 import PackageDetailsPage from "@/features/packages/pages/PackageDetailsPage";
 import PackagesPage from "@/features/packages/pages/PackagesPage";
-import OccasionDetailsPage from "@/features/occasion-details/pages/OccasionDetailsPage";
-import OccasionsPage from "@/features/occasions/pages/OccasionsPage";
+import EventTypeDetailsPage from "@/features/event-types/pages/EventTypeDetailsPage";
+import EventTypesPage from "@/features/event-types/pages/EventTypesPage";
 import DesignSystemPage from "@/features/dev/pages/DesignSystemPage";
 import { Link, Route, Routes } from "react-router";
 
 import MainLayout from "@/layouts/MainLayout";
 import HomePage from "@/features/home/pages/HomePage";
-import ThemesPage from "@/features/themes/pages/ThemesPage";
+import { LegacyThemesRedirect } from "./LegacyThemesRedirect";
+import { LegacyOccasionsRedirect } from "./LegacyOccasionsRedirect";
 import BookingPage from "@/features/booking/pages/BookingPage";
 import LoginPage from "@/features/auth/pages/LoginPage";
 import { AuthEntryLayout } from "@/features/auth/components/AuthEntryLayout";
@@ -39,13 +40,16 @@ export default function AppRoutes() {
       )}
       <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
-        <Route path="themes" element={<ThemesPage />} />
+        {/* Old link: /themes?eventType=ID -> /packages?eventTypeId=ID */}
+        <Route path="themes" element={<LegacyThemesRedirect />} />
         <Route path="packages" element={<PackagesPage />} />
         <Route path="products" element={<ProductsPage />} />
         <Route path="products/:id" element={<ProductDetailsPage />} />
         <Route path="packages/:id" element={<PackageDetailsPage />} />
-        <Route path="occasions" element={<OccasionsPage />} />
-        <Route path="occasions/:id" element={<OccasionDetailsPage />} />
+        <Route path="event-types" element={<EventTypesPage />} />
+        <Route path="occasions" element={<LegacyOccasionsRedirect />} />
+        <Route path="event-types/:id" element={<EventTypeDetailsPage />} />
+        <Route path="occasions/:id" element={<LegacyOccasionsRedirect />} />
         <Route path="booking" element={<BookingPage />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="profile/devices" element={<DevicesPage />} />

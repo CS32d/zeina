@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router";
 
 import { CatalogState } from "@/features/catalog/components/CatalogState";
-import { DetailsPageLayout } from "@/features/occasion-details/components/DetailsPageLayout";
+import { DetailsPageLayout } from "@/features/catalog-details/components/DetailsPageLayout";
 import { useItems, useProductDetails } from "@/hooks/useCatalog";
 
 import { RelatedProducts } from "../components/RelatedProducts";
@@ -22,7 +22,7 @@ export default function ProductDetailsPage() {
   if (!details) {
     if (query.isError) {
       return (
-        <section className="occasion-container space-y-6 py-20 text-center">
+        <section className="details-container space-y-6 py-20 text-center">
           <h1 className="text-heading-2 text-heading">
             تفاصيل المنتج غير متاحة
           </h1>
@@ -44,7 +44,7 @@ export default function ProductDetailsPage() {
   return (
     <DetailsPageLayout
       key={details.id}
-      occasion={details}
+      details={details}
       className="product-details-page"
       bookingTo={`/booking?itemId=${details.id}`}
       related={<RelatedProducts products={related} />}

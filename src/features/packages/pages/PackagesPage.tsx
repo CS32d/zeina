@@ -1,10 +1,19 @@
+import { useSearchParams } from "react-router";
+
 import { CatalogState } from "@/features/catalog/components/CatalogState";
-import { PackageCatalog } from "@/features/themes/components/PackageCatalog";
+import { PackageCatalog } from "@/features/package-catalog/components/PackageCatalog";
 import { useEventTypes, usePackages } from "@/hooks/useCatalog";
 
 export default function PackagesPage() {
+  const [searchParams] = useSearchParams();
   const packages = usePackages();
   const eventTypes = useEventTypes();
+  const eventTypeParam = Number(searchParams.get("eventTypeId"));
+
+  const initialEventTypeId =
+    Number.isNaN(eventTypeParam) || eventTypeParam === 0
+      ? null
+      : eventTypeParam;
 
   if (!packages.data) {
     return (
@@ -18,10 +27,10 @@ export default function PackagesPage() {
 
   return (
     <PackageCatalog
+      key={initialEventTypeId ?? "all"}
       packages={packages.data.entries}
       eventTypes={eventTypes.data ?? []}
-      initialEventTypeId={null}
-      heading="الباقات"
+      initialEventTypeId={initialEventTypeId}
     />
   );
 }

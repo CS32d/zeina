@@ -1,9 +1,9 @@
 import { motion, useReducedMotion } from "motion/react";
 import { DealCard } from "@/features/home/components";
-import type { ThemePackage } from "@/features/themes/types";
+import type { CatalogPackage } from "@/features/package-catalog/types";
 
 interface RelatedProductsProps {
-  products: ThemePackage[];
+  products: CatalogPackage[];
 }
 
 export function RelatedProducts({
@@ -15,7 +15,7 @@ export function RelatedProducts({
 
   return (
     <section className="related-products-section">
-      <div className="occasion-container">
+      <div className="details-container">
         <header className="mb-8">
           <h2 className="text-heading-2 font-bold text-primary">
             قطع مختارة للتأجير

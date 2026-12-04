@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
-import type { ThemePackage } from "@/features/themes/types";
+import type { CatalogPackage } from "@/features/package-catalog/types";
 import { useBookingQuote, useCreateBooking } from "@/hooks/useBookings";
 import { useWalletBalance } from "@/hooks/useWallet";
 import {
@@ -29,7 +29,7 @@ import "../styles/booking-review.css";
 interface BookingReviewProps {
   draft: BookingDraft;
   items: CartItem[];
-  products: readonly ThemePackage[];
+  products: readonly CatalogPackage[];
   eventTypeName: string;
   onBack: () => void;
 }

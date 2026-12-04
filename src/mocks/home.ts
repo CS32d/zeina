@@ -2,7 +2,7 @@
  * Mock data for the home page, shaped like the real API responses so a
  * react-query hook can replace it later without touching the components:
  *
- *   occasions -> GET /api/event-types   (EventTypeData[])
+ *   eventTypes -> GET /api/event-types   (EventTypeData[])
  *   packages  -> GET /api/packages      (PackageData[])
  *   products  -> GET /api/items         (ProductData[])
  *
@@ -16,10 +16,10 @@ import type {
   ProductData,
 } from "@/features/home/types";
 
-import occasionBirthday from "@/assets/home/occasion-birthday.jpg";
-import occasionEngagement from "@/assets/home/occasion-engagement.jpg";
-import occasionGraduation from "@/assets/home/occasion-graduation.jpg";
-import occasionBaby from "@/assets/home/occasion-baby.jpg";
+import eventTypeBirthday from "@/assets/home/occasion-birthday.jpg";
+import eventTypeEngagement from "@/assets/home/occasion-engagement.jpg";
+import eventTypeGraduation from "@/assets/home/occasion-graduation.jpg";
+import eventTypeBaby from "@/assets/home/occasion-baby.jpg";
 import packageCake from "@/assets/home/package-cake.jpg";
 import productAcrylicBoard from "@/assets/home/product-acrylic-board.jpg";
 import productCylinderStand from "@/assets/home/product-cylinder-stand.jpg";
@@ -30,20 +30,20 @@ import galleryBabyArch from "@/assets/home/gallery-baby-arch.jpg";
 import galleryGraduation from "@/assets/home/gallery-graduation.jpg";
 import galleryBirthdayRainbow from "@/assets/home/gallery-birthday-rainbow.jpg";
 
-/** "اختار مناسبتك" slider — later: GET /api/event-types */
-export const occasions: EventTypeData[] = [
-  { id: 1, name: "أعياد الميلاد", tagline: "حفلات مليئة بالبهجة", image: occasionBirthday },
-  { id: 2, name: "الخطوبة", tagline: "بداية حكاية جميلة", image: occasionEngagement },
-  { id: 3, name: "حفلات التخرج", tagline: "لحظة تستحق الاحتفال", image: occasionGraduation },
-  { id: 4, name: "استقبال المواليد", tagline: "أجمل البدايات", image: occasionBaby },
-  { id: 5, name: "أعياد الميلاد", tagline: "حفلات مليئة بالبهجة", image: occasionBirthday },
-  { id: 6, name: "الخطوبة", tagline: "بداية حكاية جميلة", image: occasionEngagement },
-  { id: 7, name: "حفلات التخرج", tagline: "لحظة تستحق الاحتفال", image: occasionGraduation },
+/** "اختر مناسبتك" slider — later: GET /api/event-types */
+export const eventTypes: EventTypeData[] = [
+  { id: 1, name: "أعياد الميلاد", tagline: "حفلات مليئة بالبهجة", image: eventTypeBirthday },
+  { id: 2, name: "الخطوبة", tagline: "بداية حكاية جميلة", image: eventTypeEngagement },
+  { id: 3, name: "حفلات التخرج", tagline: "لحظة تستحق الاحتفال", image: eventTypeGraduation },
+  { id: 4, name: "استقبال المواليد", tagline: "أجمل البدايات", image: eventTypeBaby },
+  { id: 5, name: "أعياد الميلاد", tagline: "حفلات مليئة بالبهجة", image: eventTypeBirthday },
+  { id: 6, name: "الخطوبة", tagline: "بداية حكاية جميلة", image: eventTypeEngagement },
+  { id: 7, name: "حفلات التخرج", tagline: "لحظة تستحق الاحتفال", image: eventTypeGraduation },
 ];
 
 const packageFeatures = ["12 قطعة ديكور", "تركيب وتجهيز", "نقل وتوصيل"];
 
-/** "باقات صُممت لتناسب لحظاتك" slider — later: GET /api/packages */
+/** "باقات صُممت لتناسب لحظتك" slider — later: GET /api/packages */
 export const packages: PackageData[] = [
   {
     id: 1,

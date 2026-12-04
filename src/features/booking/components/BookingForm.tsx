@@ -1,16 +1,16 @@
 import { Alert, Button, Input, Radio } from "@/components/ui";
 
 import { FilterAccordion } from
-  "@/features/themes/components/FilterAccordion";
-import type { ThemeEventType, ThemePackage } from "@/features/themes/types";
+  "@/features/package-catalog/components/FilterAccordion";
+import type { CatalogEventType, CatalogPackage } from "@/features/package-catalog/types";
 
 import type { BookingDraft } from "../types";
 
 interface BookingFormProps {
   draft: BookingDraft;
-  eventTypes: readonly ThemeEventType[];
-  packages: readonly ThemePackage[];
-  products: readonly ThemePackage[];
+  eventTypes: readonly CatalogEventType[];
+  packages: readonly CatalogPackage[];
+  products: readonly CatalogPackage[];
   onChange: (draft: BookingDraft) => void;
   onReview: () => void;
   feedback: string;

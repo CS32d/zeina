@@ -23,7 +23,7 @@ import calendarIcon from "@/assets/icons/calendar.svg";
 export default function DesignSystemPage() {
   const [clicks, setClicks] = useState(0);
   const [filter, setFilter] = useState("all");
-  const [occasion, setOccasion] = useState("");
+  const [eventType, setEventType] = useState("");
   const [page, setPage] = useState(3);
   const [pay, setPay] = useState("card");
   const [qty, setQty] = useState(1);
@@ -164,8 +164,8 @@ export default function DesignSystemPage() {
             label="نوع المناسبة"
             placeholder="نوع المناسبة"
             options={options}
-            value={occasion}
-            onChange={setOccasion}
+            value={eventType}
+            onChange={setEventType}
           />
         </section>
 
@@ -289,7 +289,7 @@ export default function DesignSystemPage() {
               title="أعياد الميلاد"
               description="احتفالات مليئة بالبهجة"
               image={heroImage}
-              to="/themes"
+              to="/event-types"
             />
 
             <PackageCard
@@ -298,7 +298,7 @@ export default function DesignSystemPage() {
               image={heroImage}
               priceLabel="سعر تجريبي"
               badge="مميزة"
-              to="/themes"
+              to="/event-types"
             />
           </div>
         </section>
@@ -311,7 +311,7 @@ export default function DesignSystemPage() {
           <Navbar
             links={[
               { label: "الرئيسية", to: "/" },
-              { label: "المناسبات", to: "/themes" },
+              { label: "المناسبات", to: "/event-types" },
               { label: "الباقات", to: "/packages" },
               { label: "منتجاتنا", to: "/products" },
             ]}
@@ -326,7 +326,7 @@ export default function DesignSystemPage() {
 
           <Footer links={[
             { label: "الرئيسية", to: "/" },
-            { label: "المناسبات", to: "/themes" },
+            { label: "المناسبات", to: "/event-types" },
             { label: "الحجز", to: "/booking" },
           ]} />
         </section>

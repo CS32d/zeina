@@ -123,9 +123,9 @@ function BookingDetailsContent({ id }: { id: number }) {
                 <dt>طريقة الاستلام</dt>
                 <dd>
                   {data.fulfillment === "DELIVERY"
-                    ? "فريق التركيب"
+                    ? "فريق المنصة"
                     : data.fulfillment === "SELF_PICKUP"
-                      ? "استلام وتركيب ذاتي"
+                      ? "تركيب ذاتي"
                       : "—"}
                 </dd>
               </div>

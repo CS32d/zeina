@@ -6,7 +6,7 @@ export { DealCard } from "./DealCard";
 export type { DealCardProps } from "./DealCard";
 
 export { HeroSection } from "./HeroSection";
-export { OccasionsSection } from "./OccasionsSection";
+export { EventTypesSection } from "./EventTypesSection";
 export { PackagesSection } from "./PackagesSection";
 export { ProductsSection } from "./ProductsSection";
 export { DecorFlower } from "./DecorFlower";

@@ -1,5 +1,5 @@
 import { CatalogState } from "@/features/catalog/components/CatalogState";
-import { PackageCatalog } from "@/features/themes/components/PackageCatalog";
+import { PackageCatalog } from "@/features/package-catalog/components/PackageCatalog";
 import { useItems } from "@/hooks/useCatalog";
 
 import "../styles/products.css";

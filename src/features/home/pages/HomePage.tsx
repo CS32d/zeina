@@ -4,7 +4,7 @@ import {
   AboutSection,
   GallerySection,
   HeroSection,
-  OccasionsSection,
+  EventTypesSection,
   PackagesSection,
   ProductsSection,
   ServicesSection,
@@ -21,7 +21,7 @@ export default function HomePage() {
       <HeroSection />
       {eventTypes.data && eventTypes.data.length > 0 && (
         <ScrollReveal>
-          <OccasionsSection occasions={eventTypes.data} />
+          <EventTypesSection eventTypes={eventTypes.data} />
         </ScrollReveal>
       )}
       {packages.data && packages.data.cards.length > 0 && (

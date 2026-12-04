@@ -4,7 +4,7 @@ import { Link, useNavigate, useSearchParams } from "react-router";
 import blossom from "@/assets/home/decor-blossom-branch.webp";
 import floralCorner from "@/assets/home/decor-floral-corner.webp";
 
-import type { ThemeEventType, ThemePackage } from "@/features/themes/types";
+import type { CatalogEventType, CatalogPackage } from "@/features/package-catalog/types";
 import { CatalogState } from "@/features/catalog/components/CatalogState";
 import { useEventTypes, useItems, usePackages } from "@/hooks/useCatalog";
 
@@ -60,9 +60,9 @@ function BookingContent({
   products,
 }: {
   params: URLSearchParams;
-  eventTypes: readonly ThemeEventType[];
-  packages: readonly ThemePackage[];
-  products: readonly ThemePackage[];
+  eventTypes: readonly CatalogEventType[];
+  packages: readonly CatalogPackage[];
+  products: readonly CatalogPackage[];
 }) {
   const navigate = useNavigate();
 
@@ -76,7 +76,7 @@ function BookingContent({
     );
 
     const eventType = eventTypes.find(
-      item => item.id === Number(params.get("occasionId"))
+      item => item.id === Number(params.get("eventTypeId"))
     );
 
     return {

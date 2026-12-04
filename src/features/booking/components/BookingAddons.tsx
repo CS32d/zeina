@@ -1,7 +1,7 @@
-import type { ThemePackage } from "@/features/themes/types";
+import type { CatalogPackage } from "@/features/package-catalog/types";
 
 interface Props {
-  products: readonly ThemePackage[];
+  products: readonly CatalogPackage[];
   /** The main product, already in the cart. */
   excludeId: number | null;
   selected: number[];

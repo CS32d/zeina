@@ -1,4 +1,4 @@
-.package-details-page .occasion-main-image {
+.package-details-page .details-main-image {
   background: transparent;
 }
 
@@ -26,7 +26,7 @@
   user-select: none;
 }
 
-.related-packages-section .occasion-container {
+.related-packages-section .details-container {
   z-index: 1;
 }
 

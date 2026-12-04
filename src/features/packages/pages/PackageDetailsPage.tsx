@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router";
 
 import { CatalogState } from "@/features/catalog/components/CatalogState";
-import { DetailsPageLayout } from "@/features/occasion-details/components/DetailsPageLayout";
+import { DetailsPageLayout } from "@/features/catalog-details/components/DetailsPageLayout";
 import { usePackageDetails, usePackages } from "@/hooks/useCatalog";
 import { RelatedPackages } from "../components/RelatedPackages";
 
@@ -14,7 +14,7 @@ export default function PackageDetailsPage() {
   if (!details) {
     if (query.isError) {
       return (
-        <section className="occasion-container space-y-6 py-20 text-center">
+        <section className="details-container space-y-6 py-20 text-center">
           <h1 className="text-heading-2 text-heading">
             تفاصيل الباقة غير متاحة
           </h1>
@@ -35,7 +35,7 @@ export default function PackageDetailsPage() {
   return (
     <DetailsPageLayout
       key={details.id}
-      occasion={details}
+      details={details}
       className="package-details-page"
       includesTitle="ماذا تشمل هذه الباقة"
       bookingTo={`/booking?packageId=${details.id}`}
