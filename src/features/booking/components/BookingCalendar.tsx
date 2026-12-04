@@ -1,11 +1,12 @@
 import { useState } from "react";
 
 import { IconButton } from "@/components/ui";
-import { getMockAvailability } from "@/mocks/booking";
 
 interface BookingCalendarProps {
   value: string;
-  onChange: (date: string) => void;
+  endValue: string;
+  /** First click sets the pickup date, second click sets the return date. */
+  onChange: (start: string, end: string) => void;
 }
 
 const weekdays = [
@@ -22,6 +23,7 @@ function dateKey(date: Date) {
 
 export function BookingCalendar({
   value,
+  endValue,
   onChange,
 }: BookingCalendarProps) {
   const today = new Date();
@@ -108,31 +110,31 @@ export function BookingCalendar({
 
           const date = new Date(year, monthIndex, day);
           const key = dateKey(date);
-          const status = getMockAvailability(date);
           const past = key < todayKey;
-          const selected = key === value;
+          const selected =
+            Boolean(value) && key >= value && key <= (endValue || value);
 
-          const statusLabel = past
-            ? "تاريخ سابق"
-            : status === "booked"
-              ? "محجوز"
-              : status === "partial"
-                ? "محجوز جزئياً"
-                : "متاح";
+          const statusLabel = past ? "تاريخ سابق" : "متاح";
 
           return (
             <button
               key={key}
               type="button"
-              disabled={past || status !== "available"}
+              disabled={past}
               aria-pressed={selected}
               aria-label={`${key} - ${statusLabel}`}
               className={[
                 "calendar-day",
-                past ? "past" : status,
+                past ? "past" : "available",
                 selected ? "selected" : "",
               ].join(" ")}
-              onClick={() => onChange(key)}
+              onClick={() => {
+                if (!value || endValue !== value || key < value) {
+                  onChange(key, key);
+                } else {
+                  onChange(value, key);
+                }
+              }}
             >
               {day}
             </button>
@@ -140,18 +142,14 @@ export function BookingCalendar({
         })}
       </div>
 
-      <div className="calendar-legend">
-        <span><i className="available" />متاح</span>
-        <span><i className="partial" />محجوز جزئياً</span>
-        <span><i className="booked" />محجوز</span>
-      </div>
-
       <p className="calendar-selection" aria-live="polite">
-        {value ? `التاريخ المختار: ${value}` : "لم يتم اختيار تاريخ"}
+        {value
+          ? `من ${value} إلى ${endValue || value}`
+          : "لم يتم اختيار تاريخ"}
       </p>
 
       <small className="booking-demo-notice">
-        بيانات التوفر تجريبية
+        اختر يوم الاستلام ثم يوم الإرجاع. التوفر يُتحقق منه عند مراجعة الحجز.
       </small>
     </section>
   );

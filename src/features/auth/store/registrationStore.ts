@@ -2,16 +2,22 @@ import { create } from "zustand";
 import { useAuthStore } from "@/stores/auth.store";
 
 interface RegistrationState {
-  image: File | null;
-  setImage: (image: File | null) => void;
+  /** ID card, front side. */
+  front: File | null;
+  /** ID card, back side. */
+  back: File | null;
+  setFront: (file: File | null) => void;
+  setBack: (file: File | null) => void;
   reset: () => void;
 }
 
 export const useRegistrationStore = create<RegistrationState>(
   (set) => ({
-    image: null,
-    setImage: (image) => set({ image }),
-    reset: () => set({ image: null }),
+    front: null,
+    back: null,
+    setFront: (front) => set({ front }),
+    setBack: (back) => set({ back }),
+    reset: () => set({ front: null, back: null }),
   })
 );
 

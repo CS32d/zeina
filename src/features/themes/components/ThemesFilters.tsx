@@ -2,21 +2,15 @@ import { SlidersHorizontal } from "lucide-react";
 
 import { Button } from "@/components/ui";
 import flowerArrangement from "@/assets/themes/decor-flower-arrangement.webp";
-import {
-  colorOptions,
-  decorItems,
-  packageTypes,
-  sortOptions,
-  themeEventTypes,
-} from "@/mocks/themes";
-import type { ThemeFilters } from "../types";
-import { ColorFilter } from "./ColorFilter";
+import { sortOptions } from "@/mocks/themes";
+import type { ThemeEventType, ThemeFilters } from "../types";
 import { FilterAccordion } from "./FilterAccordion";
 import { PriceRangeFilter } from "./PriceRangeFilter";
 import { SortChips } from "./SortChips";
 
 export interface ThemesFiltersProps {
   filters: ThemeFilters;
+  eventTypes: readonly ThemeEventType[];
   onChange: <K extends keyof ThemeFilters>(key: K, value: ThemeFilters[K]) => void;
   onApply: () => void;
   onClear: () => void;
@@ -24,6 +18,7 @@ export interface ThemesFiltersProps {
 
 export function ThemesFilters({
   filters,
+  eventTypes,
   onChange,
   onApply,
   onClear,
@@ -44,30 +39,15 @@ export function ThemesFilters({
         onChange={(value) => onChange("sort", value)}
       />
 
-      <FilterAccordion
-        title="نوع المناسبة"
-        options={themeEventTypes}
-        value={filters.eventTypeId}
-        onChange={(value) => onChange("eventTypeId", value)}
-      />
-      <FilterAccordion
-        title="نوع الباقة"
-        options={packageTypes}
-        value={filters.packageTypeId}
-        onChange={(value) => onChange("packageTypeId", value)}
-      />
-      <FilterAccordion
-        title="عناصر الديكور"
-        options={decorItems}
-        value={filters.decorItemId}
-        onChange={(value) => onChange("decorItemId", value)}
-      />
-
-      <ColorFilter
-        options={colorOptions}
-        value={filters.colorId}
-        onChange={(value) => onChange("colorId", value)}
-      />
+      {/* Package family, decor items and colors have no backend data yet. */}
+      {eventTypes.length > 0 && (
+        <FilterAccordion
+          title="نوع المناسبة"
+          options={eventTypes}
+          value={filters.eventTypeId}
+          onChange={(value) => onChange("eventTypeId", value)}
+        />
+      )}
 
       <PriceRangeFilter
         from={filters.priceFrom}

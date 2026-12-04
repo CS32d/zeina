@@ -258,3 +258,135 @@
     transform: none !important;
   }
 }
+
+.booking-cart-column {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.booking-details-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(18px, 2.5vw, 32px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-primary-soft);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 6%);
+  animation: booking-reveal 800ms ease-out both;
+  animation-delay: 150ms;
+}
+
+.booking-details-panel h2 {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.booking-select {
+  display: grid;
+  gap: 8px;
+}
+
+.booking-select label {
+  font-weight: 600;
+}
+
+.booking-select select,
+.booking-add select {
+  width: 100%;
+  min-height: 48px;
+  padding-inline: 14px;
+  border: 2px solid var(--color-primary);
+  border-radius: 12px;
+  background: white;
+}
+
+.booking-add {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px dashed var(--color-accent);
+  border-radius: 20px;
+}
+
+.booking-add label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.booking-add p a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* Add-ons, notes, color dot, time chips */
+.booking-addon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.booking-addon small {
+  margin-inline-start: auto;
+  color: var(--color-ink-secondary);
+}
+
+.booking-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.booking-notes label {
+  font-weight: 700;
+}
+
+.booking-notes textarea {
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: white;
+  resize: vertical;
+}
+
+.cart-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.cart-color i {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+}
+
+.time-chips-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 0;
+}
+
+.time-chips-row > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.time-chips-row button {
+  padding: 4px 12px;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.time-chips-row button[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: white;
+}

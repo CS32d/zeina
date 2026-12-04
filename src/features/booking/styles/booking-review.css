@@ -278,3 +278,88 @@
     stroke-dashoffset: 0;
   }
 }
+
+.booking-review-card,
+.booking-wallet-card {
+  min-width: 0;
+  padding: clamp(18px, 2.5vw, 32px);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: white;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 8%);
+  animation: booking-reveal 800ms ease-out both;
+}
+
+.booking-review-card h2,
+.booking-wallet-card h2 {
+  margin-bottom: 18px;
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.review-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.review-heading h3 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.review-chip {
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: var(--color-secondary);
+  color: var(--color-on-primary, white);
+  font-size: 14px;
+}
+
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.booking-wallet-card {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.wallet-box {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--color-primary);
+  border-radius: 18px;
+  text-align: center;
+}
+
+.wallet-box strong {
+  font-size: 24px;
+  color: var(--color-secondary-active, #b8975f);
+}
+
+.summary-status {
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.summary-status.ok {
+  background: var(--color-calendar-available, #5b8c6a);
+}
+
+.summary-status.bad {
+  background: #b5475a;
+}

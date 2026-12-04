@@ -1,21 +1,16 @@
-import { Alert, Button, Checkbox, Input, Radio, Textarea } from "@/components/ui";
+import { Alert, Button, Input, Radio } from "@/components/ui";
 
 import { FilterAccordion } from
   "@/features/themes/components/FilterAccordion";
-
-import {
-  themeEventTypes,
-  themePackages,
-  packageTypes,
-} from "@/mocks/themes";
-
-import { decorProducts } from "@/mocks/products";
-import { bookingExtras } from "@/mocks/booking";
+import type { ThemeEventType, ThemePackage } from "@/features/themes/types";
 
 import type { BookingDraft } from "../types";
 
 interface BookingFormProps {
   draft: BookingDraft;
+  eventTypes: readonly ThemeEventType[];
+  packages: readonly ThemePackage[];
+  products: readonly ThemePackage[];
   onChange: (draft: BookingDraft) => void;
   onReview: () => void;
   feedback: string;
@@ -25,38 +20,30 @@ const setupMethods = [
   {
     id: "team",
     title: "التركيب بواسطة فريق المنصة",
-    description: "يتم تركيب وفك الديكور في مكان المناسبة",
+    description: "توصيل وتركيب وفك الديكور في مكان المناسبة",
   },
   {
     id: "self",
-    title: "أقوم بالتركيب بنفسي",
-    description: "حيث يتم التركيب والفك من قبلك",
+    title: "أقوم بالاستلام والتركيب بنفسي",
+    description: "تستلم القطع وتعيدها بنفسك",
   },
 ] as const;
 
 export function BookingForm({
   draft,
+  eventTypes,
+  packages,
+  products,
   onChange,
   onReview,
   feedback,
 }: BookingFormProps) {
-  const availablePackages = themePackages.filter(
-    item =>
-      draft.eventTypeId === null ||
-      item.eventTypeId === draft.eventTypeId
-  );
-
-  const packageOptions = availablePackages.map(item => ({
+  const packageOptions = packages.map(item => ({
     id: item.id,
-    name: [
-      packageTypes.find(
-        type => type.id === item.packageTypeId
-      )?.name ?? item.name,
-      `(${item.id})`,
-    ].join(" "),
+    name: item.name,
   }));
 
-  const selectedProduct = decorProducts.find(
+  const selectedProduct = products.find(
     item => item.id === draft.itemId
   );
 
@@ -79,17 +66,13 @@ export function BookingForm({
 
       <FilterAccordion
         title="نوع المناسبة"
-        options={themeEventTypes}
+        options={eventTypes}
         value={draft.eventTypeId}
-        onChange={value => onChange({
-          ...draft,
-          eventTypeId: value,
-          packageId: null,
-        })}
+        onChange={value => update("eventTypeId", value)}
       />
 
       <FilterAccordion
-        title="نوع الباقة"
+        title="الباقة"
         options={packageOptions}
         value={draft.packageId}
         onChange={value => update("packageId", value)}
@@ -121,41 +104,11 @@ export function BookingForm({
       </fieldset>
 
       <Input
-        label="العنوان"
+        label="عنوان المناسبة *"
         placeholder="ادخل العنوان"
         value={draft.address}
         onChange={event =>
           update("address", event.target.value)
-        }
-      />
-
-      <fieldset className="booking-fieldset">
-        <legend>إضافات اختيارية</legend>
-
-        {bookingExtras.map(extra => (
-          <Checkbox
-            key={extra.id}
-            label={extra.label}
-            checked={draft.extras.includes(extra.id)}
-            onChange={event =>
-              update(
-                "extras",
-                event.target.checked
-                  ? [...draft.extras, extra.id]
-                  : draft.extras.filter(id => id !== extra.id)
-              )
-            }
-          />
-        ))}
-      </fieldset>
-
-      <Textarea
-        label="ملاحظات"
-        rows={4}
-        placeholder="اكتب ملاحظاتك"
-        value={draft.notes}
-        onChange={event =>
-          update("notes", event.target.value)
         }
       />
 

@@ -25,7 +25,8 @@ export interface ColorOption {
 }
 
 export interface ThemePackage extends PackageData {
-  eventTypeId: number;
+  /** null while the backend does not link packages to event types. */
+  eventTypeId: number | null;
   /** Presentation: package family ("الباقة الكلاسيكية", ...). */
   packageTypeId: number;
   /** Presentation: decor items included in the package. */

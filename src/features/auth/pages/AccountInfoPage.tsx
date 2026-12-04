@@ -19,7 +19,7 @@ export default function AccountInfoPage() {
 
   const user = useAuthStore((state) => state.user);
   const revision = useAuthStore((state) => state.revision);
-  const { image, setImage, reset } = useRegistrationStore();
+  const { front, back, setFront, setBack, reset } = useRegistrationStore();
 
   const queryKey = ["verification", user?.id, revision];
 
@@ -45,9 +45,24 @@ export default function AccountInfoPage() {
 
       const status = error.response?.status;
 
+      // 409: a request is already pending (or the account is verified).
+      // Not an error for the user: go to the status page, which shows
+      // "قيد المراجعة" from the real status.
+      if (status === 409) {
+        if (useAuthStore.getState().revision !== revision) return;
+
+        reset();
+        await queryClient.invalidateQueries({ queryKey });
+
+        if (useAuthStore.getState().revision === revision) {
+          navigate("/register/pending", { replace: true });
+        }
+
+        return;
+      }
+
       if (
         error.response &&
-        status !== 409 &&
         (status ?? 0) < 500
       ) {
         return;
@@ -103,17 +118,26 @@ export default function AccountInfoPage() {
           startIcon={<PhoneCall size={20} className="text-primary" />}
         />
 
-        {image ? (
-          <UploadedFileRow
-            label="صورة الهوية"
-            file={image}
-            onRemove={() => {
-              if (!submit.isPending) setImage(null);
-            }}
-          />
+        {front && back ? (
+          <>
+            <UploadedFileRow
+              label="الوجه الأمامي للهوية"
+              file={front}
+              onRemove={() => {
+                if (!submit.isPending) setFront(null);
+              }}
+            />
+            <UploadedFileRow
+              label="الوجه الخلفي للهوية"
+              file={back}
+              onRemove={() => {
+                if (!submit.isPending) setBack(null);
+              }}
+            />
+          </>
         ) : (
           <Alert variant="warning">
-            يرجى رفع صورة الهوية من صفحة توثيق الهوية.
+            يرجى رفع الوجهين الأمامي والخلفي للهوية من صفحة توثيق الهوية.
           </Alert>
         )}
 
@@ -130,9 +154,11 @@ export default function AccountInfoPage() {
         <Button
           fullWidth
           loading={submit.isPending}
-          disabled={!image || submit.isPending}
+          disabled={!front || !back || submit.isPending}
           onClick={() => {
-            if (image && !submit.isPending) submit.mutate(image);
+            if (front && back && !submit.isPending) {
+              submit.mutate({ front, back });
+            }
           }}
         >
           إرسال طلب التوثيق

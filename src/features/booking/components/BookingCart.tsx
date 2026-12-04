@@ -1,5 +1,6 @@
 import { Pencil, Trash2 } from "lucide-react";
 import { Button, IconButton, NumberStepper } from "@/components/ui";
+import { ProductColorDot } from "../unwired/ProductColorDot";
 
 export interface CartItem {
   key: string;
@@ -9,14 +10,17 @@ export interface CartItem {
   image: string;
   price: number;
   quantity: number;
+  /** True for add-ons chosen in the details panel. */
+  extra?: boolean;
 }
 
 interface BookingCartProps {
   items: CartItem[];
   onQuantity: (key: string, quantity: number) => void;
   onRemove: (item: CartItem) => void;
-  onEdit: () => void;
+  onEdit: (item: CartItem) => void;
   onConfirm: () => void;
+  onCancel: () => void;
 }
 
 export function BookingCart({
@@ -25,6 +29,7 @@ export function BookingCart({
   onRemove,
   onEdit,
   onConfirm,
+  onCancel,
 }: BookingCartProps) {
   return (
     <section className="booking-cart">
@@ -44,7 +49,10 @@ export function BookingCart({
               {item.image && (
                 <img src={item.image} alt={item.name} />
               )}
-              <strong>{item.name}</strong>
+              <span className="flex flex-col gap-1">
+                <strong>{item.name}</strong>
+                <ProductColorDot />
+              </span>
             </div>
 
             <strong className="cart-price" dir="ltr">
@@ -55,6 +63,7 @@ export function BookingCart({
               <NumberStepper
                 value={item.quantity}
                 min={1}
+                max={item.kind === "package" ? 1 : undefined}
                 onChange={(quantity) =>
                   onQuantity(item.key, quantity)
                 }
@@ -73,7 +82,7 @@ export function BookingCart({
               <IconButton
                 label={`تعديل ${item.name}`}
                 icon={<Pencil size={20} aria-hidden="true" />}
-                onClick={onEdit}
+                onClick={() => onEdit(item)}
               />
             </div>
           </article>
@@ -94,7 +103,7 @@ export function BookingCart({
           إتمام الحجز
         </Button>
 
-        <Button variant="secondary" onClick={onEdit}>
+        <Button variant="secondary" onClick={onCancel}>
           إلغاء
         </Button>
       </div>

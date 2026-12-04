@@ -2,21 +2,28 @@ import { useEffect } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
 import { CategoryCard } from "@/components/common/CategoryCard";
-import { occasions } from "@/mocks/home";
+import { CatalogState } from "@/features/catalog/components/CatalogState";
+import { useEventTypes } from "@/hooks/useCatalog";
 import floralCorner from "@/assets/home/decor-floral-corner.webp";
 import blossomBranch from "@/assets/home/decor-blossom-branch.webp";
 
-const uniqueOccasions = occasions.filter(
-  (occasion, index, list) =>
-    list.findIndex((item) => item.name === occasion.name) === index
-);
-
 export default function OccasionsPage() {
   const reducedMotion = useReducedMotion();
+  const { data: occasions, isLoading, isError, refetch } = useEventTypes();
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
+
+  if (!occasions) {
+    return (
+      <CatalogState
+        loading={isLoading}
+        error={isError}
+        onRetry={() => void refetch()}
+      />
+    );
+  }
 
   return (
     <section
@@ -65,7 +72,7 @@ export default function OccasionsPage() {
         </motion.header>
 
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {uniqueOccasions.map((occasion, index) => (
+          {occasions.map((occasion, index) => (
             <motion.div
               key={occasion.id}
               initial={
