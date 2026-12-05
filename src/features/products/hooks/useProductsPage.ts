@@ -1,7 +1,14 @@
 import { useItems, usePackages } from "@/hooks/useCatalog";
+import type { CatalogServerQuery } from "@/types/catalog.types";
 
-export function useProductsPage() {
-  const { data, isLoading, isError, refetch } = useItems();
+/**
+ * `query` (search + sort) goes to GET /items. The filter lists (packages and
+ * decor items) always come from the full lists so they do not shrink while
+ * the user searches.
+ */
+export function useProductsPage(query?: CatalogServerQuery) {
+  const { data, isLoading, isError, refetch } = useItems(query);
+  const allItems = useItems();
   const packageQuery = usePackages();
 
   const packages = packageQuery.data?.entries ?? [];
@@ -13,5 +20,13 @@ export function useProductsPage() {
       .map((pkg) => pkg.id),
   }));
 
-  return { data, isLoading, isError, refetch, packages, entries };
+  return {
+    data,
+    isLoading,
+    isError,
+    refetch,
+    packages,
+    entries,
+    optionItems: allItems.data?.entries ?? entries,
+  };
 }

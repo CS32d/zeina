@@ -1,12 +1,15 @@
+import { useState } from "react";
 import { useSearchParams } from "react-router";
 
 import { CatalogState } from "@/features/catalog/components/CatalogState";
 import { PackageCatalog } from "@/features/package-catalog/components/PackageCatalog";
 import { useEventTypes, usePackages } from "@/hooks/useCatalog";
+import type { CatalogServerQuery } from "@/types/catalog.types";
 
 export default function PackagesPage() {
   const [searchParams] = useSearchParams();
-  const packages = usePackages();
+  const [serverQuery, setServerQuery] = useState<CatalogServerQuery>({});
+  const packages = usePackages(serverQuery);
   const eventTypes = useEventTypes();
   const eventTypeParam = Number(searchParams.get("eventTypeId"));
 
@@ -31,6 +34,7 @@ export default function PackagesPage() {
       packages={packages.data.entries}
       eventTypes={eventTypes.data ?? []}
       initialEventTypeId={initialEventTypeId}
+      onServerQuery={setServerQuery}
     />
   );
 }

@@ -1,18 +1,19 @@
-import { ProductFilterGroups } from "./ProductFilterGroups";
 import { CatalogFilterActions } from "./CatalogFilterActions";
 import { SlidersHorizontal } from "lucide-react";
 
 import flowerArrangement from "@/assets/themes/decor-flower-arrangement.webp";
 import { sortOptions } from "@/mocks/catalog";
-import type { CatalogEventType, PackageFilters, ProductFilterOptions } from "../types";
-import { FilterAccordion } from "./FilterAccordion";
+import type { CatalogEventType, PackageFilters, ProductFilterOptions, SortKey } from "../types";
 import { PriceRangeFilter } from "./PriceRangeFilter";
 import { SortChips } from "./SortChips";
 
 export interface CatalogFiltersProps {
   filters: PackageFilters;
-  eventTypes: readonly CatalogEventType[];
+  eventTypes?: readonly CatalogEventType[];
   productOptions?: ProductFilterOptions;
+  /** Sort chips shown. Only sorts with real data (API or createdAt) are listed. */
+  sortKeys?: readonly SortKey[];
+  disabledSortKeys?: readonly SortKey[];
   onChange: <K extends keyof PackageFilters>(key: K, value: PackageFilters[K]) => void;
   onApply: () => void;
   onClear: () => void;
@@ -20,8 +21,8 @@ export interface CatalogFiltersProps {
 
 export function CatalogFilters({
   filters,
-  eventTypes,
-  productOptions,
+  sortKeys,
+  disabledSortKeys = [],
   onChange,
   onApply,
   onClear,
@@ -37,30 +38,11 @@ export function CatalogFilters({
       </h2>
 
       <SortChips
-        options={sortOptions}
-        disabledKeys={productOptions
-          ? [
-              "topRated", "discounts", "mostBooked",
-              ...(!productOptions.hasDates ? ["newest" as const] : []),
-            ]
-          : []}
+        options={sortKeys ? sortOptions.filter((option) => sortKeys.includes(option.key)) : sortOptions}
+        disabledKeys={disabledSortKeys}
         value={filters.sort}
         onChange={(value) => onChange("sort", value)}
       />
-
-      {/* Package family, decor items and colors have no backend data yet. */}
-      {eventTypes.length > 0 && (
-        <FilterAccordion
-          title="نوع المناسبة"
-          options={eventTypes}
-          value={filters.eventTypeId}
-          onChange={(value) => onChange("eventTypeId", value)}
-        />
-      )}
-
-      {productOptions && (
-        <ProductFilterGroups productOptions={productOptions} filters={filters} onChange={onChange} />
-      )}
 
       <PriceRangeFilter
         from={filters.priceFrom}

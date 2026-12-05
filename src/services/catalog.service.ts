@@ -77,12 +77,13 @@ export const catalogService = {
     return getAll("/event-types", {}, signal);
   },
 
-  getAllItems(signal?: AbortSignal) {
-    return getAll("/items", {}, signal);
+  getAllItems(signal?: AbortSignal, params: CatalogSearchQuery = {}) {
+    return getAll("/items", params, signal);
   },
 
-  getAllPackages(signal?: AbortSignal) {
-    return getAll("/packages", {}, signal);
+  /** Packages support `search` only (no sort key, no price, no event type). */
+  getAllPackages(signal?: AbortSignal, params: CatalogSearchQuery = {}) {
+    return getAll("/packages", { search: params.search }, signal);
   },
 
   async getItem(id: number, signal?: AbortSignal) {

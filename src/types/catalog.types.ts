@@ -14,6 +14,14 @@ export interface CatalogPageQuery {
 
 export interface CatalogSearchQuery extends CatalogPageQuery {
   search?: string;
+  /** GET /items only: "newest" | "mostRequested". GET /packages has no sort key. */
+  sort?: "newest" | "mostRequested";
+}
+
+/** Filters the backend really supports (swagger GET /items and GET /packages). */
+export interface CatalogServerQuery {
+  search?: string;
+  sort?: "newest" | "mostRequested";
 }
 
 export interface CatalogPage {

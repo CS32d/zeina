@@ -1,12 +1,20 @@
 
 
+import { useEffect } from "react";
+
 import { DealCard } from "@/features/home/components";
 import { Button, SearchInput } from "@/components/ui";
 import floralCorner from "@/assets/home/decor-floral-corner.webp";
 import { CatalogFilters } from "./CatalogFilters";
 import { useCatalogFilters } from "../hooks/useCatalogFilters";
 
-import type { CatalogEventType, CatalogPackage, ProductFilterOptions } from "../types";
+import type { CatalogServerQuery } from "@/types/catalog.types";
+import type {
+  CatalogEventType,
+  CatalogPackage,
+  ProductFilterOptions,
+  SortKey,
+} from "../types";
 import "../styles/package-catalog.css";
 import "@/features/catalog/styles/catalog-fit.css";
 
@@ -17,18 +25,62 @@ interface PackageCatalogProps {
   heading?: string;
   variant?: "packages" | "products";
   productOptions?: ProductFilterOptions;
+  /**
+   * Called with the filters the API supports (search text, debounced, and the
+   * applied sort). The page sends them to GET /items or GET /packages.
+   * Price, event type, package, item and color stay client-side.
+   */
+  onServerQuery?: (query: CatalogServerQuery) => void;
+}
+
+/** Sort chips shown. Packages: "mostBooked" is shown but disabled (no API sort or data). */
+function sortKeysFor(variant: "packages" | "products"): SortKey[] {
+  return variant === "products" ? ["newest", "mostBooked"] : ["newest", "mostBooked"];
+}
+
+/** "newest" is disabled when the API sends no createdAt. */
+function disabledSortKeys(
+  variant: "packages" | "products",
+  packages: readonly CatalogPackage[],
+): SortKey[] {
+  const keys: SortKey[] = variant === "packages" ? ["mostBooked"] : [];
+
+  /* Products sort on the server, so "newest" needs no createdAt here. */
+  if (variant === "packages" && !packages.some((item) => Boolean(item.createdAt))) keys.push("newest");
+
+  return keys;
 }
 
 export function PackageCatalog({
   packages,
   eventTypes,
-  initialEventTypeId,
   heading,
   variant = "packages",
-  productOptions,
+  onServerQuery,
 }: PackageCatalogProps) {
   const { draft, applied, search, results, setSearch, updateDraft, apply, clear } =
-    useCatalogFilters(packages, initialEventTypeId, variant === "products" ? "newest" : "mostBooked");
+    useCatalogFilters(packages, null, "newest");
+
+  const appliedSort = applied.sort;
+
+  useEffect(() => {
+    if (!onServerQuery) return;
+
+    const timer = window.setTimeout(() => {
+      onServerQuery({
+        search: search.trim() || undefined,
+        /* GET /items sort: "newest" or "mostRequested" ("الأكثر حجزا"). */
+        sort:
+          variant !== "products"
+            ? undefined
+            : appliedSort === "mostBooked"
+              ? "mostRequested"
+              : "newest",
+      });
+    }, 400);
+
+    return () => window.clearTimeout(timer);
+  }, [onServerQuery, search, appliedSort, variant]);
 
   const eventType = eventTypes.find((type) => type.id === applied.eventTypeId);
   const title = heading ?? (eventType ? `باقات ${eventType.name}` : "الباقات");
@@ -60,6 +112,8 @@ export function PackageCatalog({
           <SearchInput
             value={search}
             onChange={(event) => setSearch(event.target.value)}
+            label={variant === "products" ? "بحث عن منتج" : "بحث عن باقة"}
+            placeholder={variant === "products" ? "ابحث عن منتج" : "ابحث عن باقة"}
             wrapperClassName="max-w-lg"
           />
         </div>
@@ -71,8 +125,8 @@ export function PackageCatalog({
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
           <CatalogFilters
             filters={draft}
-            eventTypes={eventTypes}
-            productOptions={productOptions}
+            sortKeys={sortKeysFor(variant)}
+            disabledSortKeys={disabledSortKeys(variant, packages)}
             onChange={updateDraft}
             onApply={apply}
             onClear={clear}

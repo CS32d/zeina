@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import {
   toEventType,
@@ -11,6 +11,7 @@ import {
 } from "@/features/catalog/mappers";
 import { catalogService } from "@/services/catalog.service";
 import { useAuthStore } from "@/stores/auth.store";
+import type { CatalogServerQuery } from "@/types/catalog.types";
 
 /**
  * The catalog endpoints require a bearer token (the swagger marks every
@@ -33,13 +34,25 @@ export function useEventTypes() {
   });
 }
 
-export function usePackages() {
+/** Empty search is not sent. Same filters give the same cache key. */
+function serverParams(query?: CatalogServerQuery): CatalogServerQuery {
+  const search = query?.search?.trim();
+
+  return {
+    ...(search ? { search } : {}),
+    ...(query?.sort ? { sort: query.sort } : {}),
+  };
+}
+
+export function usePackages(query?: CatalogServerQuery) {
   const enabled = useCatalogEnabled();
+  const params = serverParams(query);
 
   return useQuery({
-    queryKey: ["catalog", "packages"],
+    queryKey: ["catalog", "packages", params],
+    placeholderData: keepPreviousData,
     queryFn: async ({ signal }) => {
-      const list = await catalogService.getAllPackages(signal);
+      const list = await catalogService.getAllPackages(signal, params);
 
       return {
         cards: list.map(toPackage),
@@ -53,13 +66,15 @@ export function usePackages() {
   });
 }
 
-export function useItems() {
+export function useItems(query?: CatalogServerQuery) {
   const enabled = useCatalogEnabled();
+  const params = serverParams(query);
 
   return useQuery({
-    queryKey: ["catalog", "items"],
+    queryKey: ["catalog", "items", params],
+    placeholderData: keepPreviousData,
     queryFn: async ({ signal }) => {
-      const list = await catalogService.getAllItems(signal);
+      const list = await catalogService.getAllItems(signal, params);
 
       return {
         cards: list.map(toProduct),
