@@ -1,2 +1,388 @@
-/* Superseded by the root design scale in base.css (rem scaling from 1024px up).
-   Intentionally empty: the hero now keeps Figma proportions at every width. */
+/* Homepage hero only */
+
+.hero-reference {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow-x: clip;
+  background: var(--color-page);
+
+  --hero-header: var(--site-header-height, 6rem);
+  --hero-gap: clamp(
+    1rem,
+    calc(100dvh - var(--hero-header) - 46.18vw),
+    6.66vw
+  );
+
+  padding-top: var(--hero-gap);
+}
+
+.hero-reference-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 775fr) minmax(0, 665fr);
+  align-items: stretch;
+  width: 100%;
+
+  --stage: clamp(
+    42.5vw,
+    calc(100dvh - var(--hero-header) - var(--hero-gap)),
+    55.5556vw
+  );
+
+  min-height: var(--stage);
+}
+
+.hero-reference-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at bottom right,
+    #cdb3b8 0%,
+    #e8dbdc 28%,
+    transparent 65%
+  );
+}
+
+.hero-reference-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.125rem, 2.6vw, 2.375rem);
+  padding: calc(var(--stage) * 0.175) 8.05vw 8rem 3.2vw;
+}
+
+.hero-reference-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero-reference-heading h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-primary);
+}
+
+.hero-reference-copy p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
+.hero-reference-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero-reference-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12.5rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+  transition: background-color 200ms;
+}
+
+.hero-reference-actions .hero-book {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.hero-reference-actions .hero-book:hover {
+  background: var(--color-primary-hover);
+}
+
+.hero-reference-actions .hero-discover {
+  background: var(--color-primary-soft);
+  border-color: var(--color-secondary-active);
+  color: var(--color-ink);
+}
+
+.hero-reference-image {
+  position: relative;
+  min-width: 0;
+  margin-bottom: 0.6944vw;
+  transform-origin: left center;
+}
+
+.hero-reference-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-top-right-radius: min(16vw, calc(var(--stage) * 0.288));
+}
+
+.hero-reference-clip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scaleX(-1);
+}
+
+.hero-reference-flower {
+  position: absolute;
+  top: 6.7%;
+  right: 7.3%;
+  width: 4.2vw;
+  color: var(--color-primary);
+  pointer-events: none;
+}
+
+.hero-sparkle-title {
+  flex-shrink: 0;
+  width: 5rem;
+  color: var(--color-secondary);
+  transform: rotate(24deg);
+}
+
+.hero-sparkle-bottom {
+  position: absolute;
+  right: 4.5%;
+  bottom: 17%;
+  width: 21%;
+  color: var(--color-secondary);
+  transform: rotate(24deg);
+  pointer-events: none;
+}
+
+.hero-reference-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-corner {
+  position: absolute;
+  top: 0;
+  width: clamp(6rem, 15vw, 13.5rem);
+  height: var(--hero-gap);
+  object-fit: contain;
+  object-position: top right;
+  pointer-events: none;
+}
+
+.hero-corner-right { right: 0; }
+
+.hero-corner-left {
+  left: 0;
+  transform: scaleX(-1);
+}
+
+/* Header spacing and florals */
+@media (min-width: 1024px) {
+  .hero-reference {
+    --hero-gap: 2.5rem;
+  }
+
+  .hero-reference-copy {
+    padding-block-start: calc(var(--stage) * 0.145);
+  }
+
+  .hero-corner {
+    top: calc(0px - var(--hero-header) + 0.5rem);
+    width: clamp(8rem, 15vw, 13.5rem);
+    height: calc(var(--hero-header) + var(--hero-gap) + 1rem);
+    max-width: none;
+    z-index: 3;
+    opacity: 0.95;
+  }
+}
+
+/* Tablet: preserve the desktop composition */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .hero-reference {
+    --hero-gap: 1.75rem;
+  }
+
+  .hero-reference-grid {
+    --stage: 55.5556vw;
+    grid-template-columns: minmax(0, 775fr) minmax(0, 665fr);
+    min-height: var(--stage);
+  }
+
+  .hero-reference-copy {
+    gap: 2.2vw;
+    padding: 8vw 5vw 7vw 2.5vw;
+  }
+
+  .hero-reference-heading {
+    gap: 1vw;
+  }
+
+  .hero-reference-heading h1 {
+    min-width: 0;
+    font-size: clamp(21px, 3.33vw, 34px);
+    line-height: 1.3;
+  }
+
+  .hero-reference-copy p {
+    font-size: clamp(16px, 2.08vw, 22px);
+    line-height: 1.5;
+  }
+
+  .hero-reference-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1vw;
+  }
+
+  .hero-reference-actions a {
+    width: 100%;
+    min-height: clamp(36px, 4.5vw, 48px);
+    padding: 0.4rem;
+    font-size: clamp(12px, 1.5vw, 16px);
+    border-radius: 1rem;
+  }
+
+  .hero-reference-clip {
+    border-top-right-radius: 16vw;
+  }
+
+  .hero-reference-flower {
+    width: 4.2vw;
+  }
+
+  .hero-sparkle-title {
+    width: 5.5vw;
+  }
+
+  .hero-sparkle-bottom {
+    width: 21%;
+    bottom: 14%;
+  }
+
+  .hero-corner {
+    top: calc(0px - var(--hero-header) + 0.5rem);
+    width: 13vw;
+    height: clamp(3.5rem, 11vw, 6.5rem);
+    z-index: 3;
+  }
+}
+
+/* Phone: compact stacked layout */
+@media (max-width: 599px) {
+  .hero-reference {
+    --hero-gap: 1rem;
+    padding-inline: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .hero-reference-grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 0;
+  }
+
+  .hero-reference-image {
+    grid-row: 1;
+    width: 100%;
+    margin: 0;
+  }
+
+  .hero-reference-clip {
+    position: relative;
+    border-radius: 1.5rem;
+  }
+
+  .hero-reference-clip img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transform: none;
+  }
+
+  .hero-reference-panel {
+    grid-row: 2;
+    background: radial-gradient(
+      ellipse at bottom right,
+      #ead5dc 0%,
+      transparent 65%
+    );
+  }
+
+  .hero-reference-copy {
+    align-items: center;
+    text-align: center;
+    padding: 1.25rem 0.25rem 3.75rem;
+    gap: 0.875rem;
+  }
+
+  .hero-reference-heading {
+    display: block;
+    width: 100%;
+  }
+
+  .hero-reference-heading h1 {
+    font-size: clamp(24px, 6.5vw, 34px);
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .hero-reference-copy p {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.8;
+    text-align: center;
+  }
+
+  .hero-reference-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 0.625rem;
+  }
+
+  .hero-reference-actions a {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem;
+    font-size: 0.875rem;
+    border-radius: 1rem;
+  }
+
+  .hero-reference-lines {
+    inset: auto 0 0;
+    width: 100%;
+    height: 11rem;
+  }
+
+  .hero-sparkle-bottom {
+    width: 15%;
+    right: 0;
+    bottom: 0;
+    opacity: 0.35;
+  }
+
+  .hero-sparkle-title,
+  .hero-reference-flower,
+  .hero-corner {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reference-actions a {
+    transition: none;
+  }
+}

@@ -1,5 +1,4 @@
-import { useId, useRef } from "react";
-import type { ClipboardEvent, KeyboardEvent } from "react";
+import { useOtpInput } from "@/hooks/useOtpInput";
 
 export interface OtpInputProps {
   /** Current code, up to `length` digits. */
@@ -26,50 +25,7 @@ export function OtpInput({
   disabled,
   className = "",
 }: OtpInputProps) {
-  const groupId = useId();
-  const messageId = `${groupId}-message`;
-  const refs = useRef<(HTMLInputElement | null)[]>([]);
-
-  const digits = Array.from({ length }, (_, index) => value[index] ?? "");
-
-  const focusAt = (index: number) => {
-    refs.current[Math.min(Math.max(index, 0), length - 1)]?.focus();
-  };
-
-  const update = (index: number, digit: string) => {
-    const next = digits.slice();
-    next[index] = digit;
-    onChange(next.join(""));
-  };
-
-  const handleKeyDown = (index: number, event: KeyboardEvent) => {
-    if (event.key === "Backspace" && !digits[index]) {
-      event.preventDefault();
-      if (index > 0) {
-        update(index - 1, "");
-        focusAt(index - 1);
-      }
-    } else if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      focusAt(index - 1);
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      focusAt(index + 1);
-    }
-  };
-
-  const handlePaste = (event: ClipboardEvent) => {
-    const pasted = event.clipboardData
-      .getData("text")
-      .replace(/\D/g, "")
-      .slice(0, length);
-
-    if (!pasted) return;
-
-    event.preventDefault();
-    onChange(pasted);
-    focusAt(pasted.length - 1);
-  };
+  const { messageId, refs, digits, focusAt, update, handleKeyDown, handlePaste } = useOtpInput({ value, onChange, length });
 
   return (
     <div className={`flex flex-col items-center gap-2 ${className}`}>

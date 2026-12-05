@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 import { Outlet } from "react-router";
 import { useFloatingFlowers } from "@/hooks/useFloatingFlowers";
 import { useAuthStore } from "@/stores/auth.store";
@@ -18,6 +19,34 @@ const accountLinks: readonly NavigationItem[] = [
 ];
 
 export default function MainLayout() {
+  const shellRef = useRef<HTMLDivElement>(null);
+  const navbarRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const shell = shellRef.current;
+    const navbar = navbarRef.current;
+
+    if (!shell || !navbar) return;
+
+    const measure = () => {
+      shell.style.setProperty(
+        "--site-header-height",
+        `${navbar.getBoundingClientRect().height}px`
+      );
+    };
+
+    measure();
+
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", measure);
+      return () => window.removeEventListener("resize", measure);
+    }
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(navbar);
+
+    return () => observer.disconnect();
+  }, []);
   const signedIn = useAuthStore(
     (state) => state.isAuthenticated && state.user?.role === "CUSTOMER",
   );
@@ -26,8 +55,8 @@ export default function MainLayout() {
   useFloatingFlowers();
 
   return (
-    <div className="flex min-h-dvh flex-col">
-      <div className="mx-auto w-full max-w-7xl px-3 pt-3 sm:px-6">
+    <div ref={shellRef} className="site-layout-frame flex min-h-dvh flex-col">
+      <div ref={navbarRef} className="mx-auto w-full max-w-7xl px-3 pt-3 sm:px-6">
         <Navbar links={navbarLinks} />
       </div>
 

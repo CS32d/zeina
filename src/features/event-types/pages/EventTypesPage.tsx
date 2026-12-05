@@ -1,11 +1,11 @@
+import { EventTypesFlorals } from "../components/EventTypesFlorals";
+import { EventTypesHeading } from "../components/EventTypesHeading";
+import { EventTypesGrid } from "../components/EventTypesGrid";
 import { useEffect } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 
-import { CategoryCard } from "@/components/common/CategoryCard";
 import { CatalogState } from "@/features/catalog/components/CatalogState";
 import { useEventTypes } from "@/hooks/useCatalog";
-import floralCorner from "@/assets/home/decor-floral-corner.webp";
-import blossomBranch from "@/assets/home/decor-blossom-branch.webp";
 
 import "@/features/catalog/styles/catalog-fit.css";
 
@@ -32,25 +32,7 @@ export default function EventTypesPage() {
       dir="rtl"
       className="catalog-fit-section relative isolate overflow-hidden bg-page py-16 lg:py-10"
     >
-      <motion.img
-        src={floralCorner}
-        alt=""
-        aria-hidden="true"
-        initial={reducedMotion ? false : { opacity: 0, x: 25 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 1.6, ease: "easeOut" }}
-        className="pointer-events-none absolute right-0 top-0 -z-10 w-32 select-none sm:w-48 lg:w-64"
-      />
-
-      <motion.img
-        src={blossomBranch}
-        alt=""
-        aria-hidden="true"
-        initial={reducedMotion ? false : { opacity: 0, x: -25 }}
-        animate={{ opacity: 0.65, x: 0 }}
-        transition={{ duration: 1.8, ease: "easeOut" }}
-        className="pointer-events-none absolute bottom-0 left-0 -z-10 w-48 select-none lg:w-96"
-      />
+      <EventTypesFlorals reducedMotion={reducedMotion} />
 
       <div className="mx-auto w-full max-w-7xl px-6">
         <motion.header

@@ -1,7 +1,6 @@
-import { CardActions } from "@/components/common/CardActions";
-import { Star } from "lucide-react";
-
-import { CardImage } from "./CardImage";
+import { DealCardMedia } from "./DealCardMedia";
+import { DealCardActions } from "./DealCardActions";
+import { DealCardRating } from "./DealCardRating";
 
 export interface DealCardProps {
   title: string;
@@ -9,20 +8,16 @@ export interface DealCardProps {
   image: string;
   imageAlt?: string;
   badge?: string;
-  /** Included-services summary, shown as one row. */
   features: string[];
   price: number;
   rating: number;
   reviewsCount: number;
   to: string;
   className?: string;
-  /** Overrides the image aspect ratio (default square). */
   imageClassName?: string;
-  /** Overrides the image wrapper corners (default: large bottom-left curve). */
   mediaClassName?: string;
 }
 
-/** Shared card for the packages slider and the products grid. */
 export function DealCard({
   title,
   description,
@@ -36,64 +31,41 @@ export function DealCard({
   to,
   className = "",
   imageClassName = "aspect-square",
-  mediaClassName = "rounded-bl-[3.5rem]",
+  mediaClassName = "rounded-b-[3.5rem]",
 }: DealCardProps) {
-  const filledStars = Math.min(5, Math.floor(rating));
-
   return (
     <article
-      className={[
-        "group flex w-full flex-col overflow-hidden",
-        "rounded-panel bg-surface shadow-sm",
-        "transition-shadow hover:shadow-lg",
-        className,
-      ].join(" ")}
+      dir="rtl"
+      className={`group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-panel bg-surface shadow-sm transition-shadow hover:shadow-lg ${className}`}
     >
-      <div className={`relative overflow-hidden ${mediaClassName}`}>
-        <CardImage src={image} alt={imageAlt} className={imageClassName} />
-        {badge && (
-          <span className="absolute bottom-3 inset-s-3 rounded-pill bg-secondary px-3 py-1 text-caption font-semibold text-primary">
-            {badge}
-          </span>
-        )}
-      </div>
+      <DealCardMedia image={image} imageAlt={imageAlt} badge={badge} mediaClassName={mediaClassName} imageClassName={imageClassName} />
 
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <h3 className="text-heading-4 font-bold text-heading">{title}</h3>
+      <div
+        className={`flex flex-1 flex-col gap-3 px-4 pb-4 ${badge ? "pt-7" : "pt-4"}`}
+      >
+        <h3 className="m-0 text-right font-display text-[32px] leading-[1.2] font-bold text-ink">
+          {title}
+        </h3>
 
         {description && (
-          <p className="text-caption text-ink-secondary">{description}</p>
+          <p className="text-right text-base leading-relaxed text-ink">
+            {description}
+          </p>
         )}
 
-        <p className="flex items-center justify-between gap-2 text-caption text-ink-secondary">
-          {features.map((feature) => (
-            <span key={feature}>{feature}</span>
-          ))}
-        </p>
-
-        <CardActions
-          priceLabel={`${price} $`}
-          to={to}
-          className="mt-2"
-        />
-
-        <p className="mt-1 flex items-center justify-center gap-1 text-caption text-ink-secondary">
-          <span aria-hidden="true" className="flex items-center gap-0.5">
-            {Array.from({ length: 5 }, (_, index) => (
-              <Star
-                key={index}
-                size={14}
-                className={
-                  index < filledStars
-                    ? "fill-gold text-gold"
-                    : "fill-border text-border"
-                }
-              />
+        {features.length > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-ink">
+            {features.map((feature, index) => (
+              <span key={`${feature}-${index}`} className="text-center">
+                {feature}
+              </span>
             ))}
-          </span>
-          <span className="font-bold text-ink">{rating}</span>
-          <span>({reviewsCount})</span>
-        </p>
+          </div>
+        )}
+
+        <DealCardActions price={price} to={to} />
+
+        <DealCardRating rating={rating} reviewsCount={reviewsCount} />
       </div>
     </article>
   );

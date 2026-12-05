@@ -6,7 +6,7 @@ import floralCorner from "@/assets/home/decor-floral-corner.webp";
 import { CatalogFilters } from "./CatalogFilters";
 import { useCatalogFilters } from "../hooks/useCatalogFilters";
 
-import type { CatalogEventType, CatalogPackage } from "../types";
+import type { CatalogEventType, CatalogPackage, ProductFilterOptions } from "../types";
 import "../styles/package-catalog.css";
 import "@/features/catalog/styles/catalog-fit.css";
 
@@ -16,6 +16,7 @@ interface PackageCatalogProps {
   initialEventTypeId: number | null;
   heading?: string;
   variant?: "packages" | "products";
+  productOptions?: ProductFilterOptions;
 }
 
 export function PackageCatalog({
@@ -24,9 +25,10 @@ export function PackageCatalog({
   initialEventTypeId,
   heading,
   variant = "packages",
+  productOptions,
 }: PackageCatalogProps) {
   const { draft, applied, search, results, setSearch, updateDraft, apply, clear } =
-    useCatalogFilters(packages, initialEventTypeId);
+    useCatalogFilters(packages, initialEventTypeId, variant === "products" ? "newest" : "mostBooked");
 
   const eventType = eventTypes.find((type) => type.id === applied.eventTypeId);
   const title = heading ?? (eventType ? `باقات ${eventType.name}` : "الباقات");
@@ -70,6 +72,7 @@ export function PackageCatalog({
           <CatalogFilters
             filters={draft}
             eventTypes={eventTypes}
+            productOptions={productOptions}
             onChange={updateDraft}
             onApply={apply}
             onClear={clear}
