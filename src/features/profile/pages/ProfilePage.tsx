@@ -50,13 +50,13 @@ function ProfileContent({
   const profile = query.data;
 
   return (
-    <section dir="rtl" className="min-h-[70vh] bg-page px-4 py-10 md:py-16">
+    <section dir="rtl" className="min-h-[70vh] bg-page px-4 py-10 md:py-16 lg:min-h-0 lg:py-8">
       <div className="mx-auto max-w-5xl">
-        <h1 className="mb-8 font-display text-heading-1 text-primary">
+        <h1 className="mb-8 lg:mb-5 font-display text-heading-1 text-primary">
           الملف الشخصي
         </h1>
 
-        <div className="grid gap-6 md:grid-cols-[280px_1fr]">
+        <div className="grid gap-6 md:grid-cols-[17.5rem_1fr]">
           <ProfileSideCard
             name={profile.name}
             status={profile.verificationStatus}

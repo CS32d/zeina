@@ -1,39 +1,39 @@
 .devices-page {
   min-height: 70vh;
-  padding: 64px 16px;
+  padding: 4rem 1rem;
   background: var(--color-page);
 }
 
 .devices-container {
   display: flex;
-  max-width: 1100px;
+  max-width: 68.75rem;
   margin-inline: auto;
   flex-direction: column;
-  gap: 24px;
+  gap: 1.5rem;
 }
 
 .devices-page h1 {
   font-family: var(--font-display, inherit);
-  font-size: 44px;
+  font-size: 2.75rem;
 }
 
 .devices-table {
   width: 100%;
   border-collapse: collapse;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 1rem;
   background: white;
   text-align: center;
 }
 
 .devices-table th {
-  padding: 16px;
+  padding: 1rem;
   background: var(--color-primary-soft);
   font-weight: 700;
 }
 
 .devices-table td {
-  padding: 18px 16px;
+  padding: 1.125rem 1rem;
 }
 
 .devices-table tbody tr:nth-child(odd) {
@@ -43,7 +43,7 @@
 .device-name {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .device-ip {
@@ -51,11 +51,11 @@
 }
 
 .device-badge {
-  padding: 2px 14px;
-  border-radius: 6px;
+  padding: 2px 0.875rem;
+  border-radius: 0.375rem;
   background: #5b8a64;
   color: white;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .device-logout {
@@ -85,18 +85,35 @@
   }
 
   .devices-table tr {
-    padding: 8px 0;
+    padding: 0.5rem 0;
   }
 
   .devices-table td {
     display: flex;
     justify-content: space-between;
-    padding: 8px 16px;
+    padding: 0.5rem 1rem;
     text-align: start;
   }
 
   .devices-table td::before {
     content: attr(data-label);
     color: var(--color-ink-muted, #666);
+  }
+}
+
+/* Desktop (>=1024px): compact, scales with the root font-size. */
+@media (min-width: 1024px) {
+  .devices-page {
+    min-height: 0;
+    padding: 1.75rem 1.5rem 2.5rem;
+  }
+
+  .devices-container {
+    gap: 1rem;
+  }
+
+  .devices-page h1 {
+    font-size: 2.25rem;
+    line-height: 1.2;
   }
 }

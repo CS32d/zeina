@@ -7,7 +7,7 @@
 @keyframes catalog-flower-enter {
   from {
     opacity: 0;
-    translate: var(--flower-offset, -70px) 0;
+    translate: var(--flower-offset, -4.375rem) 0;
   }
   to {
     opacity: 1;
@@ -21,7 +21,7 @@
 }
 
 .package-catalog .catalog-flower:nth-of-type(2) {
-  --flower-offset: 70px;
+  --flower-offset: 4.375rem;
   animation-delay: 250ms;
 }
 
@@ -45,7 +45,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .package-catalog .catalog-card:hover {
-    box-shadow: 0 8px 24px rgb(112 45 67 / 12%);
+    box-shadow: 0 0.5rem 1.5rem rgb(112 45 67 / 12%);
   }
 
   .package-catalog .catalog-card:hover .catalog-card-media img,

@@ -54,7 +54,7 @@ export default function VerifyCodePage() {
         onSubmit={handleSubmit}
         className="flex flex-col items-center gap-4 pt-8"
       >
-        <div className="mx-auto flex w-full max-w-[330px] flex-col gap-6 rounded-panel bg-surface px-8 pb-6 pt-0 shadow-card">
+        <div className="mx-auto flex w-full max-w-[20.625rem] flex-col gap-6 rounded-panel bg-surface px-8 pb-6 pt-0 shadow-card">
           <OtpInput
             value={code}
             onChange={(next) => {

@@ -11,6 +11,7 @@ import { DetailsItems } from "./DetailsItems";
 
 import "../styles/details.css";
 import "../styles/details-animations.css";
+import "../styles/details-fit.css";
 
 interface DetailsPageLayoutProps {
   details: ComponentProps<typeof DetailsInfo>["details"];

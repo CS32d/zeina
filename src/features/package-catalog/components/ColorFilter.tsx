@@ -11,7 +11,7 @@ export function ColorFilter({ options, value, onChange }: ColorFilterProps) {
     <div className="flex flex-col gap-3">
       <h3 className="p-2.5 text-lg font-semibold text-black">الالوان</h3>
 
-      <div className="grid w-[188px] grid-cols-4 gap-5 px-2.5">
+      <div className="grid w-[11.75rem] grid-cols-4 gap-5 px-2.5">
         {options.map((color) => {
           const selected = color.id === value;
 

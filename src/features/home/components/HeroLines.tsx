@@ -17,11 +17,11 @@ export default function HeroLines() {
       className="
   pointer-events-none
   absolute
-  left-[99.39px]
-  top-[-19.5px]
+  left-[6.2119rem]
+  top-[-1.2188rem]
   z-0
-  h-[1053px]
-  w-[1413px]
+  h-[65.8125rem]
+  w-[88.3125rem]
   max-w-none
 "
     >

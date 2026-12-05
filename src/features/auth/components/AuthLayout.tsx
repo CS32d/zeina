@@ -35,7 +35,7 @@ export function AuthLayout({
         dir="rtl"
         className="relative mx-auto w-[calc(100%-2rem)] max-w-[1032px] sm:w-[calc(100%-3rem)]"
       >
-        <div className="relative flex min-h-[626px] overflow-hidden rounded-[25px] border-[3px] border-border bg-page bg-[radial-gradient(ellipse_at_bottom_right,var(--color-rose-soft)_0%,transparent_45%)]">
+        <div className="relative flex min-h-[39.125rem] overflow-hidden rounded-[1.5625rem] border-[0.1875rem] border-border bg-page bg-[radial-gradient(ellipse_at_bottom_right,var(--color-rose-soft)_0%,transparent_45%)]">
           <motion.div
             layout={panelLayout}
             transition={{
@@ -68,7 +68,7 @@ export function AuthLayout({
               }}
               className={[
                 "flex w-full flex-col gap-5",
-                wide ? "max-w-[525px]" : "max-w-[395px]",
+                wide ? "max-w-[32.8125rem]" : "max-w-[24.6875rem]",
               ].join(" ")}
             >
               {header}

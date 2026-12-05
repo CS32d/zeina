@@ -7,15 +7,15 @@ export default function EmptyCartPage() {
       <section
         dir="rtl"
         aria-labelledby="empty-cart-title"
-        className="mx-auto w-[calc(100%-2rem)] max-w-[690px] sm:w-[calc(100%-3rem)]"
+        className="mx-auto w-[calc(100%-2rem)] max-w-[43.125rem] sm:w-[calc(100%-3rem)]"
       >
-        <div className="flex min-h-[626px] flex-col items-center justify-center gap-6 rounded-[25px] border-[3px] border-border bg-surface px-6 py-10 text-center shadow-card">
+        <div className="flex min-h-[39.125rem] flex-col items-center justify-center gap-6 rounded-[1.5625rem] border-[0.1875rem] border-border bg-surface px-6 py-10 text-center shadow-card">
           <img
             src={balloon}
             alt=""
             width={127}
             height={260}
-            className="h-[260px] w-auto"
+            className="h-[16.25rem] w-auto"
           />
 
           <h1

@@ -8,7 +8,7 @@ export interface FilterChipProps
 
 const sizes = {
   md: "min-h-14 rounded-card px-5 py-2",
-  sm: "min-h-[42px] rounded-2xl px-3 py-2",
+  sm: "min-h-[2.625rem] rounded-2xl px-3 py-2",
 };
 
 const tones = {

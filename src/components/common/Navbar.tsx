@@ -258,7 +258,7 @@ export function Navbar({
                   className={[
                     "absolute -top-1 -end-1 grid min-w-5 place-items-center",
                     "rounded-pill bg-secondary px-1",
-                    "text-[11px] font-bold leading-5 text-ink",
+                    "text-[0.6875rem] font-bold leading-5 text-ink",
                   ].join(" ")}
                 >
                   {cart.count}

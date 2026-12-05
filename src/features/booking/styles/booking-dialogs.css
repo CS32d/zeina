@@ -1,13 +1,13 @@
 .booking-feedback {
-  width: min(520px, calc(100% - 32px));
+  width: min(32.5rem, calc(100% - 2rem));
   margin: auto;
-  padding: 28px 24px;
-  border: 3px solid var(--color-border);
+  padding: 1.75rem 1.5rem;
+  border: 0.1875rem solid var(--color-border);
   border-radius: var(--radius-panel);
   background: white;
   text-align: center;
   overflow: auto;
-  max-height: calc(100dvh - 32px);
+  max-height: calc(100dvh - 2rem);
 }
 
 .booking-feedback::backdrop {
@@ -18,17 +18,17 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 1rem;
 }
 
 .booking-feedback-icon {
-  height: 110px;
+  height: 6.875rem;
   width: auto;
 }
 
 .booking-feedback h2 {
   font-family: var(--font-display, inherit);
-  font-size: 32px;
+  font-size: 2rem;
   color: #e89a9f;
 }
 
@@ -40,22 +40,22 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
+  gap: 1rem;
   width: 100%;
 }
 
 .booking-feedback-stats > div {
   display: flex;
-  flex: 1 1 150px;
+  flex: 1 1 9.375rem;
   flex-direction: column;
-  gap: 8px;
-  padding: 14px;
+  gap: 0.5rem;
+  padding: 0.875rem;
   border: 1px solid var(--color-primary);
-  border-radius: 18px;
+  border-radius: 1.125rem;
 }
 
 .booking-feedback-stats strong {
-  font-size: 24px;
+  font-size: 1.5rem;
   color: var(--color-secondary-active, #b8975f);
 }
 
@@ -63,40 +63,40 @@
   display: flex;
   width: 100%;
   flex-direction: column;
-  gap: 10px;
+  gap: 0.625rem;
 }
 
 .booking-feedback-line {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 10px 14px;
+  gap: 0.875rem;
+  padding: 0.625rem 0.875rem;
   border: 2px solid var(--color-secondary);
-  border-radius: 14px;
+  border-radius: 0.875rem;
   background: var(--color-primary-soft);
   text-align: start;
 }
 
 .booking-feedback-line img {
-  width: 96px;
-  height: 72px;
+  width: 6rem;
+  height: 4.5rem;
   flex: none;
-  border-radius: 10px;
+  border-radius: 0.625rem;
   object-fit: cover;
 }
 
 .booking-feedback-line strong {
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
 .booking-feedback-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 14px;
+  gap: 0.875rem;
 }
 
 @media (max-width: 480px) {
-  .booking-feedback h2 { font-size: 26px; }
+  .booking-feedback h2 { font-size: 1.625rem; }
   .booking-feedback-actions { width: 100%; flex-direction: column; }
 }

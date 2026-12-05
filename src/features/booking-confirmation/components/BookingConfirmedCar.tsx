@@ -19,8 +19,8 @@ export function BookingConfirmedCard({
     <div
       role="status"
       className={[
-        "flex w-full max-w-[568px] flex-col items-center gap-4",
-        "rounded-panel border-[3px] border-border bg-surface",
+        "flex w-full max-w-[35.5rem] flex-col items-center gap-4",
+        "rounded-panel border-[0.1875rem] border-border bg-surface",
         "px-6 py-10 text-center shadow-card",
         className,
       ].join(" ")}
@@ -30,7 +30,7 @@ export function BookingConfirmedCard({
         alt=""
         width={92}
         height={100}
-        className="h-[100px] w-auto"
+        className="h-[6.25rem] w-auto"
       />
 
       <div className="flex flex-col items-center gap-1">

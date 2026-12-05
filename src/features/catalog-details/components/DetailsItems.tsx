@@ -28,18 +28,18 @@ export function DetailsItems({
                 delay: reduceMotion ? 0 : Math.min(index * 0.06, 0.18),
                 y: { duration: reduceMotion ? 0 : 0.4 },
               }}
-              className="details-carousel-card details-item-card overflow-hidden rounded-t-[120px] bg-surface"
+              className="details-carousel-card details-item-card overflow-hidden rounded-t-[7.5rem] bg-surface"
             >
-              <div className="flex aspect-square items-center justify-center overflow-hidden bg-white p-4">
+              <div className="flex aspect-square items-center justify-center overflow-hidden bg-white">
                 {item.image ? (
                   <img
                     src={item.image}
                     alt={item.name}
                     loading="lazy"
-                    className="size-full object-contain"
+                    className="size-full object-cover"
                   />
                 ) : (
-                  <div className="flex flex-col items-center gap-2 text-ink-muted">
+                  <div className="flex flex-col items-center gap-2 p-4 text-ink-muted">
                     <ImageIcon size={40} aria-hidden="true" />
                     <span className="text-caption">الصورة غير متاحة</span>
                   </div>

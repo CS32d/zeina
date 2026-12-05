@@ -36,7 +36,7 @@ export function DealCard({
   to,
   className = "",
   imageClassName = "aspect-square",
-  mediaClassName = "rounded-bl-[56px]",
+  mediaClassName = "rounded-bl-[3.5rem]",
 }: DealCardProps) {
   const filledStars = Math.min(5, Math.floor(rating));
 

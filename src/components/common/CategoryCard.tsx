@@ -16,7 +16,7 @@ export function CategoryCard({
   to,
 }: CategoryCardProps) {
   return (
-    <article className="group flex w-full flex-col overflow-hidden rounded-t-[96px] rounded-b-card bg-surface shadow-sm transition-shadow hover:shadow-lg">
+    <article className="group flex w-full flex-col overflow-hidden rounded-t-[6rem] rounded-b-card bg-surface shadow-sm transition-shadow hover:shadow-lg">
       <div className="aspect-4/5 overflow-hidden">
         <img
           src={image}

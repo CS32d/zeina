@@ -2,13 +2,14 @@ import { Link, useParams } from "react-router";
 
 import { CatalogState } from "@/features/catalog/components/CatalogState";
 import { DetailsPageLayout } from "@/features/catalog-details/components/DetailsPageLayout";
-import { usePackageDetails, usePackages } from "@/hooks/useCatalog";
+import { useItems, usePackageDetails, usePackages } from "@/hooks/useCatalog";
 import { RelatedPackages } from "../components/RelatedPackages";
 
 export default function PackageDetailsPage() {
   const { id } = useParams();
   const query = usePackageDetails(Number(id));
   const list = usePackages();
+  const items = useItems();
   const details = query.data;
 
   if (!details) {
@@ -28,6 +29,19 @@ export default function PackageDetailsPage() {
     return <CatalogState loading={query.isLoading} error={false} />;
   }
 
+  /* GET /packages/{id} lists each item as { itemId, name, quantity } with no image,
+     so the item images come from GET /items (matched by itemId). */
+  const imageById = new Map(
+    (items.data?.cards ?? []).map((card) => [card.id, card.imageUrl] as const),
+  );
+  const withImages = {
+    ...details,
+    items: details.items.map((item) => ({
+      ...item,
+      image: item.image ?? imageById.get(item.id) ?? undefined,
+    })),
+  };
+
   const related = (list.data?.entries ?? [])
     .filter((item) => item.id !== details.id)
     .slice(0, 6);
@@ -35,7 +49,7 @@ export default function PackageDetailsPage() {
   return (
     <DetailsPageLayout
       key={details.id}
-      details={details}
+      details={withImages}
       className="package-details-page"
       includesTitle="ماذا تشمل هذه الباقة"
       bookingTo={`/booking?packageId=${details.id}`}

@@ -4,8 +4,8 @@
   align-items: center;
   justify-content: flex-start;
   direction: rtl;
-  gap: 12px;
-  margin-top: 16px;
+  gap: 0.75rem;
+  margin-top: 1rem;
 }
 
 .footer-social {
@@ -13,8 +13,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 2.5rem;
+  height: 2.5rem;
   flex-shrink: 0;
   border-radius: 50%;
   background: var(--social-icon-bg);
@@ -30,8 +30,8 @@
 .footer-social:focus-visible {
   --social-icon-bg: var(--social-color);
   color: white;
-  transform: translateY(-4px) scale(1.08);
-  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+  transform: translateY(-0.25rem) scale(1.08);
+  box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 15%);
 }
 
 .footer-social:active {
@@ -40,7 +40,7 @@
 
 .footer-social:focus-visible {
   outline: 2px solid white;
-  outline-offset: 4px;
+  outline-offset: 0.25rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

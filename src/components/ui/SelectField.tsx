@@ -35,7 +35,7 @@ export function SelectField({
 
   return (
     <div
-      className={`relative w-full max-w-[274px] ${className}`}
+      className={`relative w-full max-w-[17.125rem] ${className}`}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) {
           setOpen(false);

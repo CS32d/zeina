@@ -8,6 +8,7 @@ import { useCatalogFilters } from "../hooks/useCatalogFilters";
 
 import type { CatalogEventType, CatalogPackage } from "../types";
 import "../styles/package-catalog.css";
+import "@/features/catalog/styles/catalog-fit.css";
 
 interface PackageCatalogProps {
   packages: readonly CatalogPackage[];
@@ -31,7 +32,7 @@ export function PackageCatalog({
   const title = heading ?? (eventType ? `باقات ${eventType.name}` : "الباقات");
 
   return (
-    <div className={`package-catalog catalog-${variant} relative overflow-hidden pb-24`}>
+    <div className={`package-catalog catalog-${variant} relative overflow-hidden pb-24 lg:pb-14`}>
       {/* Decorative florals */}
       <img
         src={floralCorner}
@@ -49,10 +50,10 @@ export function PackageCatalog({
         src={floralCorner}
         alt=""
         aria-hidden="true"
-        className="catalog-flower pointer-events-none absolute top-[420px] -inset-e-24 hidden w-64 rotate-[200deg] select-none lg:block"
+        className="catalog-flower pointer-events-none absolute top-[26.25rem] -inset-e-24 hidden w-64 rotate-[200deg] select-none lg:block"
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-10 px-6 pt-16 lg:pt-24">
+      <div className="catalog-fit-head relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-10 px-6 pt-16 lg:gap-6 lg:pt-10">
         <div className="flex justify-center">
           <SearchInput
             value={search}
@@ -61,7 +62,7 @@ export function PackageCatalog({
           />
         </div>
 
-        <h1 className="text-4xl font-semibold text-gray-900 lg:text-6xl">
+        <h1 className="catalog-fit-list-title text-4xl font-semibold text-gray-900 lg:text-6xl">
           {title}
         </h1>
 

@@ -7,6 +7,8 @@ import { useEventTypes } from "@/hooks/useCatalog";
 import floralCorner from "@/assets/home/decor-floral-corner.webp";
 import blossomBranch from "@/assets/home/decor-blossom-branch.webp";
 
+import "@/features/catalog/styles/catalog-fit.css";
+
 export default function EventTypesPage() {
   const reducedMotion = useReducedMotion();
   const { data: eventTypes, isLoading, isError, refetch } = useEventTypes();
@@ -28,7 +30,7 @@ export default function EventTypesPage() {
   return (
     <section
       dir="rtl"
-      className="relative isolate overflow-hidden bg-page py-16 lg:py-section"
+      className="catalog-fit-section relative isolate overflow-hidden bg-page py-16 lg:py-10"
     >
       <motion.img
         src={floralCorner}
@@ -55,9 +57,9 @@ export default function EventTypesPage() {
           initial={reducedMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65 }}
-          className="mb-14 flex flex-col items-center gap-4 text-center"
+          className="catalog-fit-header mb-14 lg:mb-8 flex flex-col items-center gap-4 text-center"
         >
-          <h1 className="font-display text-heading-1 text-heading">
+          <h1 className="catalog-fit-title font-display text-heading-1 text-heading">
             اختر مناسبتك
           </h1>
 
@@ -71,7 +73,7 @@ export default function EventTypesPage() {
           </p>
         </motion.header>
 
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="catalog-fit-grid grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {eventTypes.map((eventType, index) => (
             <motion.div
               key={eventType.id}
@@ -93,7 +95,7 @@ export default function EventTypesPage() {
                 description={eventType.tagline}
                 image={eventType.image}
                 imageAlt={eventType.name}
-                to={`/packages?eventTypeId=${eventType.id}`}
+                to="/packages" /* was /packages?eventTypeId=${eventType.id} (kept filter support in PackagesPage) */
               />
             </motion.div>
           ))}

@@ -1,6 +1,6 @@
 /* Overrides the generic booking dialog so only the Figma card shows. */
 .booking-confirmation.booking-confirmed {
-  width: min(568px, calc(100% - 32px));
+  width: min(35.5rem, calc(100% - 2rem));
   overflow: visible;
   border-radius: var(--radius-panel);
   background: transparent;

@@ -7,6 +7,8 @@ import heroImage from "@/assets/home/hero.jpg";
 import floralCorner from "@/assets/home/decor-floral-corner.webp";
 import blossomBranch from "@/assets/home/decor-blossom-branch.webp";
 
+import "../styles/hero-fit.css";
+
 import HeroLines from "./HeroLines";
 import { HeroImage } from "./HeroImage";
 
@@ -40,14 +42,14 @@ export function HeroSection() {
         src={floralCorner}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 lg:-top-8 inset-s-0 z-10 w-20 max-h-[88px] object-contain object-top select-none opacity-90 sm:w-32 sm:max-h-32 lg:w-64 lg:max-h-none"
+        className="pointer-events-none absolute top-0 lg:-top-8 inset-s-0 z-10 w-20 max-h-[5.5rem] object-contain object-top select-none opacity-90 sm:w-32 sm:max-h-32 lg:w-64 lg:max-h-none"
       />
 
       <img
         src={floralCorner}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 lg:-top-8 inset-e-0 z-10 w-20 max-h-[88px] object-contain object-top -scale-x-100 select-none opacity-90 sm:w-32 sm:max-h-32 lg:w-64 lg:max-h-none"
+        className="pointer-events-none absolute top-0 lg:-top-8 inset-e-0 z-10 w-20 max-h-[5.5rem] object-contain object-top -scale-x-100 select-none opacity-90 sm:w-32 sm:max-h-32 lg:w-64 lg:max-h-none"
       />
 
       {/* Hero Content */}
@@ -107,7 +109,7 @@ export function HeroSection() {
     className="
       block
       w-[65vw]
-      max-w-[800px]
+      max-w-[50rem]
       h-auto
       select-none
       opacity-20

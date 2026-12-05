@@ -33,7 +33,7 @@ export function RelatedEventTypes({
                 duration: reduceMotion ? 0 : 0.6,
                 delay: reduceMotion ? 0 : Math.min(index * 0.07, 0.21),
               }}
-              className="overflow-hidden rounded-t-[140px] border border-border bg-surface">
+              className="overflow-hidden rounded-t-[8.75rem] border border-border bg-surface">
               <div className="aspect-[1.15] overflow-hidden">
                 <img
                   src={eventType.image}

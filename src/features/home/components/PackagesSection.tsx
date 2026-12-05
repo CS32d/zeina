@@ -31,7 +31,7 @@ export function PackagesSection({
         className="pointer-events-none absolute bottom-0 inset-s-0 h-2/3 select-none object-cover opacity-70"
       />
 
-      <div className="relative mx-auto w-full max-w-7xl px-6">
+      <div className="relative mx-auto w-full max-w-7xl px-6 lg:max-w-[78rem]">
         <SectionHeader
           title="باقات صُممت لتناسب لحظتك"
           subtitle="لكل لحظة طابعها، ولكل احتفال تفاصيله."
@@ -41,12 +41,12 @@ export function PackagesSection({
 
         <div
           ref={scrollerRef}
-          className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 scrollbar-none [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory gap-6 lg:gap-[1.125rem] overflow-x-auto pb-4 scrollbar-none [&::-webkit-scrollbar]:hidden"
         >
           {packages.map((pkg) => (
             <div
               key={pkg.id}
-              className="w-70 shrink-0 snap-start sm:w-75"
+              className="w-70 shrink-0 snap-start sm:w-75 lg:w-[21.75rem]"
             >
               <DealCard
                 title={pkg.name}
@@ -59,6 +59,8 @@ export function PackagesSection({
                 rating={pkg.rating}
                 reviewsCount={pkg.reviewsCount}
                 to={linkFor(pkg)}
+                imageClassName="aspect-square lg:aspect-[6/5]"
+                mediaClassName="rounded-bl-[3.5rem] lg:rounded-b-[3.5rem]"
               />
             </div>
           ))}

@@ -38,7 +38,7 @@ export function UploadedFileRow({
         رؤية
       </a>
 
-      <span className="ms-auto text-[10px] text-black" dir="ltr">
+      <span className="ms-auto text-[0.625rem] text-black" dir="ltr">
         {(file.size / (1024 * 1024)).toFixed(1)}MB
       </span>
 

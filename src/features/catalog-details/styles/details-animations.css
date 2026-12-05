@@ -48,26 +48,26 @@
   .details-page .details-thumbnail:hover {
     transform: scale(1.06);
     border-color: var(--color-primary);
-    box-shadow: 0 5px 14px rgb(112 45 67 / 15%);
+    box-shadow: 0 0.3125rem 0.875rem rgb(112 45 67 / 15%);
   }
 
   .details-page .details-palette li:hover {
     transform: scale(1.15);
-    box-shadow: 0 3px 8px rgb(0 0 0 / 12%);
+    box-shadow: 0 0.1875rem 0.5rem rgb(0 0 0 / 12%);
   }
 
   .details-page .details-info button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgb(112 45 67 / 20%);
+    transform: translateY(-0.1875rem);
+    box-shadow: 0 0.5rem 1.25rem rgb(112 45 67 / 20%);
   }
 
   .details-page .details-feature:hover {
-    box-shadow: 0 6px 18px rgb(112 45 67 / 8%);
+    box-shadow: 0 0.375rem 1.125rem rgb(112 45 67 / 8%);
   }
 
   .details-page .details-item-card:hover,
   .details-page .details-carousel-card:hover article {
-    box-shadow: 0 6px 12px rgb(112 45 67 / 12%);
+    box-shadow: 0 0.375rem 0.75rem rgb(112 45 67 / 12%);
   }
 
   .details-page .details-item-card:hover img,
@@ -88,7 +88,7 @@
 .details-page .details-thumbnail:focus-visible,
 .details-page a.details-carousel-card:focus-visible {
   outline: 2px solid var(--color-primary);
-  outline-offset: -3px;
+  outline-offset: -0.1875rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -126,7 +126,7 @@
 @keyframes flower-enter-left {
   from {
     opacity: 0;
-    translate: -70px 0;
+    translate: -4.375rem 0;
   }
   to {
     opacity: 1;
@@ -137,7 +137,7 @@
 @keyframes flower-enter-right {
   from {
     opacity: 0;
-    translate: 70px 0;
+    translate: 4.375rem 0;
   }
   to {
     opacity: 1;
@@ -148,7 +148,7 @@
 @keyframes flower-enter-side {
   from {
     opacity: 0;
-    translate: -100px 20px;
+    translate: -6.25rem 1.25rem;
   }
   to {
     opacity: 0.65;

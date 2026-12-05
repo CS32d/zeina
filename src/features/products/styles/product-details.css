@@ -1,7 +1,7 @@
 .related-products-section {
   position: relative;
-  padding-block: 48px;
-  margin-bottom: 96px;
+  padding-block: 3rem;
+  margin-bottom: 6rem;
   background: linear-gradient(
     90deg,
     var(--color-rose-soft),
@@ -12,7 +12,7 @@
 .related-products-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
+  gap: 2rem;
 }
 
 .related-product-card {
@@ -38,26 +38,26 @@
   }
 
   .related-product-card:hover {
-    box-shadow: 0 8px 24px rgb(112 45 67 / 15%);
+    box-shadow: 0 0.5rem 1.5rem rgb(112 45 67 / 15%);
   }
 }
 
 @media (max-width: 1023px) {
   .related-products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 1.25rem;
   }
 }
 
 @media (max-width: 639px) {
   .related-products-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: 1.5rem;
   }
 
   .related-products-section {
-    padding-block: 32px;
-    margin-bottom: 48px;
+    padding-block: 2rem;
+    margin-bottom: 3rem;
   }
 }
 
@@ -72,14 +72,14 @@
 /* Figma "تفاصيل منتج": titles, sparkle cut on the gallery, related heading */
 .product-details-page .details-page-title {
   color: #101828;
-  font-size: clamp(30px, 3.33vw, 48px);
+  font-size: clamp(1.875rem, 3.33vw, 3rem);
   font-weight: 700;
   line-height: 1;
 }
 
 .product-details-page .details-name {
   color: #000223;
-  font-size: clamp(28px, 3.33vw, 48px);
+  font-size: clamp(1.75rem, 3.33vw, 3rem);
   line-height: 1;
 }
 
@@ -91,15 +91,15 @@
 
 .related-products-title {
   color: var(--color-primary);
-  font-size: clamp(30px, 3.33vw, 48px);
+  font-size: clamp(1.875rem, 3.33vw, 3rem);
   font-weight: 700;
   line-height: 1;
 }
 
 .related-products-subtitle {
   color: #403733;
-  font-size: 20px;
-  line-height: 28px;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
 }
 
 /* Exact shapes from the Figma export (paths translated to the frame origin) */
@@ -115,12 +115,12 @@
 }
 
 .product-details-page .details-thumbnails {
-  gap: clamp(12px, 3.47vw, 50px);
+  gap: clamp(0.75rem, 3.47vw, 3.125rem);
 }
 
 .product-details-page .details-thumbnail {
   border-radius: 0;
-  max-width: 145.667px;
+  max-width: 9.10419rem;
   aspect-ratio: 145.667 / 150;
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145.667 150' preserveAspectRatio='none'%3E%3Cpath d='M93.566 2.988C123.691 12.189 145.667 40.926 145.667 74.951C145.667 116.399 113.058 150 72.833 150C32.608 150 0 116.399 0 74.951C0 42.464 20.034 14.798 48.066 4.354L58.497 6.309L22.314 24.669L61.509 10.239L49.454 41.828L67.169 11.791L84.883 41.828L72.828 10.239L112.022 24.669L75.84 6.309L93.566 2.988ZM59.543 1.84L57.147 1.648C57.756 1.511 58.367 1.381 58.981 1.259L59.543 1.84ZM76.569 0C79.532 0.154 82.448 0.492 85.308 1.001L74.794 1.84L76.569 0Z' fill='black'/%3E%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145.667 150' preserveAspectRatio='none'%3E%3Cpath d='M93.566 2.988C123.691 12.189 145.667 40.926 145.667 74.951C145.667 116.399 113.058 150 72.833 150C32.608 150 0 116.399 0 74.951C0 42.464 20.034 14.798 48.066 4.354L58.497 6.309L22.314 24.669L61.509 10.239L49.454 41.828L67.169 11.791L84.883 41.828L72.828 10.239L112.022 24.669L75.84 6.309L93.566 2.988ZM59.543 1.84L57.147 1.648C57.756 1.511 58.367 1.381 58.981 1.259L59.543 1.84ZM76.569 0C79.532 0.154 82.448 0.492 85.308 1.001L74.794 1.84L76.569 0Z' fill='black'/%3E%3C/svg%3E");
@@ -142,17 +142,17 @@
 /* Figma button label: Cairo, not the display face */
 .product-details-page .details-info button {
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
 }
 
 /* Figma: 135px between the thumbnails and the related section */
 .product-details-page .related-products-section {
-  margin-top: 96px;
+  margin-top: 6rem;
 }
 
 @media (max-width: 639px) {
   .product-details-page .related-products-section {
-    margin-top: 48px;
+    margin-top: 3rem;
   }
 }

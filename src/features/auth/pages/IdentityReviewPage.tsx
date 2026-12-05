@@ -29,7 +29,7 @@ export default function IdentityReviewPage() {
             alt=""
             width={76}
             height={165}
-            className="h-[165px] w-auto"
+            className="h-[10.3125rem] w-auto"
           />
         )}
 

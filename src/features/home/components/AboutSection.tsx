@@ -40,7 +40,7 @@ function CornerStar() {
     <svg
       aria-hidden="true"
       viewBox="0 0 239 303"
-      className="pointer-events-none absolute -top-40 right-8 hidden h-75.75 w-59.75 text-[#D9AAB5] md:block"
+      className="pointer-events-none absolute -top-40 right-8 hidden h-75.75 w-59.75 lg:-top-[2.8rem] lg:right-[0.9rem] text-[#D9AAB5] md:block"
     >
       <path
         d="M120 0 Q122 148 239 152 Q122 156 120 303 Q118 156 0 152 Q118 148 120 0Z"
@@ -58,26 +58,28 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="scroll-mt-24 py-10 lg:py-section"
+      className="scroll-mt-24 py-10 lg:pb-section lg:pt-12"
     >
-      <div className="mx-auto w-full max-w-7xl px-6">
+      <div className="mx-auto w-full max-w-7xl px-6 lg:max-w-[84rem]">
         <div
           dir="rtl"
-          className="relative mx-auto flex max-w-322 flex-col items-center overflow-hidden rounded-[20px] bg-[linear-gradient(to_left,#F2E6DE,#EBCFD5)] px-6 py-14 md:min-h-185 md:justify-center md:px-20 lg:px-30"
+          className="relative mx-auto flex max-w-322 flex-col items-center overflow-hidden rounded-[1.25rem] bg-[linear-gradient(to_left,#F2E6DE,#EBCFD5)] px-6 py-14 md:min-h-185 lg:min-h-0 lg:aspect-[1288/741] md:justify-center md:px-20 lg:px-30"
         >
           <CornerStar />
-          <DecorFlower className="absolute left-[9%] top-2 hidden size-14 md:block" />
-          <DecorFlower className="absolute inset-x-0 bottom-12 mx-auto hidden size-14 md:block" />
+          <DecorFlower className="absolute left-[9%] top-2 hidden size-14 md:block lg:left-[7.15%] lg:top-[7.25rem] lg:size-[3.625rem]" />
+          <DecorFlower className="absolute inset-x-0 bottom-12 mx-auto hidden size-14 md:block lg:inset-x-auto lg:bottom-[2.3rem] lg:left-[49.9%] lg:mx-0 lg:size-[3.625rem]" />
+          {/* Figma top-centre flower (decorative, lg only). */}
+          <DecorFlower className="absolute left-[43.2%] top-[3.3rem] hidden size-[3.625rem] lg:block" />
 
           <div className="relative flex w-full flex-col items-center gap-10 md:flex-row md:justify-center md:gap-20">
             <div className="flex w-full max-w-129 flex-col items-center gap-4 text-center md:gap-6">
               <h2
                 id="about-title"
-                className="font-display text-[56px] leading-tight font-bold text-ink md:text-[96px]"
+                className="font-display text-[3.5rem] leading-tight font-bold text-ink md:text-[6rem]"
               >
                 من نحن
               </h2>
-              <p className="text-lg leading-snug font-bold text-ink md:text-[25px]">
+              <p className="text-lg leading-snug font-bold text-ink md:text-[1.5625rem]">
                 منصة متخصصة بتأجير وتنسيق وتجهيز ديكورات المناسبات ، مع إمكانية
                 تقديم تصاميم متخصصة حسب رغبة العميل
               </p>

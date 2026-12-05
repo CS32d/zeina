@@ -29,18 +29,18 @@ export function PageBackdrop({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
       >
-        <div className="absolute inset-x-0 top-0 h-[657px] bg-linear-to-b from-section/70 to-page [clip-path:polygon(0_0,100%_0,100%_72%,0_100%)]" />
+        <div className="absolute inset-x-0 top-0 h-[41.0625rem] bg-linear-to-b from-section/70 to-page [clip-path:polygon(0_0,100%_0,100%_72%,0_100%)]" />
 
         <img
           src={floralCorner}
           alt=""
-          className="absolute -top-24 -right-20 w-60 max-w-none opacity-60 sm:w-80 sm:opacity-100 lg:-right-16 lg:w-[360px]"
+          className="absolute -top-24 -right-20 w-60 max-w-none opacity-60 sm:w-80 sm:opacity-100 lg:-right-16 lg:w-[22.5rem]"
         />
 
         <img
           src={blossom}
           alt=""
-          className="absolute -top-8 -left-24 w-72 max-w-none rotate-[65deg] opacity-50 sm:-left-16 sm:opacity-80 lg:w-[300px]"
+          className="absolute -top-8 -left-24 w-72 max-w-none rotate-[65deg] opacity-50 sm:-left-16 sm:opacity-80 lg:w-[18.75rem]"
         />
 
         <div className="absolute bottom-24 start-auto left-0 hidden lg:block">

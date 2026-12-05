@@ -7,8 +7,8 @@
   isolation: isolate;
 
   width: 100%;
-  height: 800px;
-  min-height: 800px;
+  height: 50rem;
+  min-height: 50rem;
 
   background: var(--color-page);
 
@@ -35,11 +35,11 @@
 .hero-floral {
   position: absolute;
 
-  width: clamp(180px, 30vw, 420px);
+  width: clamp(11.25rem, 30vw, 26.25rem);
   height: auto;
 
-  top: -90px;
-  right: -55px;
+  top: -5.625rem;
+  right: -3.4375rem;
 
   object-fit: contain;
 }
@@ -55,7 +55,7 @@
   height: auto;
 
   left: 0;
-  bottom: -180px;
+  bottom: -11.25rem;
 
   object-fit: contain;
 }
@@ -65,11 +65,11 @@
 .hero-ellipse {
   position: absolute;
 
-  width: 270px;
-  height: 270px;
+  width: 16.875rem;
+  height: 16.875rem;
 
-  right: -100px;
-  bottom: -100px;
+  right: -6.25rem;
+  bottom: -6.25rem;
 
   object-fit: contain;
 }
@@ -89,7 +89,7 @@
 
   margin-inline: auto;
 
-  padding-inline: 23px;
+  padding-inline: 1.4375rem;
 
   display: grid;
 
@@ -97,7 +97,7 @@
     minmax(0, 665fr)
     minmax(0, 728fr);
 
-  gap: 47px;
+  gap: 2.9375rem;
 
   align-items: center;
 
@@ -115,7 +115,7 @@
   width: 100%;
   height: 100%;
 
-  max-height: 809px;
+  max-height: 50.5625rem;
 
   display: flex;
   align-items: center;
@@ -127,7 +127,7 @@
   width: 100%;
   height: 100%;
 
-  max-height: 809px;
+  max-height: 50.5625rem;
 
   object-fit: cover;
   object-position: center;
@@ -145,7 +145,7 @@
   z-index: 3;
 
   width: 100%;
-  max-width: 728px;
+  max-width: 45.5rem;
 
   direction: rtl;
   text-align: right;
@@ -153,7 +153,7 @@
   display: flex;
   flex-direction: column;
 
-  gap: 32px;
+  gap: 2rem;
 }
 
 .hero-text-group {
@@ -164,7 +164,7 @@
 
   align-items: flex-end;
 
-  gap: 32px;
+  gap: 2rem;
 }
 
 
@@ -174,7 +174,7 @@
 
 .hero-title {
   width: 100%;
-  max-width: 585px;
+  max-width: 36.5625rem;
 
   margin: 0;
 
@@ -182,7 +182,7 @@
 
   font-family: var(--font-sans);
 
-  font-size: 48px;
+  font-size: 3rem;
   font-weight: 700;
 
   line-height: 1.5;
@@ -201,7 +201,7 @@
 
 .hero-description {
   width: 100%;
-  max-width: 619px;
+  max-width: 38.6875rem;
 
   margin: 0;
 
@@ -209,7 +209,7 @@
 
   font-family: var(--font-sans);
 
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 600;
 
   line-height: 1.8;
@@ -225,12 +225,12 @@
 .hero-star {
   position: absolute;
 
-  width: 89px;
-  height: 114px;
+  width: 5.5625rem;
+  height: 7.125rem;
 
   object-fit: contain;
 
-  left: -30px;
+  left: -1.875rem;
   top: 50%;
 
   transform: translateY(-50%);
@@ -251,7 +251,7 @@
   justify-content: flex-start;
   align-items: center;
 
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 
@@ -262,30 +262,30 @@
 @media (max-width: 1200px) {
 
   .hero-section {
-    height: 700px;
-    min-height: 700px;
+    height: 43.75rem;
+    min-height: 43.75rem;
   }
 
   .hero-container {
-    gap: 30px;
-    padding-inline: 30px;
+    gap: 1.875rem;
+    padding-inline: 1.875rem;
   }
 
   .hero-title {
-    font-size: 38px;
+    font-size: 2.375rem;
   }
 
   .hero-description {
-    font-size: 20px;
+    font-size: 1.25rem;
   }
 
   .hero-floral {
-    width: 300px;
+    width: 18.75rem;
   }
 
   .hero-star {
-    width: 65px;
-    height: 85px;
+    width: 4.0625rem;
+    height: 5.3125rem;
   }
 }
 
@@ -298,30 +298,30 @@
 
   .hero-section {
     height: auto;
-    min-height: 650px;
+    min-height: 40.625rem;
 
-    padding-block: 55px;
+    padding-block: 3.4375rem;
   }
 
   .hero-container {
     grid-template-columns: 1fr 1fr;
-    gap: 25px;
+    gap: 1.5625rem;
   }
 
   .hero-visual {
-    height: 550px;
+    height: 34.375rem;
   }
 
   .hero-title {
-    font-size: 34px;
+    font-size: 2.125rem;
   }
 
   .hero-description {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
 
   .hero-floral {
-    width: 230px;
+    width: 14.375rem;
   }
 
   .hero-star {
@@ -341,14 +341,14 @@
     height: auto;
     min-height: auto;
 
-    padding: 55px 20px 60px;
+    padding: 3.4375rem 1.25rem 3.75rem;
   }
 
   .hero-container {
     display: flex;
     flex-direction: column;
 
-    gap: 35px;
+    gap: 2.1875rem;
 
     padding: 0;
   }
@@ -367,13 +367,13 @@
 
   .hero-text-group {
     align-items: center;
-    gap: 20px;
+    gap: 1.25rem;
   }
 
   .hero-title {
     max-width: 100%;
 
-    font-size: clamp(27px, 5vw, 34px);
+    font-size: clamp(1.6875rem, 5vw, 2.125rem);
 
     text-align: center;
   }
@@ -381,7 +381,7 @@
   .hero-description {
     max-width: 100%;
 
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.9;
 
     text-align: center;
@@ -411,16 +411,16 @@
 
     object-fit: cover;
 
-    border-radius: 100px 12px 12px 12px;
+    border-radius: 6.25rem 0.75rem 0.75rem 0.75rem;
   }
 
   /* Decorations */
 
   .hero-floral {
-    width: 150px;
+    width: 9.375rem;
 
-    top: -35px;
-    right: -35px;
+    top: -2.1875rem;
+    right: -2.1875rem;
   }
 
   .hero-vector {
@@ -428,8 +428,8 @@
   }
 
   .hero-ellipse {
-    width: 140px;
-    height: 140px;
+    width: 8.75rem;
+    height: 8.75rem;
   }
 
   .hero-star {
@@ -445,15 +445,15 @@
 @media (max-width: 480px) {
 
   .hero-section {
-    padding: 45px 16px 50px;
+    padding: 2.8125rem 1rem 3.125rem;
   }
 
   .hero-title {
-    font-size: 26px;
+    font-size: 1.625rem;
   }
 
   .hero-description {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
 
   .hero-actions {
@@ -469,12 +469,12 @@
   }
 
   .hero-floral {
-    width: 115px;
-    right: -25px;
+    width: 7.1875rem;
+    right: -1.5625rem;
   }
 
   .hero-main-image {
-    border-radius: 75px 10px 10px 10px;
+    border-radius: 4.6875rem 0.625rem 0.625rem 0.625rem;
   }
 }
 
@@ -486,15 +486,15 @@
 @media (max-width: 360px) {
 
   .hero-title {
-    font-size: 24px;
+    font-size: 1.5rem;
   }
 
   .hero-description {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 
   .hero-section {
-    padding-inline: 12px;
+    padding-inline: 0.75rem;
   }
 }
 
@@ -513,12 +513,12 @@
 
 /* Hero image corner refinement */
 .hero-main-image {
-  border-radius: 0 clamp(100px, 16vw, 260px) 0 0;
+  border-radius: 0 clamp(6.25rem, 16vw, 16.25rem) 0 0;
   box-shadow: none;
 }
 
 @media (max-width: 767px) {
   .hero-main-image {
-    border-radius: 0 clamp(65px, 20vw, 140px) 0 0;
+    border-radius: 0 clamp(4.0625rem, 20vw, 8.75rem) 0 0;
   }
 }

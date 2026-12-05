@@ -3,6 +3,19 @@
     scroll-behavior: smooth;
   }
 
+  /*
+   * Design scale (desktop). The Figma frame is 1440px wide and 1rem = 16px there.
+   * From 1024px up the root size follows the viewport width (100vw / 1440 * 16),
+   * so everything written in rem scales proportionally. At 1440px it is exactly
+   * 16px, i.e. identical to Figma. Below 1024px nothing changes.
+   * Clamped between the 1024px and 1920px values.
+   */
+  @media (min-width: 1024px) {
+    html {
+      font-size: clamp(11.378px, calc(100vw / 90), 21.333px);
+    }
+  }
+
   body {
     min-width: 320px;
     min-height: 100vh;
@@ -29,7 +42,7 @@
 
   :focus-visible {
     outline: 2px solid var(--color-primary);
-    outline-offset: 4px;
+    outline-offset: 0.25rem;
   }
 
   ::selection {

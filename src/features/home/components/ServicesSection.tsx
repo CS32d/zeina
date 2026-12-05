@@ -32,7 +32,7 @@ function ServiceCard({
   icon: LucideIcon;
 }) {
   return (
-    <article className="flex flex-col items-center gap-1 rounded-[31px] border-[3px] border-[#B99A68] bg-white px-5 pt-4 pb-5 text-center shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
+    <article className="flex flex-col items-center gap-1 rounded-[1.9375rem] border-[0.1875rem] border-[#B99A68] bg-white px-5 pt-4 pb-5 text-center shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
       <span className="grid size-13.25 place-items-center rounded-full bg-white text-[#3A2215] shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
         <Icon aria-hidden="true" size={28} fill="currentColor" strokeWidth={1.5} />
       </span>
@@ -63,7 +63,7 @@ export function ServicesSection() {
           <div className="flex max-w-181 flex-col items-center gap-4 text-center">
             <h2
               id="services-title"
-              className="font-display text-[40px] leading-tight font-bold text-[#29180F] md:text-5xl"
+              className="font-display text-[2.5rem] leading-tight font-bold text-[#29180F] md:text-5xl"
             >
               خدماتنا
             </h2>
