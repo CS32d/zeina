@@ -17,7 +17,7 @@ export function EventTypesHeading({ reducedMotion }: { reducedMotion: boolean | 
         className="h-px w-24 bg-accent"
       />
 
-      <p className="text-body text-ink-secondary">
+      <p className="text-ink-secondary">
         لكل لحظة طابعها، ولكل احتفال تفاصيله.
       </p>
     </motion.header>
