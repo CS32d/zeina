@@ -1,7 +1,9 @@
-import eventTypeBirthday from "@/assets/home/occasion-birthday.jpg";
-import eventTypeEngagement from "@/assets/home/occasion-engagement.jpg";
-import eventTypeGraduation from "@/assets/home/occasion-graduation.jpg";
-import eventTypeBaby from "@/assets/home/occasion-baby.jpg";
+import eventTypeBirthday from "@/assets/home/event-type-birthday.jpg";
+import eventTypeEngagement from "@/assets/home/event-type-engagement.jpg";
+import eventTypeGraduation from "@/assets/home/event-type-graduation.jpg";
+import eventTypeBaby from "@/assets/home/event-type-baby.jpg";
+import eventTypeWedding from "@/assets/home/event-type-wedding.jpg";
+import eventTypeOpening from "@/assets/home/event-type-opening.jpg";
 import packageCake from "@/assets/home/package-cake.jpg";
 import productWhiteBackdrop from "@/assets/products/product-white-backdrop.webp";
 
@@ -98,21 +100,62 @@ const cycleImages = [
   eventTypeEngagement,
   eventTypeGraduation,
   eventTypeBaby,
+  eventTypeWedding,
+  eventTypeOpening,
 ];
+
+/** Arabic text for matching: no diacritics or tatweel, alef/ya/ta-marbuta unified. */
+function normalizeArabic(value: string): string {
+  return value
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[\u0623\u0625\u0622]/g, "\u0627")
+    .replace(/\u0649/g, "\u064A")
+    .replace(/\u0629/g, "\u0647")
+    .toLowerCase();
+}
+
+/**
+ * The API gives event types a name only (no image), and the names are free
+ * text ("باقة عيد الميلاد", "افتتاح المشاريع"...). So the local image is
+ * picked by keyword in the name, not by an exact name match.
+ */
+const eventTypeKeywords: { image: string; words: string[] }[] = [
+  { image: eventTypeBirthday, words: ["ميلاد", "birthday"] },
+  { image: eventTypeBaby, words: ["مولود", "مواليد", "بيبي", "baby", "عقيقه", "سبوع"] },
+  { image: eventTypeGraduation, words: ["تخرج", "graduation"] },
+  { image: eventTypeEngagement, words: ["خطوب", "engagement"] },
+  { image: eventTypeWedding, words: ["زفاف", "عرس", "قران", "زواج", "wedding"] },
+  {
+    image: eventTypeOpening,
+    words: ["افتتاح", "مشروع", "شركه", "شركات", "محل", "متجر", "opening"],
+  },
+];
+
+function eventTypeImageFor(name: string, id: number, index: number): string {
+  const text = normalizeArabic(name);
+  const hit = eventTypeKeywords.find(({ words }) =>
+    words.some((word) => text.includes(normalizeArabic(word))),
+  );
+
+  if (hit) return hit.image;
+
+  /* Unknown name: stable by id so an event type keeps its picture whatever the list order. */
+  const key = Number.isFinite(id) && id > 0 ? id : index;
+
+  return cycleImages[key % cycleImages.length];
+}
 
 /** Event types have no image or tagline in the API: presentation fallbacks. */
 export function toEventType(record: ApiRecord, index: number): EventTypeData {
   const name = str(record.name) ?? "";
+  const id = num(record.id);
   const known = eventTypeImages[name];
 
   return {
-    id: num(record.id),
+    id,
     name,
     tagline: known?.tagline ?? "",
-    image:
-      imageOf(record, "") ||
-      known?.image ||
-      cycleImages[index % cycleImages.length],
+    image: imageOf(record, "") || eventTypeImageFor(name, id, index),
   };
 }
 
