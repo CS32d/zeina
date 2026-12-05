@@ -36,6 +36,8 @@ export function filterPackages(
         item.eventTypeId !== null &&
         item.eventTypeId !== filters.eventTypeId
       ) return false;
+      if (filters.packageId != null &&
+          !item.packageIds?.includes(filters.packageId)) return false;
       if (filters.packageTypeId !== null && item.packageTypeId !== filters.packageTypeId) return false;
       if (filters.decorItemId !== null && !item.decorItemIds.includes(filters.decorItemId)) return false;
       if (filters.colorId !== null && !item.colorIds.includes(filters.colorId)) return false;

@@ -1,5 +1,5 @@
-import { useId, useRef, useState } from "react";
-import type { DragEvent } from "react";
+import { useFileDropzone } from "@/hooks/useFileDropzone";
+
 import { CloudUpload } from "lucide-react";
 
 export interface FileDropzoneProps {
@@ -28,36 +28,7 @@ export function FileDropzone({
   error,
   className = "",
 }: FileDropzoneProps) {
-  const inputId = useId();
-  const messageId = `${inputId}-message`;
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [dragging, setDragging] = useState(false);
-  const [localError, setLocalError] = useState("");
-
-  const message = localError || error;
-
-  const select = (next: File | undefined) => {
-    if (!next) return;
-
-    if (!accept.includes(next.type)) {
-      setLocalError("نوع الملف غير مدعوم");
-      return;
-    }
-
-    if (next.size > maxSizeMB * 1024 * 1024) {
-      setLocalError(`حجم الملف يتجاوز ${maxSizeMB} ميغابايت`);
-      return;
-    }
-
-    setLocalError("");
-    onChange(next);
-  };
-
-  const handleDrop = (event: DragEvent<HTMLLabelElement>) => {
-    event.preventDefault();
-    setDragging(false);
-    select(event.dataTransfer.files[0]);
-  };
+  const { inputId, messageId, inputRef, dragging, setDragging, message, select, handleDrop } = useFileDropzone({ accept, maxSizeMB, onChange, error });
 
   return (
     <div className={`flex w-full flex-col gap-2 ${className}`}>

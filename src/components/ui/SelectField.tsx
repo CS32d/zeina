@@ -1,4 +1,5 @@
-import { useId, useRef, useState } from "react";
+import { useSelectField } from "@/hooks/useSelectField";
+
 import chevronIcon from "@/assets/icons/chevron-down.svg";
 
 export interface SelectOption {
@@ -25,13 +26,7 @@ export function SelectField({
   disabled = false,
   className = "",
 }: SelectFieldProps) {
-  const [open, setOpen] = useState(false);
-  const id = useId();
-  const triggerRef = useRef<HTMLButtonElement>(null);
-
-  const selected = options.find(
-    (option) => option.value === value
-  );
+  const { open, setOpen, id, triggerRef, selected } = useSelectField({ options, value });
 
   return (
     <div

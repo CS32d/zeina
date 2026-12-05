@@ -1,9 +1,10 @@
+import { ProductFilterGroups } from "./ProductFilterGroups";
+import { CatalogFilterActions } from "./CatalogFilterActions";
 import { SlidersHorizontal } from "lucide-react";
 
-import { Button } from "@/components/ui";
 import flowerArrangement from "@/assets/themes/decor-flower-arrangement.webp";
 import { sortOptions } from "@/mocks/catalog";
-import type { CatalogEventType, PackageFilters } from "../types";
+import type { CatalogEventType, PackageFilters, ProductFilterOptions } from "../types";
 import { FilterAccordion } from "./FilterAccordion";
 import { PriceRangeFilter } from "./PriceRangeFilter";
 import { SortChips } from "./SortChips";
@@ -11,6 +12,7 @@ import { SortChips } from "./SortChips";
 export interface CatalogFiltersProps {
   filters: PackageFilters;
   eventTypes: readonly CatalogEventType[];
+  productOptions?: ProductFilterOptions;
   onChange: <K extends keyof PackageFilters>(key: K, value: PackageFilters[K]) => void;
   onApply: () => void;
   onClear: () => void;
@@ -19,6 +21,7 @@ export interface CatalogFiltersProps {
 export function CatalogFilters({
   filters,
   eventTypes,
+  productOptions,
   onChange,
   onApply,
   onClear,
@@ -35,6 +38,12 @@ export function CatalogFilters({
 
       <SortChips
         options={sortOptions}
+        disabledKeys={productOptions
+          ? [
+              "topRated", "discounts", "mostBooked",
+              ...(!productOptions.hasDates ? ["newest" as const] : []),
+            ]
+          : []}
         value={filters.sort}
         onChange={(value) => onChange("sort", value)}
       />
@@ -49,6 +58,10 @@ export function CatalogFilters({
         />
       )}
 
+      {productOptions && (
+        <ProductFilterGroups productOptions={productOptions} filters={filters} onChange={onChange} />
+      )}
+
       <PriceRangeFilter
         from={filters.priceFrom}
         to={filters.priceTo}
@@ -56,14 +69,7 @@ export function CatalogFilters({
         onToChange={(value) => onChange("priceTo", value)}
       />
 
-      <div className="relative z-10 flex flex-col gap-4">
-        <Button fullWidth onClick={onApply}>
-          تطبيق الفلتر
-        </Button>
-        <Button fullWidth variant="secondary" onClick={onClear}>
-          مسح الكل
-        </Button>
-      </div>
+      <CatalogFilterActions onApply={onApply} onClear={onClear} />
 
       <img
         src={flowerArrangement}

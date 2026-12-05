@@ -18,6 +18,12 @@ export interface FilterOption {
   name: string;
 }
 
+export interface ProductFilterOptions {
+  packages: readonly FilterOption[];
+  items: readonly FilterOption[];
+  hasDates: boolean;
+}
+
 export interface ColorOption {
   id: string;
   label: string;
@@ -31,6 +37,7 @@ export interface CatalogPackage extends PackageData {
   packageTypeId: number;
   /** Presentation: decor items included in the package. */
   decorItemIds: number[];
+  packageIds?: number[];
   /** Presentation: dominant colors of the package. */
   colorIds: string[];
   /** ISO date, used by the "الأحدث" sort. */
@@ -47,6 +54,7 @@ export interface PackageFilters {
   sort: SortKey;
   eventTypeId: number | null;
   packageTypeId: number | null;
+  packageId?: number | null;
   decorItemId: number | null;
   colorId: string | null;
   /** Text inputs keep strings so the field can be empty. */

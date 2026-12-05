@@ -17,7 +17,7 @@ export function FilterAccordion({
   options,
   value,
   onChange,
-  defaultOpen = true,
+  defaultOpen = false,
 }: FilterAccordionProps) {
   const [open, setOpen] = useState(defaultOpen);
   const panelId = useId();

@@ -1,0 +1,117 @@
+/* Viewport-aware responsive layout */
+
+@media (min-width: 1024px) and (max-height: 900px) {
+
+
+  main :has(> .auth-entry-shell) {
+    padding-block: 12px;
+  }
+
+  .auth-entry-shell .auth-responsive-card {
+    min-height: 0;
+  }
+
+  .auth-entry-shell .auth-responsive-panel {
+    padding-block: 12px;
+  }
+
+  .auth-entry-shell .auth-responsive-content {
+    gap: 10px;
+  }
+
+  .auth-entry-shell h1 {
+    font-size: clamp(30px, 4.5vh, 44px);
+    line-height: 1.2;
+  }
+
+  .auth-entry-shell form {
+    gap: 8px;
+  }
+
+  .auth-entry-shell form > div {
+    gap: 4px;
+  }
+
+  .auth-entry-shell form label {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  .auth-entry-shell form div:has(> input) {
+    min-height: 44px;
+  }
+
+  .auth-entry-shell form input {
+    padding-block: 7px;
+    line-height: 1.5;
+  }
+
+  .auth-entry-shell form button[type="submit"] {
+    min-height: 44px;
+    padding-block: 8px;
+  }
+}
+
+@media (max-width: 1023px) {
+
+  .auth-entry-shell .auth-responsive-card {
+    min-height: 0;
+  }
+
+  .auth-entry-shell .auth-responsive-panel {
+    padding-block: 24px;
+  }
+}
+
+@media (max-width: 639px) {
+  .auth-entry-shell .auth-responsive-panel {
+    padding-inline: 16px;
+  }
+
+  .auth-entry-shell .auth-responsive-content {
+    gap: 16px;
+  }
+
+  .auth-entry-shell h1 {
+    font-size: clamp(30px, 8vw, 40px);
+  }
+
+  .auth-entry-shell form {
+    gap: 12px;
+  }
+}
+
+
+/* Login: preserve the original card proportions */
+
+@media (min-width: 1024px) and (max-height: 900px) {
+  main .auth-login-backdrop {
+    --login-available-height: max(
+      0px,
+      calc(100dvh - var(--site-header-height, var(--spacing-section)))
+    );
+
+    --login-gap: clamp(
+      12px,
+      calc((var(--login-available-height) - 39.125rem) / 2),
+      calc(var(--spacing-section) / 2)
+    );
+
+    min-height: var(--login-available-height);
+    padding-block: var(--login-gap);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .auth-login-backdrop .auth-responsive-card {
+    min-height: min(
+      39.125rem,
+      max(
+        0px,
+        calc(var(--login-available-height) - 2 * var(--login-gap))
+      )
+    );
+  }
+}

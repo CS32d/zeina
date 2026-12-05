@@ -24,12 +24,27 @@ export function PackagesSection({
       aria-labelledby="packages-title"
       className="relative scroll-mt-24 overflow-hidden bg-[linear-gradient(to_left,var(--color-peach),var(--color-rose-light))] py-16 lg:py-section"
     >
-      <img
-        src={meadow}
-        alt=""
+      <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 inset-s-0 h-2/3 select-none object-cover opacity-70"
-      />
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[clamp(5rem,12vw,10rem)] overflow-hidden select-none opacity-70"
+      >
+        <div
+          style={{
+            position: "absolute",
+            left: "100%",
+            top: 0,
+            width: "clamp(5rem,12vw,10rem)",
+            height: "100vw",
+            transformOrigin: "top left",
+            transform: "rotate(90deg)",
+            backgroundImage: `url(${meadow})`,
+            backgroundRepeat: "repeat-y",
+            backgroundPosition: "right top",
+            backgroundSize: "100% auto",
+            animation: "none",
+          }}
+        />
+      </div>
 
       <div className="relative mx-auto w-full max-w-7xl px-6 lg:max-w-[78rem]">
         <SectionHeader

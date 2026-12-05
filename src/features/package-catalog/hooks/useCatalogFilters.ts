@@ -7,6 +7,7 @@ const emptyFilters: PackageFilters = {
   sort: "mostBooked",
   eventTypeId: null,
   packageTypeId: null,
+  packageId: null,
   decorItemId: null,
   colorId: null,
   priceFrom: "",
@@ -21,8 +22,9 @@ const emptyFilters: PackageFilters = {
 export function useCatalogFilters(
   packages: readonly CatalogPackage[],
   initialEventTypeId: number | null,
+  initialSort: PackageFilters["sort"] = "mostBooked",
 ) {
-  const initial: PackageFilters = { ...emptyFilters, eventTypeId: initialEventTypeId };
+  const initial: PackageFilters = { ...emptyFilters, sort: initialSort, eventTypeId: initialEventTypeId };
 
   const [draft, setDraft] = useState<PackageFilters>(initial);
   const [applied, setApplied] = useState<PackageFilters>(initial);
@@ -45,8 +47,8 @@ export function useCatalogFilters(
     updateDraft,
     apply: () => setApplied(draft),
     clear: () => {
-      setDraft(emptyFilters);
-      setApplied(emptyFilters);
+      setDraft({ ...emptyFilters, sort: initialSort });
+      setApplied({ ...emptyFilters, sort: initialSort });
       setSearch("");
     },
   };
