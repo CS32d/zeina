@@ -74,8 +74,8 @@ export function PackagesSection({
                 rating={pkg.rating}
                 reviewsCount={pkg.reviewsCount}
                 to={linkFor(pkg)}
-                imageClassName="aspect-square lg:aspect-[6/5]"
-                mediaClassName="rounded-bl-[3.5rem] lg:rounded-b-[3.5rem]"
+                imageClassName="aspect-[6/5]"
+                mediaClassName="rounded-b-[3.5rem]"
               />
             </div>
           ))}
