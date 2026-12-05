@@ -40,7 +40,7 @@ function CornerStar() {
     <svg
       aria-hidden="true"
       viewBox="0 0 239 303"
-      className="pointer-events-none absolute -top-40 right-8 hidden h-75.75 w-59.75 lg:-top-[2.8rem] lg:right-[0.9rem] text-[#D9AAB5] md:block"
+      className="pointer-events-none absolute -top-40 right-8 hidden h-75.75 w-59.75 lg:top-[-2.8rem] lg:right-[0.9rem] text-[#D9AAB5] md:block"
     >
       <path
         d="M120 0 Q122 148 239 152 Q122 156 120 303 Q118 156 0 152 Q118 148 120 0Z"
