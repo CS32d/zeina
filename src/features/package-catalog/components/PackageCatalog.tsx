@@ -104,7 +104,7 @@ export function PackageCatalog({
         src={floralCorner}
         alt=""
         aria-hidden="true"
-        className="catalog-flower pointer-events-none absolute top-[26.25rem] -inset-e-24 hidden w-64 rotate-[200deg] select-none lg:block"
+        className="catalog-flower pointer-events-none absolute top-105 -inset-e-24 hidden w-64 rotate-200 select-none lg:block"
       />
 
       <div className="catalog-fit-head relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-10 px-6 pt-16 lg:gap-6 lg:pt-10">
@@ -160,7 +160,7 @@ export function PackageCatalog({
               <h2 className="text-heading-3 text-primary">
                 لا توجد نتائج مطابقة
               </h2>
-              <p className="text-body text-ink-secondary">
+              <p className=" text-ink-secondary">
                 جرب تغيير كلمة البحث أو خيارات الفلترة.
               </p>
               <Button variant="secondary" onClick={clear}>

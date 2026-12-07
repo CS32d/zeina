@@ -17,7 +17,7 @@ export function SectionHeader({
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div className="space-y-2">
-        <h2 className="text-4xl font-bold text-heading lg:text-5xl">{title}</h2>
+        <h2 className="text-4xl font-bold text-heading lg:text-heading-1 lg:leading-none">{title}</h2>
         {subtitle && (
           <p className="text-caption text-ink-secondary">{subtitle}</p>
         )}

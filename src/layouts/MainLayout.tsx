@@ -56,7 +56,7 @@ export default function MainLayout() {
 
   return (
     <div ref={shellRef} className="site-layout-frame flex min-h-dvh flex-col">
-      <div ref={navbarRef} className="mx-auto w-full max-w-7xl px-3 pt-3 sm:px-6">
+      <div ref={navbarRef} className="sticky top-0 z-50 mx-auto w-full max-w-7xl px-3 pt-3 sm:px-6">
         <Navbar links={navbarLinks} />
       </div>
 

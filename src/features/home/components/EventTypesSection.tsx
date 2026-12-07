@@ -15,7 +15,7 @@ export function EventTypesSection({ eventTypes }: EventTypesSectionProps) {
     <section
       id="event-types"
       aria-labelledby="event-types-title"
-       className="relative z-10 scroll-mt-24 bg-surface py-16 lg:py-section"
+       className="relative z-10 scroll-mt-24 bg-surface py-16 lg:py-section lg:min-h-[calc(100dvh-var(--site-header-height,6rem))] lg:flex lg:flex-col lg:justify-center"
     >
       <div className="mx-auto w-full max-w-7xl px-6">
         <SectionHeader
@@ -36,7 +36,7 @@ export function EventTypesSection({ eventTypes }: EventTypesSectionProps) {
               className="group w-65 shrink-0 snap-start sm:w-70"
             >
               <article className="flex w-full flex-col overflow-hidden rounded-t-[8.75rem] rounded-b-card bg-surface shadow-sm transition-shadow hover:shadow-lg">
-                <div className="aspect-4/5 overflow-hidden">
+                <div className="aspect-4/5 lg:aspect-square overflow-hidden">
                   <img
                     src={eventType.image}
                     alt={eventType.name}

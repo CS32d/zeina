@@ -22,7 +22,7 @@ export function PackagesSection({
     <section
       id="packages"
       aria-labelledby="packages-title"
-      className="relative scroll-mt-24 overflow-hidden bg-[linear-gradient(to_left,var(--color-peach),var(--color-rose-light))] py-16 lg:py-section"
+      className="relative scroll-mt-24 overflow-hidden bg-[linear-gradient(to_left,var(--color-peach),var(--color-rose-light))] py-16 lg:py-16 lg:min-h-[calc(100dvh-var(--site-header-height,6rem))] lg:flex lg:flex-col lg:justify-center"
     >
       <div
         aria-hidden="true"
@@ -56,7 +56,7 @@ export function PackagesSection({
 
         <div
           ref={scrollerRef}
-          className="flex snap-x snap-mandatory gap-6 lg:gap-[1.125rem] overflow-x-auto pb-4 scrollbar-none [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory gap-6 lg:gap-[1.125rem] overflow-x-auto pb-4 lg:pb-0 scrollbar-none [&::-webkit-scrollbar]:hidden"
         >
           {packages.map((pkg) => (
             <div
@@ -74,7 +74,7 @@ export function PackagesSection({
                 rating={pkg.rating}
                 reviewsCount={pkg.reviewsCount}
                 to={linkFor(pkg)}
-                imageClassName="aspect-[6/5]"
+                imageClassName="aspect-[6/5] lg:aspect-[2/1]"
                 mediaClassName="rounded-b-[3.5rem]"
               />
             </div>

@@ -14,7 +14,7 @@ export function GallerySection() {
     <section
       id="gallery"
       aria-labelledby="gallery-title"
-      className="scroll-mt-24 py-16 lg:py-section"
+      className="scroll-mt-24 py-16 lg:py-section lg:min-h-[calc(100dvh-var(--site-header-height,6rem))] lg:flex lg:flex-col lg:justify-center"
     >
       <div className="mx-auto w-full max-w-7xl px-6">
         <SectionHeader
@@ -35,7 +35,7 @@ export function GallerySection() {
                 src={item.image}
                 alt={item.alt}
                 loading="lazy"
-                className="h-64 w-full object-cover transition-transform duration-300 hover:scale-105 md:h-80"
+                className="h-64 w-full object-cover transition-transform duration-300 hover:scale-105 md:h-80 lg:h-48"
               />
             </div>
           ))}

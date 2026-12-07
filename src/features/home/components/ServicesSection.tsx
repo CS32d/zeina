@@ -47,7 +47,7 @@ export function ServicesSection() {
     <section
       id="services"
       aria-labelledby="services-title"
-      className="relative scroll-mt-24 overflow-hidden bg-[#F1EAEC] py-14 md:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-[#F1EAEC] py-16 lg:py-section lg:min-h-[calc(100dvh-var(--site-header-height,6rem))] lg:flex lg:flex-col lg:justify-center"
     >
       <div
         aria-hidden="true"
@@ -63,7 +63,7 @@ export function ServicesSection() {
           <div className="flex max-w-181 flex-col items-center gap-4 text-center">
             <h2
               id="services-title"
-              className="font-display text-[2.5rem] leading-tight font-bold text-[#29180F] md:text-5xl"
+              className="font-display text-[2.5rem] leading-tight font-bold text-[#29180F] md:text-5xl lg:text-heading-1 lg:leading-tight"
             >
               خدماتنا
             </h2>

@@ -43,7 +43,7 @@ export function DealCard({
       <div
         className={`flex flex-1 flex-col gap-3 px-4 pb-4 ${badge ? "pt-7" : "pt-4"}`}
       >
-        <h3 className="m-0 text-right font-display text-[32px] leading-[1.2] font-bold text-ink">
+        <h3 className="m-0 text-right font-display text-[2rem] leading-[1.2] font-bold text-ink">
           {title}
         </h3>
 

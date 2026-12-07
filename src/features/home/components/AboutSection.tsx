@@ -58,24 +58,24 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="scroll-mt-24 py-10 lg:pb-section lg:pt-12"
+      className="scroll-mt-24 py-10 lg:pb-section lg:pt-8 lg:min-h-[calc(100dvh-var(--site-header-height,6rem))] lg:flex lg:flex-col lg:justify-center"
     >
       <div className="mx-auto w-full max-w-7xl px-6 lg:max-w-[84rem]">
         <div
           dir="rtl"
-          className="relative mx-auto flex max-w-322 flex-col items-center overflow-hidden rounded-[1.25rem] bg-[linear-gradient(to_left,#F2E6DE,#EBCFD5)] px-6 py-14 md:min-h-185 lg:min-h-0 lg:aspect-[1288/741] md:justify-center md:px-20 lg:px-30"
+          className="relative mx-auto flex max-w-322 lg:max-w-[64rem] flex-col items-center overflow-hidden rounded-[1.25rem] bg-[linear-gradient(to_left,#F2E6DE,#EBCFD5)] px-6 py-14 lg:aspect-[1288/741] md:px-20 lg:justify-center lg:px-30"
         >
           <CornerStar />
           <DecorFlower className="absolute left-[9%] top-2 hidden size-14 md:block lg:left-[7.15%] lg:top-[7.25rem] lg:size-[3.625rem]" />
-          <DecorFlower className="absolute inset-x-0 bottom-12 mx-auto hidden size-14 md:block lg:inset-x-auto lg:bottom-[2.3rem] lg:left-[49.9%] lg:mx-0 lg:size-[3.625rem]" />
+          <DecorFlower className="absolute inset-x-0 bottom-4 mx-auto hidden size-14 md:block lg:inset-x-auto lg:bottom-[2.3rem] lg:left-[49.9%] lg:mx-0 lg:size-[3.625rem]" />
           {/* Figma top-centre flower (decorative, lg only). */}
           <DecorFlower className="absolute left-[43.2%] top-[3.3rem] hidden size-[3.625rem] lg:block" />
 
-          <div className="relative flex w-full flex-col items-center gap-10 md:flex-row md:justify-center md:gap-20">
-            <div className="flex w-full max-w-129 flex-col items-center gap-4 text-center md:gap-6">
+          <div className="relative flex w-full flex-col items-center gap-10 lg:flex-row lg:justify-center lg:gap-20">
+            <div className="flex w-full max-w-129 flex-col items-center gap-4 text-center lg:gap-6">
               <h2
                 id="about-title"
-                className="font-display text-[3.5rem] leading-tight font-bold text-ink md:text-[6rem]"
+                className="font-display text-[3.5rem] leading-tight font-bold text-ink md:text-[4.5rem] lg:text-[6rem]"
               >
                 من نحن
               </h2>
@@ -85,8 +85,8 @@ export function AboutSection() {
               </p>
             </div>
 
-            <div className="flex w-full justify-center md:w-auto md:shrink-0">
-              <div className="w-full max-w-75 md:w-113.5 md:max-w-none">
+            <div className="flex w-full justify-center lg:w-auto lg:shrink-0">
+              <div className="w-full max-w-75 lg:w-[22rem] lg:max-w-none">
                 <AboutPhotos />
               </div>
             </div>

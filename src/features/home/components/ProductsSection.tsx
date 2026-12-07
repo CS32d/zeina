@@ -24,7 +24,7 @@ export function ProductsSection({
           subtitle="قطع مختارة لمناسبتك القادمة"
         />
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-[4.6rem] lg:gap-y-9">
+        <div className="grid grid-cols-1 min-[375px]:grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 lg:gap-x-[4.6rem] lg:gap-y-9">
           {products.map((product) => (
             <div key={product.id} className="w-full max-w-sm lg:max-w-none">
               <DealCard
