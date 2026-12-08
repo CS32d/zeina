@@ -1,4 +1,3 @@
-import VerificationGate from "@/features/auth/components/VerificationGate";
 import ProductDetailsPage from "@/features/products/pages/ProductDetailsPage";
 import ProductsPage from "@/features/products/pages/ProductsPage";
 import PackageDetailsPage from "@/features/packages/pages/PackageDetailsPage";
@@ -6,7 +5,7 @@ import PackagesPage from "@/features/packages/pages/PackagesPage";
 import EventTypeDetailsPage from "@/features/event-types/pages/EventTypeDetailsPage";
 import EventTypesPage from "@/features/event-types/pages/EventTypesPage";
 import DesignSystemPage from "@/features/dev/pages/DesignSystemPage";
-import { Link, Route, Routes } from "react-router";
+import { Link, Navigate, Route, Routes } from "react-router";
 
 import MainLayout from "@/layouts/MainLayout";
 import HomePage from "@/features/home/pages/HomePage";
@@ -19,15 +18,12 @@ import ProfilePage from "@/features/profile/pages/ProfilePage";
 import DevicesPage from "@/features/devices/pages/DevicesPage";
 import WalletPage from "@/features/wallet/pages/WalletPage";
 import RegisterPage from "@/features/auth/pages/RegisterPage";
-import AccountInfoPage from "@/features/auth/pages/AccountInfoPage";
-import IdentityReviewPage from "@/features/auth/pages/IdentityReviewPage";
 import ForgotPasswordPage from "@/features/auth/pages/ForgotPasswordPage";
 import VerifyCodePage from "@/features/auth/pages/VerifyCodePage";
 import ResetPasswordPage from "@/features/auth/pages/ResetPasswordPage";
 import MyBookingsPage from "@/features/my-bookings/pages/MyBookingsPage";
 import BookingDetailsPage from "@/features/my-bookings/pages/BookingDetailsPage";
 import EmptyCartPage from "@/features/cart/pages/EmptyCartPage";
-import IdentityVerificationPage from "@/features/auth/pages/IdentityVerificationPage";
 
 export default function AppRoutes() {
   return (
@@ -60,11 +56,9 @@ export default function AppRoutes() {
           <Route path="login" element={<LoginPage />} />
           <Route path="register" element={<RegisterPage />} />
         </Route>
-        <Route element={<VerificationGate />}>
-          <Route path="register/identity" element={<IdentityVerificationPage />} />
-          <Route path="register/account-info" element={<AccountInfoPage />} />
-          <Route path="register/pending" element={<IdentityReviewPage />} />
-        </Route>
+        <Route path="register/identity" element={<Navigate to="/" replace />} />
+        <Route path="register/account-info" element={<Navigate to="/" replace />} />
+        <Route path="register/pending" element={<Navigate to="/" replace />} />
         <Route path="cart" element={<EmptyCartPage />} />
         <Route path="forgot-password" element={<ForgotPasswordPage />} />
         <Route path="forgot-password/verify" element={<VerifyCodePage />} />

@@ -1,4 +1,4 @@
-import { api } from "./api";
+import { api, publicApi } from "./api";
 
 import type { ApiResponse } from "@/types/api.types";
 import type {
@@ -16,7 +16,7 @@ async function getList(
   params: CatalogSearchQuery,
   signal?: AbortSignal,
 ) {
-  const { data } = await api.get<CatalogPage>(path, {
+  const { data } = await (path.startsWith("/public/") ? publicApi : api).get<CatalogPage>(path, {
     params,
     signal,
   });
@@ -77,27 +77,27 @@ export const catalogService = {
     return getAll("/event-types", {}, signal);
   },
 
-  getAllItems(signal?: AbortSignal, params: CatalogSearchQuery = {}) {
-    return getAll("/items", params, signal);
+  getAllItems(signal?: AbortSignal, params: CatalogSearchQuery = {}, isPublic = false) {
+    return getAll(isPublic ? "/public/items" : "/items", params, signal);
   },
 
   /** Packages support `search` only (no sort key, no price, no event type). */
-  getAllPackages(signal?: AbortSignal, params: CatalogSearchQuery = {}) {
-    return getAll("/packages", { search: params.search }, signal);
+  getAllPackages(signal?: AbortSignal, params: CatalogSearchQuery = {}, isPublic = false) {
+    return getAll(isPublic ? "/public/packages" : "/packages", { search: params.search }, signal);
   },
 
-  async getItem(id: number, signal?: AbortSignal) {
-    const { data } = await api.get<ApiResponse<ApiRecord>>(
-      `/items/${id}`,
+  async getItem(id: number, signal?: AbortSignal, isPublic = false) {
+    const { data } = await (isPublic ? publicApi : api).get<ApiResponse<ApiRecord>>(
+      `${isPublic ? "/public" : ""}/items/${id}`,
       { signal },
     );
 
     return data.data;
   },
 
-  async getPackage(id: number, signal?: AbortSignal) {
-    const { data } = await api.get<ApiResponse<ApiRecord>>(
-      `/packages/${id}`,
+  async getPackage(id: number, signal?: AbortSignal, isPublic = false) {
+    const { data } = await (isPublic ? publicApi : api).get<ApiResponse<ApiRecord>>(
+      `${isPublic ? "/public" : ""}/packages/${id}`,
       { signal },
     );
 

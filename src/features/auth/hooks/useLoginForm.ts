@@ -45,7 +45,7 @@ export function useLoginForm() {
     onSuccess: (data) => {
       useAuthStore.getState().setSession(data);
       navigate(
-        location.state?.registered ? "/register/identity" : "/",
+        "/",
         { replace: true }
       );
     },

@@ -3,21 +3,17 @@ import { useMutation } from "@tanstack/react-query";
 import { UserRound } from "lucide-react";
 
 import { authService } from "@/services/auth.service";
-import type { VerificationStatus } from "@/types/auth.types";
-import { verificationColors, verificationLabels } from "../verification";
 
 const links = [
-  { to: "/register/pending", label: "توثيق هوية" },
   { to: "/wallet", label: "المحفظة" },
   { to: "/profile/devices", label: "الأجهزة المتصلة" },
 ];
 
 interface Props {
   name: string;
-  status: VerificationStatus;
 }
 
-export function ProfileSideCard({ name, status }: Props) {
+export function ProfileSideCard({ name }: Props) {
   const logout = useMutation({ mutationFn: authService.logout });
 
   return (
@@ -30,12 +26,6 @@ export function ProfileSideCard({ name, status }: Props) {
       <h2 className="break-all text-center font-display text-heading-3 text-primary">
         {name}
       </h2>
-
-      <span
-        className={`rounded-pill px-4 py-1 text-sm font-semibold ${verificationColors[status] ?? ""}`}
-      >
-        {verificationLabels[status] ?? "حالة غير معروفة"}
-      </span>
 
       <nav className="flex w-full flex-col items-center gap-1 py-2">
         {links.map((l) => (

@@ -19,9 +19,7 @@ export function useEditProfileForm({ profile, revision, onSaved }: Omit<Props, "
 
   const queryClient = useQueryClient();
 
-  const canEditName =
-    profile.verificationStatus === "NONE" ||
-    profile.verificationStatus === "REJECTED";
+  const canEditName = true;
 
   const changes: {
     name?: string;
@@ -69,10 +67,9 @@ export function useEditProfileForm({ profile, revision, onSaved }: Omit<Props, "
         checkSession();
 
         if (
-          latest.id !== profile.id ||
-          !["NONE", "REJECTED"].includes(latest.verificationStatus)
+          latest.id !== profile.id
         ) {
-          throw new Error("Name change requires review");
+          throw new Error("Session changed");
         }
       }
 

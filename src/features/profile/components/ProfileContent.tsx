@@ -51,7 +51,6 @@ export function ProfileContent({
         <div className="grid gap-6 md:grid-cols-[17.5rem_1fr]">
           <ProfileSideCard
             name={profile.name}
-            status={profile.verificationStatus}
           />
 
           <ProfileAccountPanel query={query} profile={profile} revision={revision} editing={editing} setEditing={setEditing} notice={notice} setNotice={setNotice} />

@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
-import introVideo from "@/assets/intro/events-box-intro.mp4";
+import introGif from "@/assets/intro/events-box-intro.gif";
 
-const INTRO_KEY = "events-box-intro-seen-v1";
+const INTRO_KEY = "events-box-intro-seen-v2";
+const INTRO_DURATION = 4000;
 
 function shouldShowIntro() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -24,7 +25,7 @@ export default function IntroSplash({
   children: ReactNode;
 }) {
   const [visible, setVisible] = useState(shouldShowIntro);
-  const started = useRef(false);
+  const [loaded, setLoaded] = useState(false);
 
   const finish = useCallback(() => {
     try {
@@ -39,17 +40,13 @@ export default function IntroSplash({
   useEffect(() => {
     if (!visible) return;
 
-    const startupTimeout = window.setTimeout(() => {
-      if (!started.current) finish();
-    }, 8000);
+    const timeout = window.setTimeout(
+      finish,
+      loaded ? INTRO_DURATION : 8000
+    );
 
-    const safetyTimeout = window.setTimeout(finish, 25000);
-
-    return () => {
-      window.clearTimeout(startupTimeout);
-      window.clearTimeout(safetyTimeout);
-    };
-  }, [visible, finish]);
+    return () => window.clearTimeout(timeout);
+  }, [visible, loaded, finish]);
 
   return (
     <>
@@ -63,20 +60,13 @@ export default function IntroSplash({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
           >
-            <video
-              src={introVideo}
-              autoPlay
-              muted
-              playsInline
-              preload="auto"
-              disablePictureInPicture
-              aria-hidden="true"
-              className="block h-full w-full select-none object-contain"
-              onPlaying={() => {
-                started.current = true;
-              }}
-              onEnded={finish}
+            <img
+              src={introGif}
+              alt=""
+              loading="eager"
+              onLoad={() => setLoaded(true)}
               onError={finish}
+              className="block h-full w-full select-none object-contain"
             />
           </motion.div>
         )}

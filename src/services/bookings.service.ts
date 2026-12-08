@@ -177,7 +177,7 @@ export function getBookingErrorMessage(error: unknown): string {
     if (known) return known;
 
     if (status === 403) {
-      return "يجب توثيق الهوية قبل إنشاء حجز.";
+      return "لا يمكن إتمام الحجز حالياً بسبب صلاحيات الحساب.";
     }
 
     if (status === 404) {

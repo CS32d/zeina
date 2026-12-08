@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 
 import {
   toEventType,
@@ -45,14 +45,19 @@ function serverParams(query?: CatalogServerQuery): CatalogServerQuery {
 }
 
 export function usePackages(query?: CatalogServerQuery) {
-  const enabled = useCatalogEnabled();
+  const signedIn = useCatalogEnabled();
+  const scope = signedIn ? "authenticated" : "public";
   const params = serverParams(query);
 
-  return useQuery({
-    queryKey: ["catalog", "packages", params],
-    placeholderData: keepPreviousData,
+  return useQuery<{
+    cards: ReturnType<typeof toPackage>[];
+    entries: ReturnType<typeof toPackageEntry>[];
+  }>({
+    queryKey: ["catalog", "packages", params, scope],
+    placeholderData: (previousData, previousQuery) =>
+      previousQuery?.queryKey[3] === scope ? previousData : undefined,
     queryFn: async ({ signal }) => {
-      const list = await catalogService.getAllPackages(signal, params);
+      const list = await catalogService.getAllPackages(signal, params, !signedIn);
 
       return {
         cards: list.map(toPackage),
@@ -62,19 +67,23 @@ export function usePackages(query?: CatalogServerQuery) {
           .map(toPackageEntry),
       };
     },
-    enabled,
   });
 }
 
 export function useItems(query?: CatalogServerQuery) {
-  const enabled = useCatalogEnabled();
+  const signedIn = useCatalogEnabled();
+  const scope = signedIn ? "authenticated" : "public";
   const params = serverParams(query);
 
-  return useQuery({
-    queryKey: ["catalog", "items", params],
-    placeholderData: keepPreviousData,
+  return useQuery<{
+    cards: ReturnType<typeof toProduct>[];
+    entries: ReturnType<typeof toProductEntry>[];
+  }>({
+    queryKey: ["catalog", "items", params, scope],
+    placeholderData: (previousData, previousQuery) =>
+      previousQuery?.queryKey[3] === scope ? previousData : undefined,
     queryFn: async ({ signal }) => {
-      const list = await catalogService.getAllItems(signal, params);
+      const list = await catalogService.getAllItems(signal, params, !signedIn);
 
       return {
         cards: list.map(toProduct),
@@ -83,30 +92,31 @@ export function useItems(query?: CatalogServerQuery) {
           .map(toProductEntry),
       };
     },
-    enabled,
   });
 }
 
 export function usePackageDetails(id: number) {
-  const enabled = useCatalogEnabled();
+  const signedIn = useCatalogEnabled();
+  const scope = signedIn ? "authenticated" : "public";
 
   return useQuery({
-    queryKey: ["catalog", "package", id],
+    queryKey: ["catalog", "package", id, scope],
     queryFn: async ({ signal }) =>
-      toPackageDetails(await catalogService.getPackage(id, signal)),
-    enabled: enabled && Number.isFinite(id),
+      toPackageDetails(await catalogService.getPackage(id, signal, !signedIn)),
+    enabled: Number.isFinite(id),
     retry: false,
   });
 }
 
 export function useProductDetails(id: number) {
-  const enabled = useCatalogEnabled();
+  const signedIn = useCatalogEnabled();
+  const scope = signedIn ? "authenticated" : "public";
 
   return useQuery({
-    queryKey: ["catalog", "item", id],
+    queryKey: ["catalog", "item", id, scope],
     queryFn: async ({ signal }) =>
-      toProductDetails(await catalogService.getItem(id, signal)),
-    enabled: enabled && Number.isFinite(id),
+      toProductDetails(await catalogService.getItem(id, signal, !signedIn)),
+    enabled: Number.isFinite(id),
     retry: false,
   });
 }
