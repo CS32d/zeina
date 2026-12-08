@@ -1,4 +1,5 @@
-import { Star } from "lucide-react";
+import { useState } from "react";
+import { Minus, Plus, Star } from "lucide-react";
 import { useNavigate } from "react-router";
 import { Button } from "@/components/ui";
 
@@ -9,10 +10,17 @@ import type {
 interface DetailsInfoProps {
   bookingTo?: string;
   details: CatalogDetails;
+  /** Package details (Figma): quantity stepper, passed to the booking page. */
+  showQuantity?: boolean;
 }
 
-export function DetailsInfo({ details, bookingTo }: DetailsInfoProps) {
+export function DetailsInfo({
+  details,
+  bookingTo,
+  showQuantity = false,
+}: DetailsInfoProps) {
   const navigate = useNavigate();
+  const [quantity, setQuantity] = useState(1);
 
   const price = new Intl.NumberFormat("en-US")
     .format(details.startingPrice);
@@ -72,11 +80,43 @@ export function DetailsInfo({ details, bookingTo }: DetailsInfoProps) {
         ابتداءً من {price} {details.currency}
       </p>
 
+      {showQuantity && (
+        <div className="details-quantity">
+          <span className="details-quantity-label">الكمية:</span>
+
+          <button
+            type="button"
+            aria-label="زيادة الكمية"
+            onClick={() => setQuantity((current) => Math.min(99, current + 1))}
+            className="details-quantity-btn"
+          >
+            <Plus size={18} aria-hidden="true" />
+          </button>
+
+          <span className="details-quantity-value">{quantity}</span>
+
+          <button
+            type="button"
+            aria-label="إنقاص الكمية"
+            disabled={quantity <= 1}
+            onClick={() => setQuantity((current) => Math.max(1, current - 1))}
+            className="details-quantity-btn"
+          >
+            <Minus size={18} aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
       <Button
         fullWidth
-        onClick={() =>
-          navigate(bookingTo ?? "/booking")
-        }
+        onClick={() => {
+          const target = bookingTo ?? "/booking";
+          navigate(
+            showQuantity
+              ? `${target}${target.includes("?") ? "&" : "?"}quantity=${quantity}`
+              : target,
+          );
+        }}
       >
         اطلب الآن
       </Button>

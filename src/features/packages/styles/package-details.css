@@ -2,6 +2,13 @@
   background: transparent;
 }
 
+/* Figma: smaller circle thumbnails. */
+@media (min-width: 1024px) {
+  .package-details-page .details-thumbnail {
+    max-width: 7.5rem;
+  }
+}
+
 .related-packages-section {
   position: relative;
   isolation: isolate;

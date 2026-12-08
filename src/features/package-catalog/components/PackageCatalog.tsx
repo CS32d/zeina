@@ -1,11 +1,12 @@
 
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import { DealCard } from "@/features/home/components";
 import { Button, SearchInput } from "@/components/ui";
 import floralCorner from "@/assets/home/decor-floral-corner.webp";
 import { CatalogFilters } from "./CatalogFilters";
+import { CatalogPagination } from "./CatalogPagination";
 import { useCatalogFilters } from "../hooks/useCatalogFilters";
 
 import type { CatalogServerQuery } from "@/types/catalog.types";
@@ -51,6 +52,16 @@ function disabledSortKeys(
   return keys;
 }
 
+/* Figma: 9 cards per page, paginated client-side over the filtered list. */
+const PAGE_SIZE = 9;
+
+/** Tags row of the catalog card (Figma): pieces count + two static services. */
+function catalogTags(item: CatalogPackage, variant: "packages" | "products"): string[] {
+  const pieces = variant === "packages" ? (item.piecesCount ?? item.decorItemIds.length) : 1;
+
+  return [`${pieces} قطعة ديكور`, "تركيب وتجهيز", "نقل وتوصيل"];
+}
+
 export function PackageCatalog({
   packages,
   eventTypes,
@@ -60,6 +71,21 @@ export function PackageCatalog({
 }: PackageCatalogProps) {
   const { draft, applied, search, results, setSearch, updateDraft, apply, clear } =
     useCatalogFilters(packages, null, "newest");
+
+  const [page, setPage] = useState(1);
+
+  /* Filters and live search change the result list: back to page 1. */
+  const resetPage = (callback: () => void) => () => {
+    setPage(1);
+    callback();
+  };
+
+  const totalPages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const pagedResults = results.slice(
+    (safePage - 1) * PAGE_SIZE,
+    safePage * PAGE_SIZE,
+  );
 
   const appliedSort = applied.sort;
 
@@ -122,35 +148,46 @@ export function PackageCatalog({
           {title}
         </h1>
 
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-5">
           <CatalogFilters
             filters={draft}
             sortKeys={sortKeysFor(variant)}
             disabledSortKeys={disabledSortKeys(variant, packages)}
             onChange={updateDraft}
-            onApply={apply}
-            onClear={clear}
+            onApply={resetPage(apply)}
+            onClear={resetPage(clear)}
           />
 
           {results.length > 0 ? (
-            <div className="grid flex-1 gap-6 sm:grid-cols-2">
-              {results.map((item) => (
-                <DealCard
-                  key={item.id}
-                  title={item.name}
-                  description={item.description}
-                  image={item.imageUrl ?? ""}
-                  badge={variant === "products" ? undefined : item.badge}
-                  features={item.features}
-                  price={item.dailyPrice}
-                  rating={item.rating}
-                  reviewsCount={item.reviewsCount}
-                  to={`/${variant}/${item.id}`}
-                  imageClassName={variant === "products" ? "aspect-[3/2]" : "aspect-[15/8]"}
-                  mediaClassName="catalog-card-media"
-                  className="catalog-card border border-border shadow-none"
-                />
-              ))}
+            <div className="flex-1">
+              <div className="grid grid-cols-1 gap-4 min-[375px]:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7">
+                {pagedResults.map((item) => (
+                  <DealCard
+                    key={item.id}
+                    title={item.name}
+                    description={item.description}
+                    image={item.imageUrl ?? ""}
+                    badge={variant === "products" ? undefined : item.badge}
+                    features={item.features}
+                    price={item.dailyPrice}
+                    rating={item.rating}
+                    reviewsCount={item.reviewsCount}
+                    to={`/${variant}/${item.id}`}
+                    tags={catalogTags(item, variant)}
+                    showRating={false}
+                    homeLookBelowLg
+                    imageClassName="aspect-square"
+                    mediaClassName="catalog-card-media rounded-b-[3.5rem] lg:rounded-none"
+                    className="catalog-card shadow-sm lg:border lg:border-border lg:shadow-none"
+                  />
+                ))}
+              </div>
+
+              <CatalogPagination
+                page={safePage}
+                totalPages={totalPages}
+                onChange={setPage}
+              />
             </div>
           ) : (
             <div

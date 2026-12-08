@@ -30,7 +30,7 @@ export function CatalogFilters({
   return (
     <aside
       aria-label="الفلاتر"
-      className="relative flex w-full flex-col gap-8 overflow-hidden rounded-panel bg-primary-soft px-3 pb-40 pt-5 shadow-md lg:w-75.5 lg:shrink-0"
+      className="relative flex w-full flex-col gap-8 overflow-hidden rounded-panel bg-primary-soft px-3 pb-40 pt-5 shadow-md lg:w-50 lg:shrink-0"
     >
       <h2 className="flex items-center gap-2 text-lg font-bold text-charcoal">
         <SlidersHorizontal size={20} aria-hidden="true" />

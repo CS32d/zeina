@@ -224,11 +224,16 @@ function toCatalogEntry(
 }
 
 export function toPackageEntry(record: ApiRecord): CatalogPackage {
-  return toCatalogEntry(
-    toPackage(record),
-    record,
-    linesOf(record).map((l) => l.itemId),
-  );
+  const lines = linesOf(record);
+
+  return {
+    ...toCatalogEntry(
+      toPackage(record),
+      record,
+      lines.map((l) => l.itemId),
+    ),
+    piecesCount: lines.reduce((sum, l) => sum + (l.quantity || 1), 0),
+  };
 }
 
 export function toProductEntry(record: ApiRecord): CatalogPackage {

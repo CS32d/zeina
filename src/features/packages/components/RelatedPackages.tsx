@@ -67,6 +67,12 @@ export function RelatedPackages({
                 price={item.dailyPrice}
                 rating={item.rating}
                 reviewsCount={item.reviewsCount}
+                tags={[
+                  `${item.piecesCount ?? item.decorItemIds.length} قطعة ديكور`,
+                  "تركيب وتجهيز",
+                  "نقل وتوصيل",
+                ]}
+                showRating={false}
                 to={`/packages/${item.id}`}
                 imageClassName="aspect-[1.2]"
                 mediaClassName="related-package-media"

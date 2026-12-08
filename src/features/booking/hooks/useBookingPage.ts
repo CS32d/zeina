@@ -49,8 +49,16 @@ export function useBookingPage({
 
   const [feedback, setFeedback] = useState("");
   const [reviewing, setReviewing] = useState(false);
-  const [quantities, setQuantities] =
-    useState<Record<string, number>>({});
+  /* The package details stepper passes ?quantity= for the selected package. */
+  const [quantities, setQuantities] = useState<Record<string, number>>(() => {
+    const packageId = Number(params.get("packageId"));
+    const quantity = Math.max(
+      1,
+      Math.floor(Number(params.get("quantity"))) || 1,
+    );
+
+    return packageId ? { [`package-${packageId}`]: quantity } : {};
+  });
 
   const cartItems = buildCartItems(draft, packages, products, quantities);
 

@@ -115,3 +115,9 @@
     );
   }
 }
+
+/* Login is a short page: the decorative maroon side bands (bottom-24) land on
+   the footer's top-left corner and cover the contact heading. Hide them here. */
+.auth-login-backdrop .page-backdrop-side-bands {
+  display: none;
+}

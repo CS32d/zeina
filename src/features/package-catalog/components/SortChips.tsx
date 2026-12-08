@@ -24,7 +24,7 @@ export function SortChips({ options, value, onChange, disabledKeys = [] }: SortC
             size="sm"
             selected={option.key === value && !disabledKeys.includes(option.key)}
             onClick={() => onChange(option.key)}
-            className="w-full"
+            className="w-full whitespace-nowrap lg:px-2 lg:text-sm"
           >
             {option.label}
           </FilterChip>

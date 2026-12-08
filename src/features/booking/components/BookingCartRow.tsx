@@ -24,7 +24,6 @@ export function BookingCartRow({ item, onQuantity, onRemove, onEdit }: { item: C
         <NumberStepper
           value={item.quantity}
           min={1}
-          max={item.kind === "package" ? 1 : undefined}
           onChange={(quantity) =>
             onQuantity(item.key, quantity)
           }

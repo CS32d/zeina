@@ -20,15 +20,16 @@ export function buildCartItems(
   );
 
   if (selectedPackage) {
+    const key = `package-${selectedPackage.id}`;
+
     items.push({
-      key: `package-${selectedPackage.id}`,
+      key,
       id: selectedPackage.id,
       kind: "package",
       name: selectedPackage.name,
       image: selectedPackage.imageUrl ?? "",
       price: selectedPackage.dailyPrice,
-      // The API books packages one of each.
-      quantity: 1,
+      quantity: quantities[key] ?? 1,
     });
   }
 

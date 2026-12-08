@@ -20,9 +20,9 @@
 
 .details-page-title {
   color: var(--color-body);
-  font-size: clamp(1.875rem, 4.17vw, 3.75rem);
+  font-size: clamp(1.875rem, 4.44vw, 4rem);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.4;
   margin-bottom: 2rem;
 }
 
@@ -225,6 +225,86 @@
   line-height: 1.25rem;
 }
 
+/* Includes band (package details Figma): full-bleed sand band, name pills. */
+.details-includes-band {
+  margin-top: 6rem;
+  padding-block: 3.5rem;
+  background: var(--color-sand);
+}
+
+.details-includes-band-title {
+  font-size: 1.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-body);
+  margin-bottom: 2rem;
+}
+
+.details-includes-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.details-includes-pill {
+  flex: 1 1 12rem;
+  min-height: 7.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--color-surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+  color: var(--color-body);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+/* Quantity stepper (package details Figma). */
+.details-quantity {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.details-quantity-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-body);
+}
+
+.details-quantity-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  background: var(--color-secondary);
+  color: var(--color-body);
+  transition: background 200ms ease;
+}
+
+.details-quantity-btn:hover:not(:disabled) {
+  background: var(--color-rose-soft);
+}
+
+.details-quantity-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.details-quantity-value {
+  min-width: 2rem;
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-body);
+}
+
 /* Carousels */
 .details-items-section {
   margin-top: 6rem;
@@ -275,6 +355,11 @@
   .details-container {
     width: 83.333333%;
   }
+
+  .details-name {
+    font-size: 4rem;
+    line-height: 1.4;
+  }
 }
 
 @media (max-width: 1023px) {
@@ -311,9 +396,14 @@
   }
 
   .details-includes,
+  .details-includes-band,
   .details-items-section,
   .details-related {
     margin-top: 2.5rem;
+  }
+
+  .details-includes-band {
+    padding-block: 2rem;
   }
 
   .details-includes-panel {

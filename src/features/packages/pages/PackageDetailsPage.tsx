@@ -52,6 +52,9 @@ export default function PackageDetailsPage() {
       details={withImages}
       className="package-details-page"
       includesTitle="ماذا تشمل هذه الباقة"
+      includesPills={withImages.items.map((item) => item.name)}
+      showItems={false}
+      showQuantity
       bookingTo={`/booking?packageId=${details.id}`}
       related={<RelatedPackages packages={related} />}
     />

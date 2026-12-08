@@ -17,7 +17,7 @@ export function PriceRangeFilter({
     <div className="flex flex-col gap-3">
       <h3 className="text-base font-bold text-black">السعر</h3>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
         <Input
           label="من"
           type="number"

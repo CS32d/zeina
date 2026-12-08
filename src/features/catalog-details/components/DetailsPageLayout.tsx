@@ -7,6 +7,7 @@ import floralCorner from "@/assets/home/decor-floral-corner.webp";
 import { DetailsGallery } from "./DetailsGallery";
 import { DetailsInfo } from "./DetailsInfo";
 import { DetailsIncludes } from "./DetailsIncludes";
+import { DetailsIncludesPills } from "./DetailsIncludesPills";
 import { DetailsItems } from "./DetailsItems";
 
 import "../styles/details.css";
@@ -18,6 +19,12 @@ interface DetailsPageLayoutProps {
   includesTitle?: string;
   /** Product details (Figma) has no includes block: pass false there. */
   showIncludes?: boolean;
+  /** Package details (Figma): sand band with one name pill per included item. */
+  includesPills?: string[];
+  /** Package details (Figma) replaces the items carousel with the pills band. */
+  showItems?: boolean;
+  /** Package details (Figma): quantity stepper passed to the booking page. */
+  showQuantity?: boolean;
   bookingTo?: string;
   related: ReactNode;
   className?: string;
@@ -27,6 +34,9 @@ export function DetailsPageLayout({
   details,
   includesTitle,
   showIncludes = true,
+  includesPills,
+  showItems = true,
+  showQuantity = false,
   bookingTo,
   related,
   className = "",
@@ -102,17 +112,30 @@ export function DetailsPageLayout({
               delay: reduceMotion ? 0 : 0.15,
             }}
           >
-            <DetailsInfo details={details} bookingTo={bookingTo} />
+            <DetailsInfo
+              details={details}
+              bookingTo={bookingTo}
+              showQuantity={showQuantity}
+            />
           </motion.div>
 
         </div>
       </section>
 
-      {showIncludes && details.features.length > 0 && (
-        <DetailsIncludes features={details.features} title={includesTitle} />
+      {includesPills ? (
+        includesPills.length > 0 && (
+          <DetailsIncludesPills items={includesPills} title={includesTitle} />
+        )
+      ) : (
+        showIncludes &&
+        details.features.length > 0 && (
+          <DetailsIncludes features={details.features} title={includesTitle} />
+        )
       )}
 
-      {details.items.length > 0 && <DetailsItems items={details.items} />}
+      {showItems && details.items.length > 0 && (
+        <DetailsItems items={details.items} />
+      )}
 
       {related}
 

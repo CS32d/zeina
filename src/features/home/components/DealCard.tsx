@@ -16,6 +16,12 @@ export interface DealCardProps {
   className?: string;
   imageClassName?: string;
   mediaClassName?: string;
+  /** Catalog cards: replaces the features row (Figma tags row). */
+  tags?: string[];
+  /** Catalog cards hide the star rating (Figma). Home keeps it. */
+  showRating?: boolean;
+  /** Catalog: below lg keep the homepage card (features row and stars); tags row and hidden stars apply from lg. */
+  homeLookBelowLg?: boolean;
 }
 
 export function DealCard({
@@ -32,6 +38,9 @@ export function DealCard({
   className = "",
   imageClassName = "aspect-square",
   mediaClassName = "rounded-b-[3.5rem]",
+  tags,
+  showRating = true,
+  homeLookBelowLg = false,
 }: DealCardProps) {
   return (
     <article
@@ -53,8 +62,22 @@ export function DealCard({
           </p>
         )}
 
-        {features.length > 0 && (
-          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-ink">
+        {tags && (
+          <div
+            className={`${homeLookBelowLg ? "hidden lg:flex" : "flex"} flex-wrap items-center justify-between gap-2 text-[0.8125rem] text-ink`}
+          >
+            {tags.map((tag, index) => (
+              <span key={`${tag}-${index}`} className="text-center">
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {(!tags || homeLookBelowLg) && features.length > 0 && (
+          <div
+            className={`${tags ? "lg:hidden " : ""}flex flex-wrap items-center justify-between gap-2 text-sm text-ink`}
+          >
             {features.map((feature, index) => (
               <span key={`${feature}-${index}`} className="text-center">
                 {feature}
@@ -65,7 +88,11 @@ export function DealCard({
 
         <DealCardActions price={price} to={to} />
 
-        <DealCardRating rating={rating} reviewsCount={reviewsCount} />
+        {(showRating || homeLookBelowLg) && (
+          <div className={showRating ? "" : "lg:hidden"}>
+            <DealCardRating rating={rating} reviewsCount={reviewsCount} />
+          </div>
+        )}
       </div>
     </article>
   );

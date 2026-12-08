@@ -37,6 +37,8 @@ export interface CatalogPackage extends PackageData {
   packageTypeId: number;
   /** Presentation: decor items included in the package. */
   decorItemIds: number[];
+  /** Total decor pieces (sum of item quantities); used by the catalog tags row. */
+  piecesCount?: number;
   packageIds?: number[];
   /** Presentation: dominant colors of the package. */
   colorIds: string[];

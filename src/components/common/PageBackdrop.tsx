@@ -29,7 +29,7 @@ export function PageBackdrop({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
       >
-        <div className="absolute inset-x-0 top-0 h-[41.0625rem] bg-linear-to-b from-section/70 to-page [clip-path:polygon(0_0,100%_0,100%_72%,0_100%)]" />
+        <div className="absolute inset-x-0 top-0 h-[41.0625rem] max-h-full bg-linear-to-b from-section/70 to-page [clip-path:polygon(0_0,100%_0,100%_72%,0_100%)]" />
 
         <img
           src={floralCorner}
@@ -43,7 +43,7 @@ export function PageBackdrop({
           className="absolute -top-8 -left-24 w-72 max-w-none rotate-[65deg] opacity-50 sm:-left-16 sm:opacity-80 lg:w-[18.75rem]"
         />
 
-        <div className="absolute bottom-24 start-auto left-0 hidden lg:block">
+        <div className="page-backdrop-side-bands absolute bottom-24 start-auto left-0 hidden lg:block">
           <div className="h-14 w-24 bg-primary [clip-path:polygon(0_0,100%_0,100%_40%,0_100%)]" />
           <div className="-mt-2 h-14 w-16 bg-primary-soft [clip-path:polygon(0_0,100%_0,100%_40%,0_100%)]" />
         </div>
