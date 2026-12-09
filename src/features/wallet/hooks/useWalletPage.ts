@@ -17,6 +17,7 @@ export function useWalletPage(userId: number, revision: number) {
   const [page, setPage] = useState(1);
   const [notice, setNotice] = useState("");
   const [uncertain, setUncertain] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const [showHeld, setShowHeld] = useState(true);
   const [typeFilter, setTypeFilter] = useState("");
   const submitting = useRef(false);
@@ -120,13 +121,21 @@ export function useWalletPage(userId: number, revision: number) {
 
     if (!canSubmit || submitting.current) return;
 
-    if (!window.confirm(`إضافة ${value} وحدة تجريبية للمحفظة؟`)) {
-      return;
-    }
+    setConfirming(true);
+  }
+
+  function confirmTopup() {
+    setConfirming(false);
+
+    if (!canSubmit || submitting.current) return;
 
     submitting.current = true;
     setNotice("");
     topup.mutate(value);
+  }
+
+  function cancelConfirm() {
+    setConfirming(false);
   }
 
   const records = transactions.data?.data ?? [];
@@ -135,5 +144,5 @@ export function useWalletPage(userId: number, revision: number) {
     ? records.filter((record) => record.type === typeFilter)
     : records;
 
-  return { busy, refresh, balance, showHeld, setShowHeld, transactions, typeFilter, setTypeFilter, shown, meta, setPage, amount, setAmount, notice, setNotice, uncertain, setUncertain, topup, canSubmit, handleTopup, demoEnabled };
+  return { busy, refresh, balance, showHeld, setShowHeld, transactions, typeFilter, setTypeFilter, shown, meta, setPage, amount, setAmount, notice, setNotice, uncertain, setUncertain, topup, canSubmit, handleTopup, demoEnabled, confirming, confirmTopup, cancelConfirm, value };
 }

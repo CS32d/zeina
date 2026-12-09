@@ -1,10 +1,16 @@
-import { Button, Input } from "@/components/ui";
+import { useState } from "react";
+
+import { Alert, Button, Input } from "@/components/ui";
+
+import { WalletConfirmDialog } from "./WalletConfirmDialog";
 
 import { getApiErrorMessage } from "@/services/api-error";
 
 import type { useWalletPage } from "../hooks/useWalletPage";
 
-export function WalletTopup({ amount, setAmount, notice, setNotice, uncertain, setUncertain, topup, canSubmit, handleTopup, demoEnabled, busy, balance, transactions }: Pick<ReturnType<typeof useWalletPage>, "amount" | "setAmount" | "notice" | "setNotice" | "uncertain" | "setUncertain" | "topup" | "canSubmit" | "handleTopup" | "demoEnabled" | "busy" | "balance" | "transactions">) {
+export function WalletTopup({ confirming, confirmTopup, cancelConfirm, value, amount, setAmount, notice, setNotice, uncertain, setUncertain, topup, canSubmit, handleTopup, demoEnabled, busy, balance, transactions }: Pick<ReturnType<typeof useWalletPage>, "confirming" | "confirmTopup" | "cancelConfirm" | "value" | "amount" | "setAmount" | "notice" | "setNotice" | "uncertain" | "setUncertain" | "topup" | "canSubmit" | "handleTopup" | "demoEnabled" | "busy" | "balance" | "transactions">) {
+  const [verifying, setVerifying] = useState(false);
+
   return (
     <aside className="wallet-topup">
       <h2 className="wallet-title">شحن المحفظة</h2>
@@ -62,40 +68,60 @@ export function WalletTopup({ amount, setAmount, notice, setNotice, uncertain, s
       </form>
 
       {notice && (
-        <p role="status" className="mt-4 rounded-card bg-green-50 p-4 text-green-700">
+        <Alert variant="success" className="mt-4">
           {notice}
-        </p>
+        </Alert>
       )}
 
       {topup.isError && !uncertain && (
-        <p role="alert" className="mt-4 text-error">
+        <Alert variant="error" title="تعذر شحن المحفظة" className="mt-4">
           {getApiErrorMessage(topup.error)}
-        </p>
+        </Alert>
       )}
 
       {uncertain && (
-        <div role="alert" className="mt-4 space-y-3 rounded-card bg-amber-50 p-4 text-amber-900">
-          <p>
-            تعذر تأكيد نتيجة الشحن. تحقق من الرصيد وسجل
-            المعاملات قبل إجراء أي عملية أخرى.
-          </p>
+        <Alert variant="warning" title="تعذر تأكيد نتيجة الشحن" className="mt-4">
+          <div className="space-y-3">
+            <p>
+              تحقق من الرصيد وسجل المعاملات قبل إجراء أي عملية أخرى.
+            </p>
 
-          <button
-            type="button"
-            disabled={busy || !balance.isSuccess || !transactions.isSuccess}
-            onClick={() => {
-              if (window.confirm("هل راجعت الرصيد وسجل المعاملات؟")) {
-                setUncertain(false);
-                setAmount("");
-                topup.reset();
-              }
-            }}
-            className="rounded-card border px-4 py-2 text-sm"
-          >
-            تحققت من السجل
-          </button>
-        </div>
+            <Button
+              variant="secondary"
+              disabled={busy || !balance.isSuccess || !transactions.isSuccess}
+              onClick={() => setVerifying(true)}
+            >
+              تحققت من السجل
+            </Button>
+          </div>
+        </Alert>
       )}
+
+      <WalletConfirmDialog
+        open={confirming}
+        title="تأكيد شحن المحفظة"
+        message="سيتم إضافة هذا المبلغ التجريبي إلى رصيد محفظتك. لا يتم خصم أي أموال حقيقية."
+        highlight={`${value} $`}
+        confirmLabel="تأكيد الشحن"
+        onConfirm={confirmTopup}
+        onCancel={cancelConfirm}
+      />
+
+      <WalletConfirmDialog
+        open={verifying}
+        title="هل راجعت سجل المعاملات؟"
+        message="تأكد من الرصيد وسجل المعاملات قبل متابعة الشحن."
+        confirmLabel="نعم، راجعت السجل"
+        cancelLabel="رجوع"
+        onConfirm={() => {
+          setVerifying(false);
+          setUncertain(false);
+          setAmount("");
+          topup.reset();
+        }}
+        onCancel={() => setVerifying(false)}
+      />
     </aside>
   );
 }
+  

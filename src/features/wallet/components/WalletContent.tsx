@@ -5,7 +5,7 @@ import { WalletTopup } from "./WalletTopup";
 import { useWalletPage } from "../hooks/useWalletPage";
 
 export function WalletContent({ userId, revision }: { userId: number; revision: number }) {
-  const { busy, refresh, balance, showHeld, setShowHeld, transactions, typeFilter, setTypeFilter, shown, meta, setPage, amount, setAmount, notice, setNotice, uncertain, setUncertain, topup, canSubmit, handleTopup, demoEnabled } = useWalletPage(userId, revision);
+  const { busy, refresh, balance, showHeld, setShowHeld, transactions, typeFilter, setTypeFilter, shown, meta, setPage, amount, setAmount, notice, setNotice, uncertain, setUncertain, topup, canSubmit, handleTopup, demoEnabled, confirming, confirmTopup, cancelConfirm, value } = useWalletPage(userId, revision);
   return (
     <section dir="rtl" className="wallet-page">
       <div className="wallet-container">
@@ -16,7 +16,7 @@ export function WalletContent({ userId, revision }: { userId: number; revision: 
         <div className="wallet-body">
           <WalletHistory typeFilter={typeFilter} setTypeFilter={setTypeFilter} transactions={transactions} shown={shown} meta={meta} busy={busy} setPage={setPage} />
 
-          <WalletTopup amount={amount} setAmount={setAmount} notice={notice} setNotice={setNotice} uncertain={uncertain} setUncertain={setUncertain} topup={topup} canSubmit={canSubmit} handleTopup={handleTopup} demoEnabled={demoEnabled} busy={busy} balance={balance} transactions={transactions} />
+          <WalletTopup amount={amount} setAmount={setAmount} notice={notice} setNotice={setNotice} uncertain={uncertain} setUncertain={setUncertain} topup={topup} canSubmit={canSubmit} handleTopup={handleTopup} demoEnabled={demoEnabled} confirming={confirming} confirmTopup={confirmTopup} cancelConfirm={cancelConfirm} value={value} busy={busy} balance={balance} transactions={transactions} />
         </div>
       </div>
     </section>
