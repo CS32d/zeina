@@ -1,0 +1,27 @@
+
+@media (min-width: 1024px) {
+  #gallery {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    height: auto;
+    min-height: 0;
+  }
+
+  #gallery > div {
+    width: 92%;
+    max-width: 1600px;
+    padding-inline: 0;
+    margin-inline: auto;
+  }
+
+  #gallery .grid {
+    gap: 18px;
+  }
+
+  #gallery .grid img {
+    display: block;
+    width: 100%;
+    height: clamp(280px, 24vw, 440px);
+    object-fit: cover;
+  }
+}

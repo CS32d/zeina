@@ -1,3 +1,4 @@
+import "../styles/gallery-desktop.css";
 import { galleryImages } from "@/mocks/home";
 import { SectionHeader } from "./SectionHeader";
 

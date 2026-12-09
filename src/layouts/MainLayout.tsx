@@ -19,6 +19,23 @@ const accountLinks: readonly NavigationItem[] = [
 ];
 
 export default function MainLayout() {
+  useLayoutEffect(() => {
+    const update = () => {
+      document.body.classList.toggle(
+        "eventbox-scrolled",
+        window.scrollY > 40
+      );
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", update);
+      document.body.classList.remove("eventbox-scrolled");
+    };
+  }, []);
+
   const shellRef = useRef<HTMLDivElement>(null);
   const navbarRef = useRef<HTMLDivElement>(null);
 
@@ -56,7 +73,7 @@ export default function MainLayout() {
 
   return (
     <div ref={shellRef} className="site-layout-frame flex min-h-dvh flex-col">
-      <div ref={navbarRef} className="sticky top-0 z-50 mx-auto w-full max-w-7xl px-3 pt-3 sm:px-6">
+      <div ref={navbarRef} data-eventbox-fixed-navbar className="sticky top-0 z-50 mx-auto w-full max-w-7xl px-3 pt-3 sm:px-6">
         <Navbar links={navbarLinks} />
       </div>
 

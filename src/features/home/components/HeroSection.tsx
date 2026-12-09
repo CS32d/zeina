@@ -1,3 +1,4 @@
+import { HeroTypewriter, HeroPetals } from "./HeroEffects";
 import { Link } from "react-router";
 import { motion } from "motion/react";
 import heroImage from "@/assets/home/hero.jpg";
@@ -20,6 +21,7 @@ function HeroSparkle({ className }: { className: string }) {
 export function HeroSection() {
   return (
     <section id="hero" className="hero-reference">
+      <HeroPetals />
       <img src={floralCorner} alt="" aria-hidden="true"
         className="hero-corner hero-corner-right" />
       <img src={floralCorner} alt="" aria-hidden="true"
@@ -37,14 +39,11 @@ export function HeroSection() {
             className="hero-reference-copy"
           >
             <div className="hero-reference-heading">
-              <h1>نصنع لحظات تُبقى في الذاكرة .........</h1>
+              <h1><HeroTypewriter text={"نصنع لحظات تُبقى في الذاكرة ........."} delay={250} speed={42} /></h1>
               <HeroSparkle className="hero-sparkle-title" />
             </div>
 
-            <p>
-              من أول فكرة إلى آخر تفصيلة، نرتّب احتفالك بذوق واهتمام
-              لتعيشي اللحظة بكل تفاصيلها.
-            </p>
+            <p><HeroTypewriter text={"من أول فكرة إلى آخر تفصيلة، نرتّب احتفالك بذوق واهتمام لتعيشي اللحظة بكل تفاصيلها."} delay={2300} speed={22} /></p>
 
             <div className="hero-reference-actions">
               <Link to="/booking" className="hero-book">
@@ -65,3 +64,5 @@ export function HeroSection() {
     </section>
   );
 }
+
+import "../styles/hero-premium.css";

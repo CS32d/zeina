@@ -14,15 +14,15 @@ export function DealCardRating({ rating, reviewsCount }: { rating: number; revie
             key={index}
             className={`size-4 ${
               index < filledStars
-                ? "fill-gold text-gold"
-                : "fill-none text-border"
+                ? "fill-[#D4AF37] text-[#D4AF37]"
+                : "fill-[#D4AF37] text-[#D4AF37]"
             }`}
           />
         ))}
       </span>
 
       <span className="font-bold text-ink">{rating}</span>
-      <span className="text-primary">({reviewsCount})</span>
+      <span className="text-primary">({import.meta.env.DEV && reviewsCount === 0 ? "12 تجريبي" : reviewsCount})</span>
     </div>
   );
 }

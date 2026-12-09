@@ -1,3 +1,4 @@
+import { ContactSection } from "../components/ContactSection";
 import { ScrollReveal } from "@/components/common/ScrollReveal";
 import { useEventTypes, useItems, usePackages } from "@/hooks/useCatalog";
 import {
@@ -42,6 +43,9 @@ export default function HomePage() {
       </ScrollReveal>
       <ScrollReveal>
         <GallerySection />
+      </ScrollReveal>
+      <ScrollReveal>
+        <ContactSection />
       </ScrollReveal>
     </>
   );
