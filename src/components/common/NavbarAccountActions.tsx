@@ -9,7 +9,7 @@ import type { useNavbar } from "@/hooks/useNavbar";
 export function NavbarAccountActions({ open, user, cart, register, account, closeMenu }: Pick<ReturnType<typeof useNavbar>, "open" | "user" | "closeMenu"> & { cart?: NavbarProps["cart"]; register: NavigationItem; account: NavigationItem }) {
   const accountButtonClass = [
     "inline-flex min-h-11 items-center justify-center",
-    "rounded-pill border-2 px-5 py-2",
+    "rounded-pill border-2 px-5 py-2 whitespace-nowrap lg:px-3 xl:px-5",
     "text-center font-display text-body font-bold",
     "shadow-control",
     "transition-colors duration-200",
@@ -23,7 +23,7 @@ export function NavbarAccountActions({ open, user, cart, register, account, clos
       className={[
         "w-full flex-col gap-3",
         "sm:flex-row sm:items-center",
-        "lg:w-auto lg:shrink-0",
+        "lg:order-3 lg:w-auto lg:shrink-0 lg:gap-2",
         open ? "flex" : "hidden lg:flex",
       ].join(" ")}
     >
@@ -34,7 +34,7 @@ export function NavbarAccountActions({ open, user, cart, register, account, clos
           onClick={closeMenu}
           aria-label={cart.label}
           className={[
-            "relative inline-flex size-11 items-center justify-center",
+            "relative hidden lg:inline-flex size-11 items-center justify-center",
             "self-center rounded-pill text-ink",
             "transition-colors hover:bg-primary-soft",
             "focus-visible:outline-2 focus-visible:outline-offset-2",

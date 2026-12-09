@@ -1,0 +1,182 @@
+
+/* EVENT BOX THEME CONTROL */
+
+.eventbox-header-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+  transition:
+    background-color 250ms ease,
+    transform 250ms ease;
+}
+
+.eventbox-header-control:hover {
+  background: var(--color-primary-soft);
+  transform: translateY(-2px);
+}
+
+.eventbox-header-control:active {
+  transform: scale(0.95);
+}
+
+.eventbox-header-control:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (min-width: 1024px) {
+  .eventbox-header-control.lg\:hidden {
+    display: none;
+  }
+}
+
+/* DARK MODE DESIGN TOKENS */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-primary: #E1AABB;
+  --color-primary-hover: #EBC0CD;
+  --color-primary-active: #C995A3;
+  --color-primary-soft: #412D36;
+
+  --color-secondary: #D9AAB5;
+  --color-secondary-hover: #B97F93;
+  --color-secondary-active: #C995A3;
+
+  --color-accent: #B99A68;
+
+  --color-page: #21191E;
+  --color-surface: #30242B;
+  --color-section: #382B30;
+  --color-surface-soft: #392B33;
+
+  --color-heading: #E1AABB;
+  --color-ink: #F5E9E6;
+  --color-body: #E8DCDA;
+  --color-ink-secondary: #D1BFC1;
+  --color-ink-muted: #BBA8AF;
+  --color-ink-muted-alt: #BBA8AF;
+
+  --color-on-primary: #281920;
+
+  --color-border: #59434B;
+  --color-border-strong: #80636F;
+  --color-field-focus: #D9AAB5;
+
+  --color-rose-soft: #49313D;
+  --color-rose-light: #503540;
+  --color-sand: #382D2B;
+  --color-peach: #3C2C30;
+  --color-neutral-soft: #352B30;
+  --color-neutral-line: #59434B;
+  --color-neutral-muted: #AA969F;
+
+  --color-table-header: #49313C;
+  --color-table-row: #30242B;
+  --color-table-row-selected: #45313B;
+
+  --color-success: #92D49D;
+  --color-success-soft: #253D2B;
+  --color-warning: #EBC178;
+  --color-warning-soft: #443626;
+  --color-error: #FFA0AC;
+  --color-error-soft: #482831;
+  --color-info: #AFC8FF;
+  --color-info-soft: #293247;
+
+  --color-star: #FFB900;
+  --color-gold: #C9A24B;
+}
+
+/* GLOBAL BACKGROUNDS */
+
+:root[data-theme="dark"] body {
+  background-color: var(--color-page);
+  color: var(--color-ink);
+}
+
+:root[data-theme="dark"] .bg-white:not(:has(> img)) {
+  background-color: var(--color-surface);
+}
+
+/* HERO */
+
+:root[data-theme="dark"] .hero-reference-panel {
+  background: radial-gradient(
+    ellipse at bottom right,
+    #533440 0%,
+    #33232D 35%,
+    transparent 75%
+  );
+}
+
+/* KEEP ORIGINAL BURGUNDY BRAND BUTTONS */
+
+:root[data-theme="dark"] .hero-reference-actions .hero-book,
+:root[data-theme="dark"] header .bg-primary,
+:root[data-theme="dark"] footer.bg-primary {
+  background-color: #702D43;
+  color: #FAF7F2;
+}
+
+:root[data-theme="dark"] header .bg-primary .text-on-primary,
+:root[data-theme="dark"] footer.bg-primary .text-on-primary {
+  color: #FAF7F2;
+}
+
+:root[data-theme="dark"] .hero-reference-actions .hero-book:hover {
+  background-color: #843B53;
+}
+
+:root[data-theme="dark"] .hero-reference-actions .hero-discover {
+  background: #382930;
+  color: #F5E9E6;
+  border-color: #C995A3;
+}
+
+/* GLASS HEADER */
+
+:root[data-theme="dark"] body.eventbox-scrolled
+.site-layout-frame header:has(nav) {
+  background: rgba(33, 25, 30, 0.78) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* HOME SECTIONS */
+
+:root[data-theme="dark"] #contact {
+  background-color: #382B30;
+}
+
+:root[data-theme="dark"] #contact input {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+:root[data-theme="dark"] #about [class*="bg-[#F1E4D5]"] {
+  background-color: var(--color-primary-soft);
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .eventbox-header-control {
+    transition: none;
+  }
+
+  .eventbox-header-control:hover,
+  .eventbox-header-control:active {
+    transform: none;
+  }
+}
+
