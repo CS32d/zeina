@@ -52,12 +52,20 @@ export function DealCard({
       <div
         className={`flex flex-1 flex-col gap-3 px-4 pb-4 ${badge ? "pt-7" : "pt-4"}`}
       >
-        <h3 className="m-0 text-right font-display text-[2rem] leading-[1.2] font-bold text-ink">
+        <h3
+          className={`m-0 text-right font-display leading-[1.2] font-bold text-ink ${
+            homeLookBelowLg
+              ? "truncate text-lg lg:overflow-visible lg:text-clip lg:whitespace-normal lg:text-[2rem]"
+              : "text-[2rem]"
+          }`}
+        >
           {title}
         </h3>
 
         {description && (
-          <p className="text-right text-base leading-relaxed text-ink">
+          <p
+            className={`text-right text-base leading-relaxed text-ink ${homeLookBelowLg ? "hidden lg:block" : ""}`}
+          >
             {description}
           </p>
         )}
@@ -76,7 +84,7 @@ export function DealCard({
 
         {(!tags || homeLookBelowLg) && features.length > 0 && (
           <div
-            className={`${tags ? "lg:hidden " : ""}flex flex-wrap items-center justify-between gap-2 text-sm text-ink`}
+            className={`${tags ? "hidden " : ""}flex flex-wrap items-center justify-between gap-2 text-sm text-ink`}
           >
             {features.map((feature, index) => (
               <span key={`${feature}-${index}`} className="text-center">
@@ -86,10 +94,10 @@ export function DealCard({
           </div>
         )}
 
-        <DealCardActions price={price} to={to} />
+        <DealCardActions price={price} to={to} compactBelowLg={homeLookBelowLg} />
 
         {(showRating || homeLookBelowLg) && (
-          <div className={showRating ? "" : "lg:hidden"}>
+          <div className={showRating ? "" : "hidden"}>
             <DealCardRating rating={rating} reviewsCount={reviewsCount} />
           </div>
         )}
