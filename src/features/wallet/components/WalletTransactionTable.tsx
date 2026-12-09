@@ -1,6 +1,6 @@
 import { getApiErrorMessage } from "@/services/api-error";
 
-import { transactionLabels, directionOf, formatDate } from "../utils/walletPresentation";
+import { transactionLabels, directionOf, isDeduction, formatDate } from "../utils/walletPresentation";
 import type { useWalletPage } from "../hooks/useWalletPage";
 
 export function WalletTransactionTable({ transactions, shown }: Pick<ReturnType<typeof useWalletPage>, "transactions" | "shown">) {
@@ -30,6 +30,7 @@ export function WalletTransactionTable({ transactions, shown }: Pick<ReturnType<
             <tbody>
               {shown.map((record) => {
                 const kind = directionOf(record.type);
+                const deducted = isDeduction(record.type);
 
                 return (
                   <tr key={record.id}>
@@ -53,9 +54,9 @@ export function WalletTransactionTable({ transactions, shown }: Pick<ReturnType<
                     <td>
                       <strong
                         dir="ltr"
-                        className={kind === "out" ? "out" : "in"}
+                        className={deducted ? "out" : "in"}
                       >
-                        {kind === "out" ? "-" : ""}
+                        {deducted ? "-" : ""}
                         {record.amount.replace(/^-/, "")} $
                       </strong>
                     </td>

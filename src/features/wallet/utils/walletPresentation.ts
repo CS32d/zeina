@@ -19,6 +19,14 @@ export function directionOf(type: string): "in" | "out" | null {
   return null;
 }
 
+/**
+ * التعويض يُخصم من محفظة الزبون، فيُعرض بالأحمر مع إشارة سالبة.
+ * لا نضيفه إلى directionOf كي تبقى شارة «نوع العملية» كما هي.
+ */
+export function isDeduction(type: string): boolean {
+  return directionOf(type) === "out" || type === "COMPENSATION";
+}
+
 export function formatDate(value: string) {
   const date = new Date(value);
 
