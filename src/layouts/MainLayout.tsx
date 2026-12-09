@@ -74,7 +74,10 @@ export default function MainLayout() {
   return (
     <div ref={shellRef} className="site-layout-frame flex min-h-dvh flex-col">
       <div ref={navbarRef} data-eventbox-fixed-navbar className="sticky top-0 z-50 mx-auto w-full max-w-7xl px-3 pt-3 sm:px-6">
-        <Navbar links={navbarLinks} />
+        <Navbar
+          links={navbarLinks}
+          cart={signedIn ? { label: "سلة الحجز", to: "/booking" } : undefined}
+        />
       </div>
 
       <main className="flex-1">

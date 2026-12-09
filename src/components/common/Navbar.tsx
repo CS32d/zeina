@@ -1,4 +1,6 @@
 import { BrandLogo } from "./BrandLogo";
+import { ThemeToggle } from "./ThemeToggle";
+import { ShoppingCart } from "lucide-react";
 
 import { Link } from "react-router";
 import { motion, useMotionValue, useReducedMotion, useScroll } from "motion/react";
@@ -121,11 +123,11 @@ export function Navbar({
         "relative w-full rounded-panel lg:rounded-pill",
         "border border-accent backdrop-blur-md",
         scrolled ? "bg-page/95 shadow-sm" : "bg-page/75",
-        "px-4 py-3 sm:px-6 lg:px-10",
+        "px-4 py-3 sm:px-6 lg:px-4 xl:px-8",
         "transition-[transform,background-color,box-shadow] duration-300 will-change-transform",
       ].join(" ")}
     >
-      <div className="flex flex-wrap items-center justify-between gap-4 lg:flex-nowrap">
+      <div className="flex flex-wrap items-center justify-between gap-4 lg:flex-nowrap lg:justify-start lg:gap-2">
 
         {/* Brand */}
         <Link
@@ -138,7 +140,23 @@ export function Navbar({
         </Link>
 
         {/* Mobile Menu Button */}
-        <NavbarMenuToggle open={open} setOpen={setOpen} />
+        <div className="flex shrink-0 items-center gap-1 lg:order-2">
+          <ThemeToggle />
+
+          {cart && (
+            <Link
+              to={cart.to}
+              onClick={closeMenu}
+              aria-label={cart.label}
+              title={cart.label}
+              className="eventbox-header-control lg:hidden"
+            >
+              <ShoppingCart size={22} aria-hidden="true" />
+            </Link>
+          )}
+
+          <NavbarMenuToggle open={open} setOpen={setOpen} />
+        </div>
 
         {/* Navigation */}
         <NavbarNavigation links={links} open={open} location={location} activeSection={activeSection} closeMenu={closeMenu} />
